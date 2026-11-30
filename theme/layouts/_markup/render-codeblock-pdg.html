@@ -1,0 +1,4 @@
+{{/* Sets the predictygraph plugin's page gate; rendering stays Hugo's
+  default, so the source shows until the plugin draws it. */ -}}
+{{ .Page.Store.Set "hasPredictygraph" true -}}
+{{ (transform.HighlightCodeBlock .).Wrapped -}}

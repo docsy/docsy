@@ -48,6 +48,7 @@
         "params.docsy.plugins.mermaid.{ 'depName': 'mermaid', 'currentValue': version }",
         "params.katex.{ 'depName': 'katex', 'currentValue': version }",
         "params.docsy.plugins.markmap.{ 'depName': 'markmap-autoloader', 'currentValue': version }",
+        "params.docsy.plugins.predictygraph.{ 'depName': 'predictygraph', 'currentValue': version }",
         "params.redoc.{ 'depName': 'redoc', 'currentValue': version }",
       ],
       "datasourceTemplate": "npm",
