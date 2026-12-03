@@ -972,7 +972,7 @@ sitemap:
 To learn more about configuring sitemaps, see [Sitemap Templates][].
 
 <!-- prettier-ignore-start -->
-[alerts]: https://gohugo.io/render-hooks/blockquotes/#alerts
+[alerts]: https://gohugo.io/render-hooks/blockquotes/#basic-alert-syntax
 [attributes]: https://gohugo.io/content-management/markdown-attributes/
 [commonmark]: https://spec.commonmark.org/
 [content type]: https://gohugo.io/quick-reference/glossary/#content-type

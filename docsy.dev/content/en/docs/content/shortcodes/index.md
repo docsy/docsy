@@ -1093,11 +1093,11 @@ HTML template otherwise, so the HTML lands in the page's Markdown version.
 
 To add a Markdown variant of a _`NAME`_`.html` shortcode, create _`NAME`_`.md`
 under `layouts/_shortcodes/`. For the full resolution rules, see Hugo's
-shortcode [lookup order][]. For an example, see docsy.dev's
+shortcode [Template selection][]. For an example, see docsy.dev's
 [`readfile.markdown.md`][].
 
 <!-- prettier-ignore-start -->
-[lookup order]: https://gohugo.io/templates/shortcode/#lookup-order
+[Template selection]: https://gohugo.io/templates/shortcode/#template-selection
 [Markdown output]: /docs/content/agent-support/#markdown-output
 [`readfile.markdown.md`]: https://github.com/docsy/docsy/blob/main/docsy.dev/layouts/_shortcodes/readfile.markdown.md
 [shortcode delimiter]: https://gohugo.io/content-management/shortcodes/#notation
