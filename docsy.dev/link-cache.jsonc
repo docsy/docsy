@@ -4106,9 +4106,9 @@
     "when": "2026-12-03T01:21:04Z",
     "via": "lychee",
   },
-  "https://gohugo.io/render-hooks/blockquotes/#alerts": {
-    "result": "error",
-    "when": "2026-12-03T01:20:50Z",
+  "https://gohugo.io/render-hooks/blockquotes/#basic-alert-syntax": {
+    "result": 200,
+    "when": "2026-12-03T01:49:54Z",
     "via": "lychee",
   },
   "https://gohugo.io/render-hooks/introduction/": {
@@ -4166,9 +4166,9 @@
     "when": "2026-12-03T01:21:02Z",
     "via": "lychee",
   },
-  "https://gohugo.io/templates/shortcode/#lookup-order": {
-    "result": "error",
-    "when": "2026-12-03T01:20:50Z",
+  "https://gohugo.io/templates/shortcode/#template-selection": {
+    "result": 200,
+    "when": "2026-12-03T01:49:54Z",
     "via": "lychee",
   },
   "https://gohugo.io/templates/sitemap-template/": {
@@ -4833,7 +4833,7 @@
   },
   "https://osselceu2026.sched.com/event/2Rasq/keynote-technical-documentation-for-everyone-and-their-ai-agents-too-erin-mckean-staff-developer-relations-engineer-google-open-source-programs-office-google": {
     "result": "error",
-    "when": "2026-12-03T01:20:50Z",
+    "when": "2026-12-03T01:50:34Z",
     "via": "lychee",
   },
   "https://osv.dev/list?ecosystem=npm": {
