@@ -3059,7 +3059,7 @@
     "result": 206,
     "when": "2026-10-08T10:07:11Z",
     "via": "manual",
-    "expires": "2026-12-01",
+    "expires": "2027-01-03",
   },
   "https://github.com/docsy/docsy/releases/tag/v0.7.0": {
     "result": 200,
@@ -5321,7 +5321,7 @@
     "result": 206,
     "when": "2026-10-08T10:07:11Z",
     "via": "manual",
-    "expires": "2026-12-01",
+    "expires": "2027-01-03",
   },
   "https://www.docsy.dev/blog/2026/hugo-0.152.0+/": {
     "result": 200,
