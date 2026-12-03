@@ -5631,8 +5631,8 @@
     "via": "lychee",
   },
   "https://www.netlify.com/docs/continuous-deployment/": {
-    "result": "error",
-    "when": "2026-12-03T02:38:40Z",
+    "result": 200,
+    "when": "2026-12-03T21:57:25Z",
     "via": "lychee",
   },
   "https://www.nngroup.com/articles/browser-and-gui-chrome/": {
