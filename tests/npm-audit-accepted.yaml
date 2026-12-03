@@ -7,15 +7,6 @@
 #      - GHSA-xxxx-xxxx-xxxx
 #      - ...
 
-- package: cross-spawn
-  rationale: >-
-    Docsy uses cross-spawn through cross-env to run repository-authored npm
-    scripts with controlled arguments; no untrusted arguments are passed to
-    Windows batch files. Remove this entry once the lock resolves to a patched
-    cross-spawn.
-  advisories:
-    - GHSA-ghv9-86vm-4v8m
-
 - package: tar
   rationale: >-
     In Docsy's install:safe path, hugo-extended extracts only the downloaded
