@@ -2,7 +2,7 @@
 // supply-chain-audit.test.mjs.
 //
 // What it asserts: the root package-lock.json carries no advisory beyond
-// those listed below as reviewed and accepted; an accepted advisory that
+// those listed in tests/npm-audit-accepted.yaml as reviewed and accepted; an accepted advisory that
 // stops being reported is a stale exception.
 //
 // What it audits: the root lock, the one install:safe's `npm ci` reads, whole:
@@ -17,17 +17,61 @@
 
 import test, { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { parse } from 'yaml';
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
 );
 
-// Entries: [GHSA ID, advisory package name].
-const acceptedAdvisories = new Map([]);
+// Entries: [GHSA ID, advisory package name], from the policy file.
+function loadAcceptedAdvisories() {
+  const policy = parse(
+    readFileSync(path.join(repoRoot, 'tests/npm-audit-accepted.yaml'), 'utf8'),
+    { uniqueKeys: true },
+  );
+  assert.ok(Array.isArray(policy), 'accepted advisory groups are an array');
+
+  const entries = policy.flatMap((group) => {
+    assert.ok(
+      group && typeof group === 'object' && !Array.isArray(group),
+      'accepted advisory group is a mapping',
+    );
+    const { advisories, package: name, rationale, ...extra } = group;
+    assert.deepEqual(Object.keys(extra), [], 'group has only known keys');
+    assert.ok(
+      typeof name === 'string' && name.trim(),
+      'accepted advisory group names a package',
+    );
+    assert.ok(
+      typeof rationale === 'string' && rationale.trim(),
+      `${name} acceptance has a rationale`,
+    );
+    assert.ok(
+      Array.isArray(advisories) && advisories.length > 0,
+      `${name} acceptance lists advisories`,
+    );
+    return advisories.map((id) => {
+      assert.match(
+        id,
+        /^GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}$/,
+        `${name} advisory ${id} is a GHSA ID`,
+      );
+      return [id, name];
+    });
+  });
+  const accepted = new Map(entries);
+  assert.equal(
+    accepted.size,
+    entries.length,
+    'accepted advisory IDs are unique',
+  );
+  return accepted;
+}
 
 function validateAuditGate(report, accepted) {
   // Fail-closed on npm audit format changes.
@@ -109,7 +153,11 @@ test('npm audit gate: the committed lock carries no unreviewed advisory', () => 
       }`,
     );
   }
-  validateAuditGate(report, acceptedAdvisories);
+  validateAuditGate(report, loadAcceptedAdvisories());
+});
+
+test('npm audit gate: the accepted advisory policy is well formed', () => {
+  loadAcceptedAdvisories();
 });
 
 describe('validateAuditGate', () => {
