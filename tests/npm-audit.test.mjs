@@ -17,47 +17,48 @@
 
 import test, { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { parse } from 'yaml';
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
 );
 
-// Entries: [GHSA ID, advisory package name].
-const acceptedAdvisories = new Map([
-  // cross-spawn is a development dependency. Docsy does not use it to spawn
-  // Windows batch files, the advisory's affected scenario; keep this
-  // exception until the dependency update removes the finding.
-  ['GHSA-ghv9-86vm-4v8m', 'cross-spawn'],
-  // Docsy uses tar only through hugo-extended, which extracts the Hugo release
-  // archive after checking its SHA-256 against the release's checksum file.
-  // The install wrapper rejects checksum skipping and mirror overrides, then
-  // runs the downloaded Hugo binary. Accept this release-source trust
-  // boundary until hugo-extended adopts a fixed tar release.
-  ['GHSA-25mm-r35j-6hgm', 'tar'],
-  ['GHSA-mhqm-9wj8-w7r4', 'tar'],
-  ['GHSA-jmj2-9c5q-vw73', 'tar'],
-  ['GHSA-hqgx-p3r3-2cfg', 'tar'],
-  ['GHSA-gvrf-jx37-rjv5', 'tar'],
-  ['GHSA-6wwr-g865-f46r', 'tar'],
-  ['GHSA-4pf9-5fpx-xmr6', 'tar'],
-  ['GHSA-3wwj-8j6r-q339', 'tar'],
-  ['GHSA-98v3-7xjr-fg83', 'tar'],
-  ['GHSA-wpwg-r92p-fjjh', 'tar'],
-  ['GHSA-rgjp-p5j7-w36x', 'tar'],
-  ['GHSA-qv2w-fc3h-pm27', 'tar'],
-  ['GHSA-p96f-8xj2-g85p', 'tar'],
-  ['GHSA-mpg7-vg3p-wc3m', 'tar'],
-  ['GHSA-ffhw-4r4q-5cwv', 'tar'],
-  ['GHSA-7c32-79xj-j3jp', 'tar'],
-  ['GHSA-72fp-85cc-g945', 'tar'],
-  ['GHSA-ph3c-p786-j4rp', 'tar'],
-  ['GHSA-xm6h-2993-3ch9', 'tar'],
-  ['GHSA-9hmx-4f52-v64x', 'tar'],
-]);
+const acceptedPolicy = parse(
+  readFileSync(path.join(repoRoot, 'tests/npm-audit-accepted.yaml'), 'utf8'),
+  { uniqueKeys: true },
+);
+assert.ok(
+  Array.isArray(acceptedPolicy),
+  'accepted advisory groups are an array',
+);
+
+const acceptedEntries = acceptedPolicy.flatMap(
+  ({ advisories, package: name, rationale }) => {
+    assert.equal(
+      typeof name,
+      'string',
+      'accepted advisory group names a package',
+    );
+    assert.equal(typeof rationale, 'string', `${name} rationale is a string`);
+    assert.ok(rationale.trim(), `${name} acceptance has a rationale`);
+    assert.ok(Array.isArray(advisories), `${name} advisories are an array`);
+    return advisories.map((id) => {
+      assert.match(id, /^GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}$/);
+      return [id, name];
+    });
+  },
+);
+const acceptedAdvisories = new Map(acceptedEntries);
+assert.equal(
+  acceptedAdvisories.size,
+  acceptedEntries.length,
+  'accepted advisory IDs are unique',
+);
 
 function validateAuditGate(report, accepted) {
   // Fail-closed on npm audit format changes.
