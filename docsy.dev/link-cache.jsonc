@@ -4831,10 +4831,12 @@
     "when": "2026-12-03T01:21:05Z",
     "via": "lychee",
   },
+  // 403 to the checker; the event page is a 200.
   "https://osselceu2026.sched.com/event/2Rasq/keynote-technical-documentation-for-everyone-and-their-ai-agents-too-erin-mckean-staff-developer-relations-engineer-google-open-source-programs-office-google": {
-    "result": "error",
-    "when": "2026-12-03T01:50:34Z",
-    "via": "lychee",
+    "result": 200,
+    "when": "2026-12-03T01:54:33Z",
+    "via": "manual",
+    "expires": "2028-06-03",
   },
   "https://osv.dev/list?ecosystem=npm": {
     "result": 200,
