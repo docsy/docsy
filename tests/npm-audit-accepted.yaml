@@ -1,4 +1,5 @@
-# File format is YAML sequence of package entries:
+# Accepted npm advisories, as a YAML sequence of package entries (shape
+# enforced by npm-audit.test.mjs):
 #
 #  - package: <package-name>
 #    rationale: <reason for accepting the listed advisories>
