@@ -19,6 +19,8 @@
 # the merge. The workflow's GITHUB_TOKEN (with this job's write permissions)
 # is exposed to lychee for authenticated github.com checks; the alternative
 # (a separate app/bot token) is deliberately out of scope for this repo.
+#
+# cSpell:ignore SIGPIPEs elif
 
 name: link-cache-refresh
 
@@ -186,6 +188,7 @@ jobs:
           if [[ "$prune_status" -ne 0 ]]; then
             exit "$prune_status"
           fi
+          # cSpell:ignore entr
           re=$'(^|\n)Pruned ([0-9]+) entr(y|ies):'
           if [[ "$prune_out" =~ $re ]]; then
             echo "pruned_count=${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
@@ -247,7 +250,7 @@ jobs:
             echo "report<<$delimiter"
             printf '%s\n' "$report"
             echo "$delimiter"
-            echo "run_line=- Refresh workflow run with \`refresh_count=${count}\`, and \`prune_more=${PRUNE_MORE}\`: pruned ${PRUNED_COUNT:-0} entries."
+            echo "run_line=- Refresh workflow run with \`refresh_count=${count}\`, and \`prune_more=${PRUNE_MORE}\`.\n- Pruned ${PRUNED_COUNT:-0} entries."
           } >> "$GITHUB_OUTPUT"
 
       - name: Commit link-cache updates
