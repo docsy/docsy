@@ -9,7 +9,8 @@
 # There is at most one refresh PR at a time (branch bot/link-cache-refresh,
 # PR against main): a scheduled run while the PR is open brings the branch
 # current with main and re-runs the check. The body is written once, when
-# the PR is created. Every later run comments with the same lines.
+# the PR is created. Every later run that succeeds comments with the same
+# lines.
 # If the branch exists without an open same-repo PR, it is reset to main
 # and treated as new.
 #
@@ -180,7 +181,6 @@ jobs:
         run: |
           count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
           echo "Oldest entry before pruning, then the prune:"
-          # The report states the number removed.
           prune_status=0
           prune_out=$(npm run link-cache -- --list 1 --prune "$count") || prune_status=$?
           printf '%s\n' "$prune_out"
@@ -214,9 +214,10 @@ jobs:
           # The build already succeeded (previous step, fails hard), so the
           # exit code here is the link checker's own contract. Exit 1 (dead
           # links) doesn't fail the run: the merge-back has already recorded
-          # the failures in the owned cache, and the PR is where a maintainer
-          # triages them. Exit 2 (preflight: tool/config broken, zero links
-          # verified) is a workflow defect: fail hard.
+          # external failures in the owned cache, the report links this run,
+          # and the PR is where a maintainer triages them. Exit 2 (preflight:
+          # tool/config broken, zero links verified) is a workflow defect:
+          # fail hard.
           LINK_CHECK_STATUS=0
           npm run -C docsy.dev _check:links || LINK_CHECK_STATUS=$?
           echo "Link check exit status: $LINK_CHECK_STATUS"
@@ -240,7 +241,8 @@ jobs:
           fi
           report="$summary"
           if [[ "${DEAD_LINKS:-false}" == 'true' ]]; then
-            report+=$'\n\nThe refresh found failing links, recorded with failure results ("error", "timeout") in the cache diff: triage before merging.'
+            run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+            report+=$'\n\n'"The refresh found failing links: triage before merging. The [run log]($run_url) lists them; failures on external links are also recorded (\"error\", \"timeout\") in the cache diff."
           fi
           echo "Refresh report:"
           echo "$report"
