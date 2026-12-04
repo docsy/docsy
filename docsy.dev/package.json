@@ -47,7 +47,7 @@
   "devDependencies": {
     "afdocs": "0.23.0",
     "cross-env": "10.1.0",
-    "link-cache": "0.6.0",
+    "link-cache": "0.6.1",
     "npm-check-updates": "23.1.1",
     "rtlcss": "4.4.0"
   },

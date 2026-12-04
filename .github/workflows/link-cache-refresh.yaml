@@ -8,16 +8,19 @@
 #
 # There is at most one refresh PR at a time (branch bot/link-cache-refresh,
 # PR against main): a scheduled run while the PR is open brings the branch
-# current with main and re-runs the check (refreshing the PR body), but
-# prunes further only when dispatched with prune_more set. If the branch
-# exists without an open same-repo PR, it is reset to main and treated as
-# new.
+# current with main and re-runs the check. The body is written once, when
+# the PR is created. A later run comments only when that run removed
+# entries, with the same lines.
+# If the branch exists without an open same-repo PR, it is reset to main
+# and treated as new.
 #
 # The design does not rely on the refresh PR getting its own CI: the link
 # check that matters runs in this workflow, and a maintainer review gates
 # the merge. The workflow's GITHUB_TOKEN (with this job's write permissions)
 # is exposed to lychee for authenticated github.com checks; the alternative
 # (a separate app/bot token) is deliberately out of scope for this repo.
+#
+# cSpell:ignore SIGPIPEs elif
 
 name: link-cache-refresh
 
@@ -28,8 +31,8 @@ on:
     inputs:
       refresh_count:
         description:
-          Oldest link-cache entries without an expires date to refresh (plus any
-          whose expires date has lapsed).
+          Oldest link-cache entries without an expires date to refresh (0 for
+          none), plus any whose expires date has lapsed.
         default: &default_refresh_count 300
         type: number
       prune_more:
@@ -68,8 +71,8 @@ jobs:
       - name: Validate inputs
         run: |
           count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
-          if [[ ! "$count" =~ ^[0-9]+$ || "$count" -eq 0 ]]; then
-            echo "Error: refresh_count must be a positive number, got: $count"
+          if [[ ! "$count" =~ ^(0|[1-9][0-9]*)$ ]]; then
+            echo "Error: refresh_count must be a whole number, got: $count"
             exit 1
           fi
 
@@ -177,8 +180,22 @@ jobs:
         run: |
           count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
           echo "Oldest entry before pruning, then the prune:"
-          npm run link-cache -- --list 1 --prune "$count"
-          echo "did_prune=true" >> "$GITHUB_OUTPUT"
+          # `Pruned 0 entries` still exits 0. The comment step needs the
+          # number: a later cache edit is not itself a prune.
+          prune_status=0
+          prune_out=$(npm run link-cache -- --list 1 --prune "$count") || prune_status=$?
+          printf '%s\n' "$prune_out"
+          if [[ "$prune_status" -ne 0 ]]; then
+            exit "$prune_status"
+          fi
+          # cSpell:ignore entr
+          re=$'(^|\n)Pruned ([0-9]+) entr(y|ies):'
+          if [[ "$prune_out" =~ $re ]]; then
+            echo "pruned_count=${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::The prune command did not report a removal count."
+            exit 1
+          fi
 
       - name: Build the site
         run: npm run -C docsy.dev build
@@ -210,30 +227,46 @@ jobs:
             echo "dead_links=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Report the oldest entry after the refresh
-        id: oldest
+      - name: Summarize the link cache
+        id: summary
+        env:
+          DEAD_LINKS: ${{ steps.check.outputs.dead_links }}
+          PRUNED_COUNT: ${{ steps.prune.outputs.pruned_count }}
         run: |
-          entry=$(npm run -s link-cache -- --list 1 | grep -m1 '^ ' || true)
-          if [[ -z "$entry" ]]; then
-            echo "::error::Reading the oldest cache entry failed: the cache" \
-              "or the list output format is broken."
+          count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
+          summary=$(npm run -s link-cache -- -s)
+          if [[ -z "$summary" ]]; then
+            echo "::error::The link-cache summary was empty."
             exit 1
           fi
-          echo "Oldest entry after the refresh: $entry"
-          echo "entry=$entry" >> "$GITHUB_OUTPUT"
+          report="$summary"
+          if [[ "${DEAD_LINKS:-false}" == 'true' ]]; then
+            report+=$'\n\nThe refresh found failing links, recorded with failure results ("error", "timeout") in the cache diff: triage before merging.'
+          fi
+          echo "Refresh report:"
+          echo "$report"
+          delimiter="$(openssl rand -hex 16)"
+          {
+            echo "report<<$delimiter"
+            printf '%s\n' "$report"
+            echo "$delimiter"
+            echo "run_line<<$delimiter"
+            echo "- Refresh workflow run with \`refresh_count=${count}\`, and \`prune_more=${PRUNE_MORE}\`."
+            echo "- Pruned ${PRUNED_COUNT:-0} entries."
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Commit link-cache updates
         env:
-          DID_PRUNE: ${{ steps.prune.outputs.did_prune }}
+          PRUNED_COUNT: ${{ steps.prune.outputs.pruned_count }}
         run: |
           git add "$CACHE_FILE"
           if ! git diff-index --quiet --cached HEAD; then
             git commit -m 'Refresh link cache'
-          elif [[ "${DID_PRUNE:-false}" == 'true' ]]; then
-            # Only reachable when the prune itself was a no-op (nothing
-            # eligible): a prune that removed entries always changes the file.
-            echo "::error::Pruning was a no-op: nothing eligible to prune" \
-              "means rotation throughput is zero; investigate."
+          elif [[ -n "${PRUNED_COUNT:-}" ]]; then
+            # A prune that removed entries always changes the file.
+            echo "::error::Pruning removed nothing (refresh_count=0 with no" \
+              "lapsed entries, or no eligible entries): investigate."
             exit 1
           fi
 
@@ -247,32 +280,34 @@ jobs:
               push origin "HEAD:$BRANCH"
           fi
 
-      - name: Create the PR, or refresh its body
+      - name: Create the PR, or comment on a later run
         env:
           GH_TOKEN: ${{ github.token }}
-          DEAD_LINKS: ${{ steps.check.outputs.dead_links }}
-          OLDEST_ENTRY: ${{ steps.oldest.outputs.entry }}
+          REPORT: ${{ steps.summary.outputs.report }}
+          RUN_LINE: ${{ steps.summary.outputs.run_line }}
+          PRUNED_COUNT: ${{ steps.prune.outputs.pruned_count }}
         run: |
           # pipefail for the same reason as the branch step: a transient gh
           # failure below must fail the run, not read as "no open PR" and
           # duplicate-create.
           set -o pipefail
-          # Cache data flows into Markdown here: strip backticks so a
-          # hostile URL can't escape the inline-code span.
-          entry=${OLDEST_ENTRY//\`/}
-          PR_BODY="Refreshes the oldest link-cache entries without an \`expires\` date (default $DEFAULT_REFRESH_COUNT per refresh); for the model, see the [workflow header](https://github.com/${GITHUB_REPOSITORY}/blob/main/.github/workflows/link-cache-refresh.yaml)."
-          PR_BODY="$PR_BODY"$'\n\n'"Oldest entry after this refresh (an \`expires\` entry can be the oldest listed):"$'\n'"\`${entry}\`"
-          if [[ "${DEAD_LINKS:-false}" == 'true' ]]; then
-            PR_BODY="$PR_BODY"$'\n\n'"The refresh found failing links, recorded with failure results (\"error\", \"timeout\") in the cache diff: triage before merging."
-          fi
+          body="${RUN_LINE}"$'\n'"${REPORT}"
           PR_URL=$(gh pr list --state open --base main --head "$BRANCH" \
             --json url,isCrossRepository \
             --jq '.[] | select(.isCrossRepository == false) | .url' \
             | head -n1)
           if [[ -n "$PR_URL" ]]; then
-            echo "Refreshing the body of $PR_URL"
-            gh pr edit "$PR_URL" --body "$PR_BODY"
+            if [[ -z "${PRUNED_COUNT:-}" ]]; then
+              echo "No prune; not adding a PR comment."
+              exit 0
+            fi
+            if [[ "$PRUNED_COUNT" -eq 0 ]]; then
+              echo "Pruned 0 entries; not adding a PR comment."
+              exit 0
+            fi
+            echo "Commenting on $PR_URL"
+            gh pr comment "$PR_URL" --body "$body"
             exit 0
           fi
           gh pr create --base main --head "$BRANCH" \
-            --title 'Refresh link cache' --body "$PR_BODY"
+            --title 'Refresh link cache' --body "$body"
