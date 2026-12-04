@@ -71,7 +71,8 @@ jobs:
         run: |
           count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
           if [[ ! "$count" =~ ^(0|[1-9][0-9]*)$ ]]; then
-            echo "Error: refresh_count must be a whole number, got: $count"
+            echo "::error::refresh_count must be a whole number (without" \
+              "leading 0s), got: $count"
             exit 1
           fi
 
