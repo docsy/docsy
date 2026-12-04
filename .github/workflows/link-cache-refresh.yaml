@@ -9,8 +9,8 @@
 # There is at most one refresh PR at a time (branch bot/link-cache-refresh,
 # PR against main): a scheduled run while the PR is open brings the branch
 # current with main and re-runs the check. The body is written once, when
-# the PR is created. A later run comments only when that run removed
-# entries, with the same lines.
+# the PR is created. Every later run that succeeds comments with the same
+# lines.
 # If the branch exists without an open same-repo PR, it is reset to main
 # and treated as new.
 #
@@ -72,7 +72,7 @@ jobs:
         run: |
           count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
           if [[ ! "$count" =~ ^(0|[1-9][0-9]*)$ ]]; then
-            echo "Error: refresh_count must be a whole number, got: $count"
+            printf '::error::refresh_count must be a whole number (without leading 0s), got: %q\n' "$count"
             exit 1
           fi
 
@@ -180,8 +180,6 @@ jobs:
         run: |
           count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
           echo "Oldest entry before pruning, then the prune:"
-          # `Pruned 0 entries` still exits 0. The comment step needs the
-          # number: a later cache edit is not itself a prune.
           prune_status=0
           prune_out=$(npm run link-cache -- --list 1 --prune "$count") || prune_status=$?
           printf '%s\n' "$prune_out"
@@ -215,9 +213,10 @@ jobs:
           # The build already succeeded (previous step, fails hard), so the
           # exit code here is the link checker's own contract. Exit 1 (dead
           # links) doesn't fail the run: the merge-back has already recorded
-          # the failures in the owned cache, and the PR is where a maintainer
-          # triages them. Exit 2 (preflight: tool/config broken, zero links
-          # verified) is a workflow defect: fail hard.
+          # external failures in the owned cache, the report links this run,
+          # and the PR is where a maintainer triages them. Exit 2 (preflight:
+          # tool/config broken, zero links verified) is a workflow defect:
+          # fail hard.
           LINK_CHECK_STATUS=0
           npm run -C docsy.dev _check:links || LINK_CHECK_STATUS=$?
           echo "Link check exit status: $LINK_CHECK_STATUS"
@@ -241,7 +240,8 @@ jobs:
           fi
           report="$summary"
           if [[ "${DEAD_LINKS:-false}" == 'true' ]]; then
-            report+=$'\n\nThe refresh found failing links, recorded with failure results ("error", "timeout") in the cache diff: triage before merging.'
+            run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+            report+=$'\n\n'"The refresh found failing links: triage before merging. The [run log]($run_url) lists them; failures on external links are also recorded (\"error\", \"timeout\") in the cache diff."
           fi
           echo "Refresh report:"
           echo "$report"
@@ -252,7 +252,7 @@ jobs:
             echo "$delimiter"
             echo "run_line<<$delimiter"
             echo "- Refresh workflow run with \`refresh_count=${count}\`, and \`prune_more=${PRUNE_MORE}\`."
-            echo "- Pruned ${PRUNED_COUNT:-0} entries."
+            echo "- Pruned ${PRUNED_COUNT:-no} entries."
             echo "$delimiter"
           } >> "$GITHUB_OUTPUT"
 
@@ -285,7 +285,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPORT: ${{ steps.summary.outputs.report }}
           RUN_LINE: ${{ steps.summary.outputs.run_line }}
-          PRUNED_COUNT: ${{ steps.prune.outputs.pruned_count }}
         run: |
           # pipefail for the same reason as the branch step: a transient gh
           # failure below must fail the run, not read as "no open PR" and
@@ -297,14 +296,6 @@ jobs:
             --jq '.[] | select(.isCrossRepository == false) | .url' \
             | head -n1)
           if [[ -n "$PR_URL" ]]; then
-            if [[ -z "${PRUNED_COUNT:-}" ]]; then
-              echo "No prune; not adding a PR comment."
-              exit 0
-            fi
-            if [[ "$PRUNED_COUNT" -eq 0 ]]; then
-              echo "Pruned 0 entries; not adding a PR comment."
-              exit 0
-            fi
             echo "Commenting on $PR_URL"
             gh pr comment "$PR_URL" --body "$body"
             exit 0
