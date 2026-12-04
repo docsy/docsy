@@ -8,10 +8,10 @@
 #
 # There is at most one refresh PR at a time (branch bot/link-cache-refresh,
 # PR against main): a scheduled run while the PR is open brings the branch
-# current with main and re-runs the check (refreshing the PR body), but
-# prunes further only when dispatched with prune_more set. If the branch
-# exists without an open same-repo PR, it is reset to main and treated as
-# new.
+# current with main, re-runs the check, and comments on the PR. The body
+# is written once, when the PR is created. A later run prunes further only
+# when dispatched with prune_more set. If the branch exists without an
+# open same-repo PR, it is reset to main and treated as new.
 #
 # The design does not rely on the refresh PR getting its own CI: the link
 # check that matters runs in this workflow, and a maintainer review gates
@@ -221,19 +221,18 @@ jobs:
             echo "::error::The link-cache summary was empty."
             exit 1
           fi
-          # One leading line; the summary is already a Markdown list.
-          body="- Refreshes the oldest ${count} link-cache entries."
-          body+=$'\n'"$summary"
+          report="$summary"
           if [[ "${DEAD_LINKS:-false}" == 'true' ]]; then
-            body+=$'\n\nThe refresh found failing links, recorded with failure results ("error", "timeout") in the cache diff: triage before merging.'
+            report+=$'\n\nThe refresh found failing links, recorded with failure results ("error", "timeout") in the cache diff: triage before merging.'
           fi
-          echo "Refresh PR body:"
-          echo "$body"
+          echo "Refresh report:"
+          echo "$report"
           delimiter="$(openssl rand -hex 16)"
           {
-            echo "cache_summary<<$delimiter"
-            printf '%s\n' "$body"
+            echo "report<<$delimiter"
+            printf '%s\n' "$report"
             echo "$delimiter"
+            echo "count_line=- Refreshes the oldest ${count} link-cache entries."
           } >> "$GITHUB_OUTPUT"
 
       - name: Commit link-cache updates
@@ -261,23 +260,33 @@ jobs:
               push origin "HEAD:$BRANCH"
           fi
 
-      - name: Create the PR, or refresh its body
+      - name: Create the PR, or comment on a later run
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_BODY: ${{ steps.summary.outputs.cache_summary }}
+          REPORT: ${{ steps.summary.outputs.report }}
+          COUNT_LINE: ${{ steps.summary.outputs.count_line }}
+          DID_PRUNE: ${{ steps.prune.outputs.did_prune }}
         run: |
           # pipefail for the same reason as the branch step: a transient gh
           # failure below must fail the run, not read as "no open PR" and
           # duplicate-create.
           set -o pipefail
+          # The body is the creating run. A later run comments, and names
+          # its own count only when it pruned.
+          body="${COUNT_LINE}"$'\n'"${REPORT}"
+          if [[ "${DID_PRUNE:-false}" == 'true' ]]; then
+            note="$body"
+          else
+            note="$REPORT"
+          fi
           PR_URL=$(gh pr list --state open --base main --head "$BRANCH" \
             --json url,isCrossRepository \
             --jq '.[] | select(.isCrossRepository == false) | .url' \
             | head -n1)
           if [[ -n "$PR_URL" ]]; then
-            echo "Refreshing the body of $PR_URL"
-            gh pr edit "$PR_URL" --body "$PR_BODY"
+            echo "Commenting on $PR_URL"
+            gh pr comment "$PR_URL" --body "$note"
             exit 0
           fi
           gh pr create --base main --head "$BRANCH" \
-            --title 'Refresh link cache' --body "$PR_BODY"
+            --title 'Refresh link cache' --body "$body"
