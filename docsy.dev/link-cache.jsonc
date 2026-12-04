@@ -686,7 +686,7 @@
   },
   "https://github.com/apache/airflow-site/": {
     "result": 200,
-    "when": "2026-12-03T02:16:35Z",
+    "when": "2026-12-04T15:29:46Z",
     "via": "lychee",
   },
   "https://github.com/browserslist/browserslist": {
@@ -716,7 +716,7 @@
   },
   "https://github.com/chalin/docsy/blob/849dea0790bbaef5f4f71659824f44045afcd65e/assets/scss/_content.scss#L98": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/chalin/link-cache": {
@@ -781,7 +781,7 @@
   },
   "https://github.com/docsy/docsy-example/issues/285": {
     "result": 200,
-    "when": "2026-12-03T02:15:33Z",
+    "when": "2026-12-04T15:29:44Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy-example/pull/220": {
@@ -1121,12 +1121,12 @@
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/sidebar-tree.html?plain=1": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/sidebar.html?plain=1": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/render-heading.html": {
@@ -1151,27 +1151,27 @@
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/_shortcodes/blocks/cover.html?plain=1": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/_shortcodes/blocks/lead.html?plain=1": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/_shortcodes/blocks/section.html?plain=1": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/_shortcodes/pageinfo.html?plain=1": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/_shortcodes/td/site-build-info/netlify.md?plain=1": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/_td-content-after-header.html": {
@@ -1201,12 +1201,12 @@
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/blog/baseof.html?plain=1": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/community/list.html?plain=1": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/docs/baseof.html": {
@@ -1216,12 +1216,12 @@
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/docs/baseof.html?plain=1": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/theme/layouts/swagger/baseof.html?plain=1": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/theme/package.json": {
@@ -1446,7 +1446,7 @@
   },
   "https://github.com/docsy/docsy/issues/1841": {
     "result": 200,
-    "when": "2026-12-03T02:15:33Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/1845": {
@@ -1481,12 +1481,12 @@
   },
   "https://github.com/docsy/docsy/issues/2001": {
     "result": 200,
-    "when": "2026-12-03T02:15:33Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/2035": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/2047": {
@@ -1521,7 +1521,7 @@
   },
   "https://github.com/docsy/docsy/issues/2243": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:44Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/2266": {
@@ -1541,7 +1541,7 @@
   },
   "https://github.com/docsy/docsy/issues/2289": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/2313": {
@@ -1556,7 +1556,7 @@
   },
   "https://github.com/docsy/docsy/issues/2328": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/2329": {
@@ -1566,12 +1566,12 @@
   },
   "https://github.com/docsy/docsy/issues/2331": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/2332": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:44Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/2347": {
@@ -1586,12 +1586,12 @@
   },
   "https://github.com/docsy/docsy/issues/2390": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/2404": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/2413": {
@@ -1606,7 +1606,7 @@
   },
   "https://github.com/docsy/docsy/issues/2433": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/2501": {
@@ -1761,7 +1761,7 @@
   },
   "https://github.com/docsy/docsy/issues/349": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/375": {
@@ -1926,12 +1926,12 @@
   },
   "https://github.com/docsy/docsy/issues/new?title=Docsy%200.10%20release%20report": {
     "result": 200,
-    "when": "2026-12-03T02:16:34Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/new?title=Docsy%200.9%20release%20report": {
     "result": 200,
-    "when": "2026-12-03T02:16:35Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/new?title=Docsy%202024%20Review:%20Adoptions%20and%20Enhancements": {
@@ -2221,7 +2221,7 @@
   },
   "https://github.com/docsy/docsy/issues?q=is%3Aissue%20state%3Aclosed%20sort%3Areactions-%2B1-desc%20closed%3A2025-01-01..2025-12-31": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/milestone/2": {
@@ -2386,7 +2386,7 @@
   },
   "https://github.com/docsy/docsy/pull/2082": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/pull/2160": {
@@ -2551,7 +2551,7 @@
   },
   "https://github.com/docsy/docsy/pull/2505/changes": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/pull/2524": {
@@ -2626,7 +2626,7 @@
   },
   "https://github.com/docsy/docsy/pull/2583": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/pull/2586": {
@@ -2661,7 +2661,7 @@
   },
   "https://github.com/docsy/docsy/pull/2602": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/pull/2603": {
@@ -3208,7 +3208,7 @@
   },
   "https://github.com/gohugoio/hugo/issues/14361": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/gohugoio/hugo/issues/7483": {
@@ -3223,7 +3223,7 @@
   },
   "https://github.com/gohugoio/hugo/pull/14363": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/gohugoio/hugo/releases": {
@@ -3233,7 +3233,7 @@
   },
   "https://github.com/gohugoio/hugo/releases/tag/v0.112.0": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/gohugoio/hugo/releases/tag/v0.120.0": {
@@ -3243,12 +3243,12 @@
   },
   "https://github.com/gohugoio/hugo/releases/tag/v0.123.0": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/gohugoio/hugo/releases/tag/v0.152.0": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/gohugoio/hugo/releases/tag/v0.153.0": {
@@ -3258,7 +3258,7 @@
   },
   "https://github.com/gohugoio/hugo/releases/tag/v0.154.4": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/gohugoio/hugo/releases/tag/v0.155.3": {
@@ -3353,7 +3353,7 @@
   },
   "https://github.com/grpc/grpc.io/issues/1389": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/gwatts/mostlydocs/": {
@@ -3363,17 +3363,17 @@
   },
   "https://github.com/in-toto/in-toto.io/issues/76": {
     "result": 200,
-    "when": "2026-12-03T02:15:33Z",
+    "when": "2026-12-04T15:29:44Z",
     "via": "lychee",
   },
   "https://github.com/jaegertracing/documentation/issues/746": {
     "result": 200,
-    "when": "2026-12-03T02:15:35Z",
+    "when": "2026-12-04T15:29:46Z",
     "via": "lychee",
   },
   "https://github.com/jakejarvis/hugo-extended/issues/183": {
     "result": 200,
-    "when": "2026-12-03T02:15:33Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://github.com/jakejarvis/hugo-extended/releases": {
@@ -3388,7 +3388,7 @@
   },
   "https://github.com/jmooring": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/jmooring/hvm": {
@@ -3398,7 +3398,7 @@
   },
   "https://github.com/kentcdodds/cross-env/issues/257": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/kubeflow/website": {
@@ -3408,42 +3408,42 @@
   },
   "https://github.com/kubernetes/website": {
     "result": 200,
-    "when": "2026-12-03T02:15:33Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/kubernetes/website/issues/22726": {
     "result": 200,
-    "when": "2026-12-03T02:15:33Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/kubernetes/website/issues/22727": {
     "result": 200,
-    "when": "2026-12-03T02:15:33Z",
+    "when": "2026-12-04T15:29:44Z",
     "via": "lychee",
   },
   "https://github.com/kubernetes/website/issues/22730": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/kubernetes/website/issues/41171": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/kubernetes/website/issues/44002": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:44Z",
     "via": "lychee",
   },
   "https://github.com/kubernetes/website/issues/48807": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:44Z",
     "via": "lychee",
   },
   "https://github.com/kubernetes/website/pull/48721": {
     "result": 200,
-    "when": "2026-12-03T02:15:35Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/layer5io/docs": {
@@ -3473,7 +3473,7 @@
   },
   "https://github.com/nvm-sh/nvm": {
     "result": 200,
-    "when": "2026-12-03T02:15:33Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/nvm-sh/nvm/blob/master/README.md#installing-and-updating": {
@@ -3503,12 +3503,12 @@
   },
   "https://github.com/open-telemetry/opentelemetry.io/issues/4023": {
     "result": 200,
-    "when": "2026-12-03T02:15:33Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry.io/issues/4990": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:44Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry.io/issues?q=label%3Adocsy+is%3Aclosed+closed%3A%3E2023-03-03": {
@@ -3523,12 +3523,12 @@
   },
   "https://github.com/open-telemetry/opentelemetry.io/pull/8850": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry.io/pull/9070": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/shared-workflows/blob/main/zizmor/README.md": {
@@ -3563,7 +3563,7 @@
   },
   "https://github.com/sarahmaddox": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/sass/dart-sass/pull/2413": {
@@ -3583,12 +3583,12 @@
   },
   "https://github.com/theupdateframework/theupdateframework.io/pull/105": {
     "result": 200,
-    "when": "2026-12-03T02:15:34Z",
+    "when": "2026-12-04T15:29:45Z",
     "via": "lychee",
   },
   "https://github.com/theupdateframework/theupdateframework.io/pull/126": {
     "result": 200,
-    "when": "2026-12-03T02:15:33Z",
+    "when": "2026-12-04T15:29:43Z",
     "via": "lychee",
   },
   "https://github.com/twbs/bootstrap/blob/v5.2.3/scss/_functions.scss": {
@@ -3663,7 +3663,7 @@
   },
   "https://gitprotect.io/blog/how-to-use-github-repository-templates/": {
     "result": 200,
-    "when": "2026-12-03T02:16:09Z",
+    "when": "2026-12-04T15:29:40Z",
     "via": "lychee",
   },
   "https://go.dev/": {
@@ -4283,22 +4283,22 @@
   },
   "https://main--docsydocs.netlify.app/blog/2022/hello/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2023/0.7.x/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2023/bootstrap-5-migration/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2023/priorities-for-2024/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2024/0.10.0/": {
@@ -4308,7 +4308,7 @@
   },
   "https://main--docsydocs.netlify.app/blog/2024/0.9.0/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2024/year-in-review/": {
@@ -4328,47 +4328,47 @@
   },
   "https://main--docsydocs.netlify.app/blog/2026/0.14.0/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2026/0.15.0/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2026/0.16.0/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2026/0.17.0/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2026/0.18.1/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2026/0.19.0/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2026/hugo-0.152.0+/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2026/hugo-0.158.0+/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2026/hugo-0.165.0+/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/community/": {
@@ -4533,12 +4533,12 @@
   },
   "https://main--docsydocs.netlify.app/docs/get-started/docsy-as-module/installation-prerequisites/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/docs/get-started/docsy-as-module/start-from-scratch/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/docs/get-started/other-options/": {
@@ -4573,7 +4573,7 @@
   },
   "https://main--docsydocs.netlify.app/docs/update/hugo-module/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/docs/update/npm-package/": {
@@ -5095,22 +5095,22 @@
   },
   "https://www.docsy.dev/blog/2022/hello/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2023/0.7.x/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2023/bootstrap-5-migration/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2023/priorities-for-2024/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2024/0.10.0/": {
@@ -5120,12 +5120,12 @@
   },
   "https://www.docsy.dev/blog/2024/0.9.0/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2024/year-in-review/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2025/0.12.0/": {
@@ -5140,27 +5140,27 @@
   },
   "https://www.docsy.dev/blog/2026/0.14.0/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2026/0.15.0/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2026/0.16.0/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2026/0.17.0/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2026/0.18.1/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   // Live when the 0.19.0 post is published.
@@ -5172,17 +5172,17 @@
   },
   "https://www.docsy.dev/blog/2026/hugo-0.152.0+/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2026/hugo-0.158.0+/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/blog/2026/hugo-0.165.0+/": {
     "result": 200,
-    "when": "2026-12-03T02:15:32Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/community/": {
@@ -5347,7 +5347,7 @@
   },
   "https://www.docsy.dev/docs/get-started/docsy-as-module/installation-prerequisites/": {
     "result": 200,
-    "when": "2026-12-03T02:15:31Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/docs/get-started/docsy-as-module/start-from-scratch/": {
@@ -5362,12 +5362,12 @@
   },
   "https://www.docsy.dev/docs/get-started/troubleshooting/": {
     "result": 200,
-    "when": "2026-12-03T02:15:30Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/docs/language/": {
     "result": 200,
-    "when": "2026-12-03T02:15:30Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/docs/update/": {
@@ -5377,22 +5377,22 @@
   },
   "https://www.docsy.dev/docs/update/convert-site-to-module/": {
     "result": 200,
-    "when": "2026-12-03T02:15:30Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/docs/update/git/": {
     "result": 200,
-    "when": "2026-12-03T02:15:30Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/docs/update/hugo-module/": {
     "result": 200,
-    "when": "2026-12-03T02:15:30Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/docs/update/npm-package/": {
     "result": 200,
-    "when": "2026-12-03T02:15:30Z",
+    "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/examples/": {
