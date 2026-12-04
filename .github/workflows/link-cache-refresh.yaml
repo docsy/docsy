@@ -71,8 +71,8 @@ jobs:
       - name: Validate inputs
         run: |
           count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
-          if [[ ! "$count" =~ ^[1-9][0-9]*$ || "$count" -eq 0 ]]; then
-            echo "Error: refresh_count must be a positive number, got: $count"
+          if [[ ! "$count" =~ ^(0|[1-9][0-9]*)$ ]]; then
+            echo "Error: refresh_count must be a whole number, got: $count"
             exit 1
           fi
 
