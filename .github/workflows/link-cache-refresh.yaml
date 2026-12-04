@@ -228,6 +228,7 @@ jobs:
         id: summary
         env:
           DEAD_LINKS: ${{ steps.check.outputs.dead_links }}
+          PRUNED_COUNT: ${{ steps.prune.outputs.pruned_count }}
         run: |
           count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
           summary=$(npm run -s link-cache -- -s)
@@ -246,7 +247,7 @@ jobs:
             echo "report<<$delimiter"
             printf '%s\n' "$report"
             echo "$delimiter"
-            echo "run_line=- Refresh workflow run with \`refresh_count=${count}\`, and \`prune_more=${PRUNE_MORE}\`."
+            echo "run_line=- Refresh workflow run with \`refresh_count=${count}\`, and \`prune_more=${PRUNE_MORE}\`: pruned ${PRUNED_COUNT:-0} entries."
           } >> "$GITHUB_OUTPUT"
 
       - name: Commit link-cache updates
