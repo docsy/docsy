@@ -210,17 +210,31 @@ jobs:
             echo "dead_links=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Report the oldest entry after the refresh
-        id: oldest
+      - name: Summarize the link cache
+        id: summary
+        env:
+          DEAD_LINKS: ${{ steps.check.outputs.dead_links }}
         run: |
-          entry=$(npm run -s link-cache -- --list 1 | grep -m1 '^ ' || true)
-          if [[ -z "$entry" ]]; then
-            echo "::error::Reading the oldest cache entry failed: the cache" \
-              "or the list output format is broken."
+          count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
+          summary=$(npm run -s link-cache -- -s)
+          if [[ -z "$summary" ]]; then
+            echo "::error::The link-cache summary was empty."
             exit 1
           fi
-          echo "Oldest entry after the refresh: $entry"
-          echo "entry=$entry" >> "$GITHUB_OUTPUT"
+          # One leading line; the summary is already a Markdown list.
+          body="- Refreshes the oldest ${count} link-cache entries."
+          body+=$'\n'"$summary"
+          if [[ "${DEAD_LINKS:-false}" == 'true' ]]; then
+            body+=$'\n\nThe refresh found failing links, recorded with failure results ("error", "timeout") in the cache diff: triage before merging.'
+          fi
+          echo "Refresh PR body:"
+          echo "$body"
+          delimiter="$(openssl rand -hex 16)"
+          {
+            echo "cache_summary<<$delimiter"
+            printf '%s\n' "$body"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Commit link-cache updates
         env:
@@ -250,21 +264,12 @@ jobs:
       - name: Create the PR, or refresh its body
         env:
           GH_TOKEN: ${{ github.token }}
-          DEAD_LINKS: ${{ steps.check.outputs.dead_links }}
-          OLDEST_ENTRY: ${{ steps.oldest.outputs.entry }}
+          PR_BODY: ${{ steps.summary.outputs.cache_summary }}
         run: |
           # pipefail for the same reason as the branch step: a transient gh
           # failure below must fail the run, not read as "no open PR" and
           # duplicate-create.
           set -o pipefail
-          # Cache data flows into Markdown here: strip backticks so a
-          # hostile URL can't escape the inline-code span.
-          entry=${OLDEST_ENTRY//\`/}
-          PR_BODY="Refreshes the oldest link-cache entries without an \`expires\` date (default $DEFAULT_REFRESH_COUNT per refresh); for the model, see the [workflow header](https://github.com/${GITHUB_REPOSITORY}/blob/main/.github/workflows/link-cache-refresh.yaml)."
-          PR_BODY="$PR_BODY"$'\n\n'"Oldest entry after this refresh (an \`expires\` entry can be the oldest listed):"$'\n'"\`${entry}\`"
-          if [[ "${DEAD_LINKS:-false}" == 'true' ]]; then
-            PR_BODY="$PR_BODY"$'\n\n'"The refresh found failing links, recorded with failure results (\"error\", \"timeout\") in the cache diff: triage before merging."
-          fi
           PR_URL=$(gh pr list --state open --base main --head "$BRANCH" \
             --json url,isCrossRepository \
             --jq '.[] | select(.isCrossRepository == false) | .url' \
