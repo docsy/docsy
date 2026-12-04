@@ -72,8 +72,6 @@ jobs:
         run: |
           count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
           if [[ ! "$count" =~ ^(0|[1-9][0-9]*)$ ]]; then
-            # %q keeps the value on one line: a second line could be read as
-            # a workflow command.
             printf '::error::refresh_count must be a whole number (without leading 0s), got: %q\n' "$count"
             exit 1
           fi
