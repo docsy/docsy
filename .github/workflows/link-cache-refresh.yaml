@@ -244,10 +244,6 @@ jobs:
           fi
           echo "Refresh report:"
           echo "$report"
-          pruned_line='- No prune this run.'
-          if [[ -n "${PRUNED_COUNT:-}" ]]; then
-            pruned_line="- Pruned ${PRUNED_COUNT} entries."
-          fi
           delimiter="$(openssl rand -hex 16)"
           {
             echo "report<<$delimiter"
@@ -255,7 +251,7 @@ jobs:
             echo "$delimiter"
             echo "run_line<<$delimiter"
             echo "- Refresh workflow run with \`refresh_count=${count}\`, and \`prune_more=${PRUNE_MORE}\`."
-            echo "$pruned_line"
+            echo "- Pruned ${PRUNED_COUNT:-no} entries."
             echo "$delimiter"
           } >> "$GITHUB_OUTPUT"
 
