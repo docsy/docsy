@@ -31,8 +31,8 @@ on:
     inputs:
       refresh_count:
         description:
-          Oldest link-cache entries without an expires date to refresh (plus any
-          whose expires date has lapsed).
+          Oldest link-cache entries without an expires date to refresh (0 for
+          none), plus any whose expires date has lapsed.
         default: &default_refresh_count 300
         type: number
       prune_more:
@@ -264,10 +264,9 @@ jobs:
           if ! git diff-index --quiet --cached HEAD; then
             git commit -m 'Refresh link cache'
           elif [[ -n "${PRUNED_COUNT:-}" ]]; then
-            # Only reachable when the prune itself was a no-op (nothing
-            # eligible): a prune that removed entries always changes the file.
-            echo "::error::Pruning was a no-op: nothing eligible to prune" \
-              "means rotation throughput is zero; investigate."
+            # A prune that removed entries always changes the file.
+            echo "::error::Pruning removed nothing (refresh_count=0 with no" \
+              "lapsed entries, or no eligible entries): investigate."
             exit 1
           fi
 
