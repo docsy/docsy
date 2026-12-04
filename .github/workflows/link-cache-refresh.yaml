@@ -9,8 +9,8 @@
 # There is at most one refresh PR at a time (branch bot/link-cache-refresh,
 # PR against main): a scheduled run while the PR is open brings the branch
 # current with main and re-runs the check. The body is written once, when
-# the PR is created. A later run comments only when it pruned, with the
-# same lines, and prunes further only when dispatched with prune_more set.
+# the PR is created. A later run comments only when that run removed
+# entries, with the same lines.
 # If the branch exists without an open same-repo PR, it is reset to main
 # and treated as new.
 #
@@ -178,8 +178,21 @@ jobs:
         run: |
           count="${REFRESH_COUNT:-$DEFAULT_REFRESH_COUNT}"
           echo "Oldest entry before pruning, then the prune:"
-          npm run link-cache -- --list 1 --prune "$count"
-          echo "did_prune=true" >> "$GITHUB_OUTPUT"
+          # `Pruned 0 entries` still exits 0. The comment step needs the
+          # number: a later cache edit is not itself a prune.
+          prune_status=0
+          prune_out=$(npm run link-cache -- --list 1 --prune "$count") || prune_status=$?
+          printf '%s\n' "$prune_out"
+          if [[ "$prune_status" -ne 0 ]]; then
+            exit "$prune_status"
+          fi
+          re=$'(^|\n)Pruned ([0-9]+) entr(y|ies):'
+          if [[ "$prune_out" =~ $re ]]; then
+            echo "pruned_count=${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::The prune command did not report a removal count."
+            exit 1
+          fi
 
       - name: Build the site
         run: npm run -C docsy.dev build
@@ -238,12 +251,12 @@ jobs:
 
       - name: Commit link-cache updates
         env:
-          DID_PRUNE: ${{ steps.prune.outputs.did_prune }}
+          PRUNED_COUNT: ${{ steps.prune.outputs.pruned_count }}
         run: |
           git add "$CACHE_FILE"
           if ! git diff-index --quiet --cached HEAD; then
             git commit -m 'Refresh link cache'
-          elif [[ "${DID_PRUNE:-false}" == 'true' ]]; then
+          elif [[ -n "${PRUNED_COUNT:-}" ]]; then
             # Only reachable when the prune itself was a no-op (nothing
             # eligible): a prune that removed entries always changes the file.
             echo "::error::Pruning was a no-op: nothing eligible to prune" \
@@ -266,7 +279,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPORT: ${{ steps.summary.outputs.report }}
           RUN_LINE: ${{ steps.summary.outputs.run_line }}
-          DID_PRUNE: ${{ steps.prune.outputs.did_prune }}
+          PRUNED_COUNT: ${{ steps.prune.outputs.pruned_count }}
         run: |
           # pipefail for the same reason as the branch step: a transient gh
           # failure below must fail the run, not read as "no open PR" and
@@ -278,8 +291,12 @@ jobs:
             --jq '.[] | select(.isCrossRepository == false) | .url' \
             | head -n1)
           if [[ -n "$PR_URL" ]]; then
-            if [[ "${DID_PRUNE:-false}" != 'true' ]]; then
-              echo "No prune; leaving the PR body unchanged."
+            if [[ -z "${PRUNED_COUNT:-}" ]]; then
+              echo "No prune; not adding a PR comment."
+              exit 0
+            fi
+            if [[ "$PRUNED_COUNT" -eq 0 ]]; then
+              echo "Pruned 0 entries; not adding a PR comment."
               exit 0
             fi
             echo "Commenting on $PR_URL"
