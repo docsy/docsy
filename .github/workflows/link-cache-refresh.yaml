@@ -8,10 +8,11 @@
 #
 # There is at most one refresh PR at a time (branch bot/link-cache-refresh,
 # PR against main): a scheduled run while the PR is open brings the branch
-# current with main, re-runs the check, and comments on the PR. The body
-# is written once, when the PR is created. A later run prunes further only
-# when dispatched with prune_more set. If the branch exists without an
-# open same-repo PR, it is reset to main and treated as new.
+# current with main and re-runs the check. The body is written once, when
+# the PR is created. A later run comments only when it pruned, with the
+# same lines, and prunes further only when dispatched with prune_more set.
+# If the branch exists without an open same-repo PR, it is reset to main
+# and treated as new.
 #
 # The design does not rely on the refresh PR getting its own CI: the link
 # check that matters runs in this workflow, and a maintainer review gates
@@ -232,7 +233,7 @@ jobs:
             echo "report<<$delimiter"
             printf '%s\n' "$report"
             echo "$delimiter"
-            echo "count_line=- Refreshes the oldest ${count} link-cache entries."
+            echo "run_line=- Refresh workflow run with \`refresh_count=${count}\`, and \`prune_more=${PRUNE_MORE}\`."
           } >> "$GITHUB_OUTPUT"
 
       - name: Commit link-cache updates
@@ -264,28 +265,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPORT: ${{ steps.summary.outputs.report }}
-          COUNT_LINE: ${{ steps.summary.outputs.count_line }}
+          RUN_LINE: ${{ steps.summary.outputs.run_line }}
           DID_PRUNE: ${{ steps.prune.outputs.did_prune }}
         run: |
           # pipefail for the same reason as the branch step: a transient gh
           # failure below must fail the run, not read as "no open PR" and
           # duplicate-create.
           set -o pipefail
-          # The body is the creating run. A later run comments, and names
-          # its own count only when it pruned.
-          body="${COUNT_LINE}"$'\n'"${REPORT}"
-          if [[ "${DID_PRUNE:-false}" == 'true' ]]; then
-            note="$body"
-          else
-            note="$REPORT"
-          fi
+          body="${RUN_LINE}"$'\n'"${REPORT}"
           PR_URL=$(gh pr list --state open --base main --head "$BRANCH" \
             --json url,isCrossRepository \
             --jq '.[] | select(.isCrossRepository == false) | .url' \
             | head -n1)
           if [[ -n "$PR_URL" ]]; then
+            if [[ "${DID_PRUNE:-false}" != 'true' ]]; then
+              echo "No prune; leaving the PR body unchanged."
+              exit 0
+            fi
             echo "Commenting on $PR_URL"
-            gh pr comment "$PR_URL" --body "$note"
+            gh pr comment "$PR_URL" --body "$body"
             exit 0
           fi
           gh pr create --base main --head "$BRANCH" \
