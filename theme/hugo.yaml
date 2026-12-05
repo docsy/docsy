@@ -8,6 +8,7 @@ params:
       tabpane-persist: { enable: true }
       markmap: { enable: false, version: 0.18.13 }
       mermaid: { enable: true, version: 11.17.2 }
+      predictygraph: { enable: false, version: 0.5.0 }
   katex:
     version: 0.19.1
   redoc:
