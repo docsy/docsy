@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const root = path.join(import.meta.dirname, '..');
@@ -16,14 +16,13 @@ const pinned = /^v(\d+\.\d+\.\d+)/.exec(
 )?.[1];
 if (!pinned) fail('.hvm does not start with a version, vX.Y.Z');
 
-// While hugo-extended provides Hugo: its binary, since on Windows npm links
-// its bin as a .cmd shim, which Node cannot start without a shell.
-const provided = path.join(
-  root,
-  'node_modules/hugo-extended/bin',
-  process.platform === 'win32' ? 'hugo.exe' : 'hugo',
-);
-const hugo = existsSync(provided) ? provided : 'hugo';
+// hvm's cached binary for the pin, when it has one; else a hugo on PATH.
+// hvm reads .hvm from its working directory only.
+const hvm = spawnSync('hvm', ['status', '--printExecPathCached'], {
+  cwd: root,
+  encoding: 'utf8',
+});
+const hugo = (hvm.status === 0 && hvm.stdout.trim()) || 'hugo';
 
 const probe = spawnSync(hugo, ['version'], { encoding: 'utf8' });
 if (probe.error) fail(probe.error.message);
