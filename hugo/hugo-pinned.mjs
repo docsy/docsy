@@ -11,9 +11,9 @@ function fail(message) {
   process.exit(1);
 }
 
-let pin;
+let pinned;
 try {
-  pin = parsePin(readFileSync(path.join(root, '.hvm'), 'utf8'));
+  pinned = parsePin(readFileSync(path.join(root, '.hvm'), 'utf8'));
 } catch (error) {
   fail(`cannot read the pin: ${error.message}`);
 }
@@ -30,10 +30,10 @@ const hugo = existsSync(provided) ? provided : 'hugo';
 const probe = spawnSync(hugo, ['version'], { encoding: 'utf8' });
 if (probe.error) fail(probe.error.message);
 const version = /^hugo v(\d+\.\d+\.\d+)-[0-9a-f]+[+ ]/.exec(probe.stdout)?.[1];
-if (version !== pin.version) {
+if (version !== pinned) {
   fail(
     `${hugo} is Hugo ${version ?? 'of an unknown version'}, ` +
-      `not the pinned ${pin.version}`,
+      `not the pinned ${pinned}`,
   );
 }
 

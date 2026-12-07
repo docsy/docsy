@@ -1,14 +1,10 @@
-const number = '(?:0|[1-9]\\d*)';
-const pin = new RegExp(
-  `^v(${number}\\.${number}\\.${number})/(standard|extended)\\r?\\n?$`,
-);
+// Only the version is read. What follows the slash is hvm's to check.
+const pin = /^v(\d+\.\d+\.\d+)(?:\/.*)?\r?\n?$/;
 
 export function parsePin(text) {
-  const match = pin.exec(text);
-  if (!match) {
-    throw new Error(
-      'expected vX.Y.Z/EDITION, EDITION being standard or extended',
-    );
+  const version = pin.exec(text)?.[1];
+  if (!version) {
+    throw new Error('expected vX.Y.Z, optionally followed by /EDITION');
   }
-  return { version: match[1], edition: match[2] };
+  return version;
 }
