@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
-  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -17,8 +16,7 @@ import { extractFaviconLinks } from './lib/extract.mjs';
 
 const repoDir = fileURLToPath(new URL('../../../', import.meta.url));
 const themesDir = repoDir.replace(/\/$/, '');
-const hugoBin = join(repoDir, 'node_modules', '.bin', 'hugo');
-const hugo = existsSync(hugoBin) ? hugoBin : 'hugo';
+const hugoPinned = join(repoDir, 'hugo', 'hugo-pinned.mjs');
 
 // Build a throwaway site that uses the theme, optionally with a site-supplied
 // favicons partial and/or files in `static/`, and return the favicon `<link>`
@@ -58,8 +56,9 @@ function buildSiteFavicons(
       );
     }
     const res = spawnSync(
-      hugo,
+      process.execPath,
       [
+        hugoPinned,
         '--themesDir',
         themesDir,
         '--cleanDestinationDir',
