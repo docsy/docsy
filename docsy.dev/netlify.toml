@@ -1,5 +1,3 @@
-# Hugo comes from the pinned hugo-extended npm dep, not a HUGO_VERSION env var.
-
 # The build "base" is set to docsy.dev via the Netlify web UI.
 
 [build]
@@ -8,6 +6,9 @@ command = "npm run _netlify:prepare && npm run -C docsy.dev build:preview"
 
 [build.environment]
 GO_VERSION = "1.25.5"
+# Netlify's own Hugo, which the shim (hugo/hugo-pinned.mjs) runs only if it is
+# the version pinned in .hvm: bump the two together.
+HUGO_VERSION = "0.166.0"
 # Netlify clones into a dir named "repo"; the theme lives in repo's theme/ subdir.
 HUGO_THEME = "repo/theme"
 # Constrain Netlify's automatic npm install to resolution only: no tree
