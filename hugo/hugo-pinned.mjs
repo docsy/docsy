@@ -31,7 +31,7 @@ const version = /^hugo v(\d+\.\d+\.\d+)-[0-9a-f]+[+ ]/.exec(probe.stdout)?.[1];
 if (version !== pinned) {
   fail(
     `${hugo} is Hugo ${version ?? 'of an unknown version'}, ` +
-      `not the pinned ${pinned}`,
+      `not the ${pinned} pinned in .hvm`,
   );
 }
 

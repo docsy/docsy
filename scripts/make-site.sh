@@ -10,7 +10,7 @@ DOCSY_REPO=$DOCSY_REPO_DEFAULT
 DOCSY_VERS=""
 DOCSY_SRC="NPM"
 FORCE_DELETE=false
-# No fallback when the repo install is absent; bare-npx rationale:
+# The repo's pinned Hugo, through its shim; bare-npx rationale:
 # tests/runner-lint.test.mjs. Exported for the scaffolded site's hugo
 # script (see _npm_install).
 : "${HUGO:=$SCRIPT_DIR/../hugo/hugo-pinned.mjs}"
