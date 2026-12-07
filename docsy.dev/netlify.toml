@@ -5,10 +5,7 @@ publish = "docsy.dev/public"
 command = "npm run _netlify:prepare && npm run -C docsy.dev build:preview"
 
 [build.environment]
-GO_VERSION = "1.25.5"
-# Netlify's own Hugo, which the shim (hugo/hugo-pinned.mjs) runs only if it is
-# the version pinned in .hvm: bump the two together.
-HUGO_VERSION = "0.166.0"
+GO_VERSION = "1.27.4"
 # Netlify clones into a dir named "repo"; the theme lives in repo's theme/ subdir.
 HUGO_THEME = "repo/theme"
 # Constrain Netlify's automatic npm install to resolution only: no tree
