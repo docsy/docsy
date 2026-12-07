@@ -1,7 +1,6 @@
-// Shared guard under the update:hugo and update:theme-dep scripts: the
-// scripts own target policy (the package, the flags that route it to
-// its manifest, any follow-up steps); this helper owns the cross-target
-// install invariants.
+// Guard under the update:theme-dep script: the script owns target policy
+// (the package, the flags that route it to its manifest, any follow-up
+// steps); this helper owns the install invariants.
 
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -17,10 +16,7 @@ const repoRoot = path.resolve(
 // exactly the reviewed release.
 export const STABLE_SEMVER = /^(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}$/;
 
-const USAGE = [
-  'usage: npm run update:hugo -- X.Y.Z',
-  '       npm run update:theme-dep -- PKG X.Y.Z',
-].join('\n');
+const USAGE = 'usage: npm run update:theme-dep -- PKG X.Y.Z';
 
 export function declaredDeps({ root = repoRoot } = {}) {
   const manifest = (relPath) =>
@@ -62,8 +58,8 @@ export function updateDep(argv, { env = process.env, spawn = spawnSync } = {}) {
     console.error(args);
     return 1;
   }
-  // npm's JavaScript CLI directly, like rebuild-hugo-extended.mjs: no
-  // command shell, and no PATH lookup an interposer could intercept.
+  // npm's JavaScript CLI directly: no command shell, and no PATH lookup an
+  // interposer could intercept.
   const npmExecPath = env.npm_execpath;
   if (!npmExecPath) {
     console.error('npm_execpath is unavailable; run this script through npm');

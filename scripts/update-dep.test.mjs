@@ -117,10 +117,6 @@ test('membership follows the targeted manifest', () => {
 
 test('the real manifests declare the managed dependencies', () => {
   const actual = declaredDeps();
-  assert.ok(
-    actual.root.includes('hugo-extended'),
-    'hugo-extended is a root devDependency',
-  );
   for (const name of deps.theme) {
     assert.ok(actual.theme.includes(name), `${name} is a theme dependency`);
   }
@@ -129,7 +125,7 @@ test('the real manifests declare the managed dependencies', () => {
 test('spawns run npm-cli.js under the current node, from the repo root', () => {
   const calls = [];
   const env = { npm_execpath: '/npm/bin/npm-cli.js' };
-  const status = updateDep(['hugo-extended', '-D', '0.165.0'], {
+  const status = updateDep(['bootstrap', '--workspace=theme', '5.3.9'], {
     env,
     spawn: (file, args, options) => {
       calls.push({ file, args, options });
@@ -152,7 +148,7 @@ test('spawns run npm-cli.js under the current node, from the repo root', () => {
 
 test('a missing npm_execpath fails closed without spawning', () => {
   const calls = [];
-  const status = updateDep(['hugo-extended', '-D', '0.165.0'], {
+  const status = updateDep(['bootstrap', '--workspace=theme', '5.3.9'], {
     env: {},
     spawn: (...args) => {
       calls.push(args);

@@ -29,7 +29,7 @@
     "_commit:public": "npm run -C docsy.dev _commit:public",
     "_cp:bs-scrollspy": "perl scripts/scrollspy-patch/extract-method.pl",
     "_gen-chroma-styles": "bash -c scripts/gen-chroma-styles.sh",
-    "_install:safe:post": "node scripts/rebuild-hugo-extended.mjs && npm run install:theme-deps",
+    "_install:safe:post": "npm run install:theme-deps",
     "_install:safe:pre": "npm ci --ignore-scripts --no-audit --no-fund",
     "_netlify:prepare": "npm run -s is:clean && npm run install:safe && npm run -s is:clean && npm run -s _netlify:set-build-id",
     "_netlify:set-build-id": "test -n \"$COMMIT_REF\" || { echo 'COMMIT_REF is not set' >&2; exit 1; } && npm run -s set:version -- --id \"$(echo \"$COMMIT_REF\" | cut -c1-8)\"",
@@ -44,8 +44,6 @@
     "_test:fix-clean": "npm run fix-for-test && npm run -s is:clean",
     "_test:full:common": "npm run _test:fix-clean && npm run test:repo",
     "_test:full:pre": "npm run _prepare && npm run -s is:clean",
-    "_test:supply-chain": "node --test tests/supply-chain-audit.test.mjs",
-    "approve:hugo": "npm run _install:safe:pre && npm approve-scripts --allow-scripts-pin hugo-extended && npm run -s _test:supply-chain && npm run _install:safe:post",
     "build": "npm run -C docsy.dev build --",
     "check:afdocs:dev": "npm run -s _check:afdocs -- http://localhost:1313 | awk '/./{if(s)printf \"%s\",b; b=\"\"; print; s=1; next} s{b=b RS}' | tee docsy.dev/content/en/docs/content/agent-support/afdocs-scorecard.txt",
     "check:format": "npm list prettier && npm run _check:format && npm run -s -C docsy.dev check:format || (echo '[help] Run: npm run fix:format'; exit 1)",
@@ -83,11 +81,10 @@
     "test": "npm run fix-and-test",
     "update::post": "echo; echo 'IMPORTANT! Run the following in case the ScrollSpy patch needs to be updated:\n  npm run _prepare'; echo",
     "update:goldens": "npm run -C docsy.dev update:goldens && npm run update:markup-goldens && npm run update:scripts-goldens",
-    "update:hugo": "node scripts/update-dep.mjs hugo-extended -D",
     "update:markup-goldens": "node tests/fixture-site/update-markup-goldens.mjs",
     "update:scripts-goldens": "node tests/fixture-site/update-scripts-goldens.mjs",
     "update:packages:all": "npm run update:packages --workspaces --include-workspace-root",
-    "update:packages": "bash -c 'npm-check-updates -u -x hugo-extended \"$@\" && npm run -s update::post' -",
+    "update:packages": "bash -c 'npm-check-updates -u \"$@\" && npm run -s update::post' -",
     "update:theme-dep": "bash -c 'node scripts/update-dep.mjs \"$1\" --workspace=theme \"$2\" && npm run -s _sync:theme-lock && npm run -s install:theme-deps && npm run -s update::post' -",
     "update:visual-goldens": "UPDATE_VISUAL_GOLDENS=1 npm run test:visual",
     "update:visual-goldens:linux": "node tests/visual/update-goldens-linux.mjs",
@@ -113,13 +110,11 @@
   },
   "overridesComment": "Reviewed security floors, each with its rationale and retirement rule in tests/supply-chain-audit.test.mjs (REVIEWED_OVERRIDES).",
   "overrides": {
-    "adm-zip": "^0.6.1",
     "katex": "^0.18.2"
   },
   "spelling": "cSpell:ignore uall -",
   "allowScripts": {
     "@parcel/watcher": false,
-    "puppeteer": false,
-    "hugo-extended@0.166.0": true
+    "puppeteer": false
   }
 }

@@ -20,8 +20,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse, parseDocument } from 'yaml';
 
-import { UNSAFE_HUGO_ENV } from '../scripts/rebuild-hugo-extended.mjs';
-
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
@@ -71,16 +69,12 @@ const lockEntries = (lock) =>
 // Deliberately duplicated from runner-lint.test.mjs: one regex line beats
 // a cross-test-file import.
 const altRunner = /\b(yarn|pnpm|bunx?|corepack)\b/;
-// One home for the unsafe-installer-control names: the runtime helper
-// exports the list; its unit test pins the content literally.
-const unsafeHugoEnv = new Set(UNSAFE_HUGO_ENV);
 const envLeavesInstallConfigUntouched = (key) => {
   const normalized = key.toUpperCase();
   return (
     !normalized.startsWith('NPM_CONFIG_') &&
     normalized !== 'HUGO' &&
-    normalized !== 'NODE_OPTIONS' &&
-    !unsafeHugoEnv.has(normalized)
+    normalized !== 'NODE_OPTIONS'
   );
 };
 
@@ -117,7 +111,7 @@ test('locks: every package is registry+integrity, workspace-local, or an allowli
         );
         // Bind the entry to one registry identity: npm trusts the
         // URL-baked name, so a hand-edited entry could keep an
-        // allowlisted key (the reserved-bin provider, say) while
+        // inventoried key (an install-script package, say) while
         // fetching a different artifact; and an aliasing name field
         // must not diverge from the key-derived name.
         const keyName = key.slice(
@@ -171,7 +165,7 @@ test('locks: every package version is absent from the campaign IOC list', () => 
   assert.ok(checked > 0, 'locked package versions were audited');
 });
 
-test('locks and manifests: install scripts stay inventoried and version-pinned', () => {
+test('locks and manifests: install scripts stay inventoried and denied', () => {
   const withInstallScript = [];
   for (const [lockPath, lock] of Object.entries(locks)) {
     for (const [key, pkg] of lockEntries(lock)) {
@@ -186,19 +180,14 @@ test('locks and manifests: install scripts stay inventoried and version-pinned',
     withInstallScript,
     [
       'package-lock.json node_modules/@parcel/watcher',
-      'package-lock.json node_modules/hugo-extended',
       'package-lock.json node_modules/puppeteer',
     ],
     'locked install-script packages match the reviewed inventory',
   );
 
-  // Allow entries are version-pinned so a bump's new (unreviewed) script
-  // fails the scripts-enabled installs (install:safe's rebuild step,
-  // approve:hugo) under strict-allow-scripts; the assertion names the fix
-  // in the bump PR itself (#2712). Ordinary installs skip all scripts
-  // (ignore-scripts, .npmrc) without consulting the allowlist, and a new
-  // script-bearing package fails the inventory assertion above in CI.
-  // Deny entries are unversioned: the answer is
+  // Installs skip all scripts (ignore-scripts, .npmrc) without consulting
+  // the allowlist, and a new script-bearing package fails the inventory
+  // assertion above in CI. Deny entries are unversioned: the answer is
   // false for every version, so a pin would only add bump churn.
   // puppeteer's postinstall (browser download) is deliberately denied:
   // the visual suite installs its browser on demand (install:browser).
@@ -206,14 +195,11 @@ test('locks and manifests: install scripts stay inventoried and version-pinned',
   // fallback that sass-embedded ships for platforms without a prebuilt
   // binary (none we run), so it never installs; denied for defense in
   // depth should the tree ever change.
-  const lockedVersion = (name) =>
-    locks['package-lock.json'].packages[`node_modules/${name}`].version;
   const { allowScripts } = readJSON('package.json');
   assert.deepEqual(
     allowScripts,
     {
       '@parcel/watcher': false,
-      [`hugo-extended@${lockedVersion('hugo-extended')}`]: true,
       puppeteer: false,
     },
     'allowScripts covers exactly the locked install-script packages',
@@ -337,13 +323,6 @@ test('manifests: theme-owned dependencies stay out of the root manifest', () => 
 // the override (and the row) if the parent now resolves past the vulnerable
 // versions.
 const REVIEWED_OVERRIDES = {
-  // GHSA-xcpc-8h2w-3j85, GHSA-vwc7-r8mq-g2x9
-  'adm-zip': {
-    spec: '^0.6.1',
-    fixed: /^0\.6\.[1-9]\d*$/,
-    parent: 'hugo-extended',
-    parentRange: '^0.5.17',
-  },
   // GHSA-238p-pmpm-9mq7. markdownlint loads katex but never renders with it.
   katex: {
     spec: '^0.18.2',
@@ -395,30 +374,23 @@ test('locks and manifests: security overrides are applied and still needed', () 
   );
 });
 
-// Byte-exact reviewed forms of the scripts that hold install or
-// script-approval authority, deliberately duplicating package.json: a
-// property check would accept an appended rider on an opaque shell
-// string. On a mismatch, adjudicate against the maintainer notes
-// (Officially supported Hugo version, Dependency updates).
+// Byte-exact reviewed forms of the scripts that hold install authority,
+// deliberately duplicating package.json: a property check would accept an
+// appended rider on an opaque shell string. On a mismatch, adjudicate
+// against the maintainer notes (Dependency updates).
 const REVIEWED_SCRIPTS = {
   // No --omit=optional: the Dart Sass compiler (sass-embedded) ships its
   // binary as platform-keyed optional packages, npm's script-free
   // platform-dispatch form; omitting optionals leaves no compiler.
   'install:safe': 'npm run _install:safe:pre && npm run _install:safe:post',
   '_install:safe:pre': 'npm ci --ignore-scripts --no-audit --no-fund',
-  '_install:safe:post':
-    'node scripts/rebuild-hugo-extended.mjs && npm run install:theme-deps',
+  '_install:safe:post': 'npm run install:theme-deps',
   'install:theme-deps':
     'npm ci --prefix theme --ignore-scripts --omit=dev --omit=peer --no-audit --no-fund',
   'install:browser': 'node node_modules/puppeteer/install.mjs',
-  // Explicit --allow-scripts-pin keeps the approval version-scoped
-  // regardless of user npm config.
-  'approve:hugo':
-    'npm run _install:safe:pre && npm approve-scripts --allow-scripts-pin hugo-extended && npm run -s _test:supply-chain && npm run _install:safe:post',
-  '_test:supply-chain': 'node --test tests/supply-chain-audit.test.mjs',
 };
 
-test('scripts: install and approval entries keep their reviewed forms', () => {
+test('scripts: install entries keep their reviewed forms', () => {
   const { scripts } = readJSON('package.json');
   for (const [name, form] of Object.entries(REVIEWED_SCRIPTS)) {
     assert.equal(scripts[name], form, `${name} keeps its reviewed form`);
@@ -485,7 +457,8 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
   // chains trust would hijack every later script step, so reserve those
   // names outright: the interpreters and VCS (node, npm, git, shells,
   // perl), npx (the smoke suite runs the sanctioned `npx --no` form
-  // under npm-run PATH), hugo, and the external commands the production
+  // under npm-run PATH), hugo (the shim's fallback looks it up on PATH),
+  // and the external commands the production
   // Netlify chain reaches (cut, in _netlify:set-build-id). Runner names
   // nothing invokes (yarn, pnpm, corepack) need no reservation, and the
   // dev/test lanes' external-command closure (tar, patch, cp, ...) is
@@ -502,9 +475,6 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
     'cut',
     'hugo',
   ]);
-  // The one reviewed (provider, name) pair: docsy's hugo scripts resolve
-  // `hugo` through node_modules/.bin by design.
-  const reservedBinAllow = new Set(['node_modules/hugo-extended hugo']);
   let binNames = 0;
   for (const [lockPath, lock] of Object.entries(locks)) {
     for (const [key, pkg] of lockEntries(lock)) {
@@ -541,7 +511,7 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
         // filesystems resolve `node` to a shim named `Node`.
         const folded = name.toLowerCase();
         assert.ok(
-          !reservedBins.has(folded) || reservedBinAllow.has(`${key} ${folded}`),
+          !reservedBins.has(folded),
           `${id} bin ${name} leaves trusted command names unshadowed`,
         );
       }
