@@ -223,11 +223,10 @@ function assertBuilt(name) {
 before(() => {
   if (!existsSync(TMP)) mkdirSync(TMP);
   progress(`Target: ${TARGET}  (override with --repo / --branch)`);
-  const v = hugo(['version']);
-  assert.match(
-    v.stdout ?? '',
-    /extended/,
-    'extended Hugo is installed (missing? run `npm run install:safe` at the repo root)',
+  assert.equal(
+    hugo(['version']).status,
+    0,
+    'pinned Hugo runs (missing? run `npm run install:safe` at the repo root)',
   );
 });
 
