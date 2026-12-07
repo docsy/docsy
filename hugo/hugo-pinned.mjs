@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { homedir } from 'node:os';
 import path from 'node:path';
+
+import { cachedHugo } from './hugo-fetch.mjs';
 
 const root = path.join(import.meta.dirname, '..');
 
@@ -24,10 +25,7 @@ const hvm = spawnSync('hvm', ['status', '--printExecPathCached'], {
   cwd: root,
   encoding: 'utf8',
 });
-const fetched = path.join(
-  process.env.XDG_CACHE_HOME || path.join(homedir(), '.cache'),
-  `dev.docsy/hugo/v${pinned}/hugo`,
-);
+const fetched = cachedHugo(pinned);
 const hugo =
   (hvm.status === 0 && hvm.stdout.trim()) ||
   (existsSync(fetched) ? fetched : 'hugo');

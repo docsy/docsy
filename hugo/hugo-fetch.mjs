@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fetches the Hugo pinned in .hvm into DIR/vX.Y.Z, unless it is there already,
 // and prints the binary's path. DIR defaults to the user's cache folder, where
-// hugo-pinned.mjs looks. Linux x64 only so far.
+// hugo-pinned.mjs looks. Linux and Windows x64 only so far.
 
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -9,6 +9,19 @@ import fs from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+/** Where the fetched Hugo of a version is kept, in the user's cache folder. */
+export function cachedHugo(version) {
+  const windows = process.platform === 'win32';
+  const cache = windows
+    ? (process.env.LOCALAPPDATA ?? path.join(homedir(), 'AppData/Local'))
+    : process.env.XDG_CACHE_HOME || path.join(homedir(), '.cache');
+  return path.join(
+    cache,
+    `dev.docsy/hugo/v${version}`,
+    windows ? 'hugo.exe' : 'hugo',
+  );
+}
 
 /**
  * Puts `binary`, unpacked from the release archive at `base`, into `dir`.
@@ -38,7 +51,15 @@ export async function fetchBinary({ base, archive, checksums, binary, dir }) {
   fs.mkdirSync(dir, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(dir, 'tmp.'));
   fs.writeFileSync(path.join(tmp, archive), bytes);
-  const tar = spawnSync('tar', ['-xzf', archive, binary], { cwd: tmp });
+  // On Windows, the system's own tar: it reads zip, and a tar earlier on PATH
+  // (Git's) may not.
+  const tar = spawnSync(
+    process.platform === 'win32'
+      ? path.join(process.env.SystemRoot, 'System32/tar.exe')
+      : 'tar',
+    ['-xf', archive, binary],
+    { cwd: tmp },
+  );
   if (tar.status === 0) fs.renameSync(path.join(tmp, binary), target);
   fs.rmSync(tmp, { recursive: true, force: true });
   if (tar.status !== 0) throw new Error(`tar could not unpack ${archive}`);
@@ -50,7 +71,11 @@ const isMain =
   fs.realpathSync(process.argv[1]) ===
     fs.realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
-  if (process.platform !== 'linux' || process.arch !== 'x64') {
+  const asset = {
+    'linux-x64': 'linux-amd64.tar.gz',
+    'win32-x64': 'windows-amd64.zip',
+  }[`${process.platform}-${process.arch}`];
+  if (!asset) {
     console.error(
       `hugo-fetch: nothing to fetch for ${process.platform} ${process.arch} yet`,
     );
@@ -59,19 +84,19 @@ if (isMain) {
       const version = /^v(\d+\.\d+\.\d+)/.exec(
         fs.readFileSync(path.join(import.meta.dirname, '../.hvm'), 'utf8'),
       )?.[1];
-      if (!version)
+      if (!version) {
         throw new Error('.hvm does not start with a version, vX.Y.Z');
-      const cache = path.join(
-        process.env.XDG_CACHE_HOME || path.join(homedir(), '.cache'),
-        'dev.docsy/hugo',
-      );
+      }
+      const cached = cachedHugo(version);
       console.log(
         await fetchBinary({
           base: `https://github.com/gohugoio/hugo/releases/download/v${version}`,
-          archive: `hugo_${version}_linux-amd64.tar.gz`,
+          archive: `hugo_${version}_${asset}`,
           checksums: `hugo_${version}_checksums.txt`,
-          binary: 'hugo',
-          dir: path.resolve(process.argv[2] ?? cache, `v${version}`),
+          binary: path.basename(cached),
+          dir: process.argv[2]
+            ? path.resolve(process.argv[2], `v${version}`)
+            : path.dirname(cached),
         }),
       );
     } catch (error) {
