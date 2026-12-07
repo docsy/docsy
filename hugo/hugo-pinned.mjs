@@ -28,11 +28,15 @@ const hugo =
   (existsSync(fetched) ? fetched : 'hugo');
 
 const probe = spawnSync(hugo, ['version'], { encoding: 'utf8' });
-if (probe.error) fail(probe.error.message);
-const version = /^hugo v(\d+\.\d+\.\d+)-[0-9a-f]+[+ ]/.exec(probe.stdout)?.[1];
+if (probe.error) {
+  fail(`no Hugo ${pinned}, the version pinned in .hvm: ${probe.error.message}`);
+}
+const version =
+  probe.status === 0 &&
+  /^hugo v(\d+\.\d+\.\d+)-[0-9a-f]+[+ ]/.exec(probe.stdout)?.[1];
 if (version !== pinned) {
   fail(
-    `${hugo} is Hugo ${version ?? 'of an unknown version'}, ` +
+    `${hugo} is Hugo ${version || 'of an unknown version'}, ` +
       `not the ${pinned} pinned in .hvm`,
   );
 }

@@ -79,6 +79,7 @@ test('lint: package scripts and script files use only sanctioned runner forms', 
   const scriptFiles = [
     'docsy.dev/scripts',
     'docsy.dev/tests',
+    'hugo',
     'scripts',
     'tests',
     'theme/scripts',

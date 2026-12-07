@@ -56,19 +56,22 @@ export async function fetchBinary({ base, archive, checksums, binary, dir }) {
   // not at all.
   fs.mkdirSync(dir, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(dir, 'tmp.'));
-  fs.writeFileSync(path.join(tmp, archive), bytes);
-  // On Windows, the system's own tar: it reads zip, and a tar earlier on PATH
-  // (Git's) may not.
-  const tar = spawnSync(
-    process.platform === 'win32'
-      ? path.join(process.env.SystemRoot, 'System32/tar.exe')
-      : 'tar',
-    ['-xf', archive, binary],
-    { cwd: tmp },
-  );
-  if (tar.status === 0) fs.renameSync(path.join(tmp, binary), target);
-  fs.rmSync(tmp, { recursive: true, force: true });
-  if (tar.status !== 0) throw new Error(`tar could not unpack ${archive}`);
+  try {
+    fs.writeFileSync(path.join(tmp, archive), bytes);
+    // On Windows, the system's own tar: it reads zip, and a tar earlier on
+    // PATH (Git's) may not.
+    const tar = spawnSync(
+      process.platform === 'win32'
+        ? path.join(process.env.SystemRoot, 'System32/tar.exe')
+        : 'tar',
+      ['-xf', archive, binary],
+      { cwd: tmp },
+    );
+    if (tar.status !== 0) throw new Error(`tar could not unpack ${archive}`);
+    fs.renameSync(path.join(tmp, binary), target);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
   return target;
 }
 
