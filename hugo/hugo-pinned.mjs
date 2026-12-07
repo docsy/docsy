@@ -17,7 +17,7 @@ const pinned = /^v(\d+\.\d+\.\d+)/.exec(
 )?.[1];
 if (!pinned) fail('.hvm does not start with a version, vX.Y.Z');
 
-// hvm's cached binary for the pin, when it has one; else what hugo-fetch.sh
+// hvm's cached binary for the pin, when it has one; else what hugo-fetch.mjs
 // keeps for it; else a hugo on PATH. hvm reads .hvm from its working
 // directory only.
 const hvm = spawnSync('hvm', ['status', '--printExecPathCached'], {

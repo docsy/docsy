@@ -385,7 +385,7 @@ const REVIEWED_SCRIPTS = {
   'install:safe': 'npm run _install:safe:pre && npm run _install:safe:post',
   '_install:safe:pre': 'npm ci --ignore-scripts --no-audit --no-fund',
   '_install:safe:post':
-    'bash hugo/hugo-fetch.sh "${XDG_CACHE_HOME:-$HOME/.cache}/dev.docsy/hugo" && npm run install:theme-deps',
+    'node hugo/hugo-fetch.mjs && npm run install:theme-deps',
   'install:theme-deps':
     'npm ci --prefix theme --ignore-scripts --omit=dev --omit=peer --no-audit --no-fund',
   'install:browser': 'node node_modules/puppeteer/install.mjs',
