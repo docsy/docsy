@@ -13,7 +13,7 @@ FORCE_DELETE=false
 # No fallback when the repo install is absent; bare-npx rationale:
 # tests/runner-lint.test.mjs. Exported for the scaffolded site's hugo
 # script (see _npm_install).
-: "${HUGO:=$SCRIPT_DIR/../node_modules/.bin/hugo}"
+: "${HUGO:=$SCRIPT_DIR/../hugo/hugo-pinned.mjs}"
 export HUGO
 SITE_NAME="test-site"
 THEMESDIR="node_modules"
