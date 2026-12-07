@@ -1,19 +1,28 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const pinned = '0.166.0';
+import { parsePin } from './pin.mjs';
+
+const root = path.join(import.meta.dirname, '..');
 
 function fail(message) {
   console.error(`hugo-pinned: ${message}`);
   process.exit(1);
 }
 
+let pin;
+try {
+  pin = parsePin(readFileSync(path.join(root, '.hvm'), 'utf8'));
+} catch (error) {
+  fail(`cannot read the pin: ${error.message}`);
+}
+
 // While hugo-extended provides Hugo: its binary, since on Windows npm links
 // its bin as a .cmd shim, which Node cannot start without a shell.
 const provided = path.join(
-  import.meta.dirname,
-  '../node_modules/hugo-extended/bin',
+  root,
+  'node_modules/hugo-extended/bin',
   process.platform === 'win32' ? 'hugo.exe' : 'hugo',
 );
 const hugo = existsSync(provided) ? provided : 'hugo';
@@ -21,10 +30,10 @@ const hugo = existsSync(provided) ? provided : 'hugo';
 const probe = spawnSync(hugo, ['version'], { encoding: 'utf8' });
 if (probe.error) fail(probe.error.message);
 const version = /^hugo v(\d+\.\d+\.\d+)-[0-9a-f]+[+ ]/.exec(probe.stdout)?.[1];
-if (version !== pinned) {
+if (version !== pin.version) {
   fail(
     `${hugo} is Hugo ${version ?? 'of an unknown version'}, ` +
-      `not the pinned ${pinned}`,
+      `not the pinned ${pin.version}`,
   );
 }
 
