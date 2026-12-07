@@ -2,8 +2,6 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { parsePin } from './pin.mjs';
-
 const root = path.join(import.meta.dirname, '..');
 
 function fail(message) {
@@ -11,12 +9,11 @@ function fail(message) {
   process.exit(1);
 }
 
-let pinned;
-try {
-  pinned = parsePin(readFileSync(path.join(root, '.hvm'), 'utf8'));
-} catch (error) {
-  fail(`cannot read the pin: ${error.message}`);
-}
+// Only the version is read. What follows it is hvm's to check.
+const pinned = /^v(\d+\.\d+\.\d+)/.exec(
+  readFileSync(path.join(root, '.hvm'), 'utf8'),
+)?.[1];
+if (!pinned) fail('.hvm does not start with a version, vX.Y.Z');
 
 // While hugo-extended provides Hugo: its binary, since on Windows npm links
 // its bin as a .cmd shim, which Node cannot start without a shell.

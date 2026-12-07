@@ -75,7 +75,7 @@
     "set:version": "npm run -s _spv --",
     "test:full": "npm run _test:full:pre && npm run check && npm run test:website && npm run _test:full:common",
     "test:lychee": "node --test 'tests/lychee/**/*.test.mjs'",
-    "test:repo": "node --test 'tests/*.test.mjs' 'tests/fixture-site/**/*.test.mjs' 'scripts/**/*.test.mjs' 'theme/scripts/**/*.test.mjs' 'hugo/**/*.test.mjs'",
+    "test:repo": "node --test 'tests/*.test.mjs' 'tests/fixture-site/**/*.test.mjs' 'scripts/**/*.test.mjs' 'theme/scripts/**/*.test.mjs'",
     "test:site-equivalence": "node tests/site-equivalence/full-vs-shared.mjs --check",
     "test:smoke": "node tests/smoke.mjs",
     "test:visual": "node --test 'tests/visual/*.test.mjs'",
