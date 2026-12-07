@@ -1,10 +1,7 @@
 #!/usr/bin/env node
-// Usage: hugo-fetch.mjs [X.Y.Z [DIR]]
-//
-// Fetches Hugo X.Y.Z, by default the version pinned in .hvm, into DIR/vX.Y.Z,
-// unless it is there already, and prints the binary's path. DIR defaults to
-// the user's cache folder, where hugo-pinned.mjs looks. For macOS, and for
-// Linux and Windows on x64.
+// Fetches the Hugo pinned in .hvm into DIR/vX.Y.Z, unless it is there already,
+// and prints the binary's path. DIR defaults to the user's cache folder, where
+// hugo-pinned.mjs looks. Linux and Windows x64 only so far.
 
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -15,15 +12,14 @@ import { fileURLToPath } from 'node:url';
 
 /** Where the fetched Hugo of a version is kept, in the user's cache folder. */
 export function cachedHugo(version) {
-  const cache = {
-    darwin: () => path.join(homedir(), 'Library/Caches'),
-    win32: () =>
-      process.env.LOCALAPPDATA ?? path.join(homedir(), 'AppData/Local'),
-  }[process.platform];
+  const windows = process.platform === 'win32';
+  const cache = windows
+    ? (process.env.LOCALAPPDATA ?? path.join(homedir(), 'AppData/Local'))
+    : process.env.XDG_CACHE_HOME || path.join(homedir(), '.cache');
   return path.join(
-    cache?.() ?? (process.env.XDG_CACHE_HOME || path.join(homedir(), '.cache')),
+    cache,
     `dev.docsy/hugo/v${version}`,
-    process.platform === 'win32' ? 'hugo.exe' : 'hugo',
+    windows ? 'hugo.exe' : 'hugo',
   );
 }
 
@@ -54,30 +50,19 @@ export async function fetchBinary({ base, archive, checksums, binary, dir }) {
   // not at all.
   fs.mkdirSync(dir, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(dir, 'tmp.'));
-  try {
-    fs.writeFileSync(path.join(tmp, archive), bytes);
-    // A macOS .pkg holds its files under Payload. On Windows, the system's
-    // own tar: it reads zip, and a tar earlier on PATH (Git's) may not.
-    const pkg = archive.endsWith('.pkg');
-    const unpack = pkg
-      ? spawnSync('pkgutil', ['--expand-full', archive, 'expanded'], {
-          cwd: tmp,
-        })
-      : spawnSync(
-          process.platform === 'win32'
-            ? path.join(process.env.SystemRoot, 'System32/tar.exe')
-            : 'tar',
-          ['-xf', archive, binary],
-          { cwd: tmp },
-        );
-    if (unpack.status !== 0) throw new Error(`could not unpack ${archive}`);
-    fs.renameSync(
-      path.join(tmp, pkg ? 'expanded/Payload' : '', binary),
-      target,
-    );
-  } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
-  }
+  fs.writeFileSync(path.join(tmp, archive), bytes);
+  // On Windows, the system's own tar: it reads zip, and a tar earlier on PATH
+  // (Git's) may not.
+  const tar = spawnSync(
+    process.platform === 'win32'
+      ? path.join(process.env.SystemRoot, 'System32/tar.exe')
+      : 'tar',
+    ['-xf', archive, binary],
+    { cwd: tmp },
+  );
+  if (tar.status === 0) fs.renameSync(path.join(tmp, binary), target);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  if (tar.status !== 0) throw new Error(`tar could not unpack ${archive}`);
   return target;
 }
 
@@ -87,8 +72,6 @@ const isMain =
     fs.realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   const asset = {
-    'darwin-arm64': 'darwin-universal.pkg',
-    'darwin-x64': 'darwin-universal.pkg',
     'linux-x64': 'linux-amd64.tar.gz',
     'win32-x64': 'windows-amd64.zip',
   }[`${process.platform}-${process.arch}`];
@@ -98,12 +81,9 @@ if (isMain) {
     );
   } else {
     try {
-      const [given, dir] = process.argv.slice(2);
-      const version =
-        given ??
-        /^v(\d+\.\d+\.\d+)/.exec(
-          fs.readFileSync(path.join(import.meta.dirname, '../.hvm'), 'utf8'),
-        )?.[1];
+      const version = /^v(\d+\.\d+\.\d+)/.exec(
+        fs.readFileSync(path.join(import.meta.dirname, '../.hvm'), 'utf8'),
+      )?.[1];
       if (!version) {
         throw new Error('.hvm does not start with a version, vX.Y.Z');
       }
@@ -114,7 +94,9 @@ if (isMain) {
           archive: `hugo_${version}_${asset}`,
           checksums: `hugo_${version}_checksums.txt`,
           binary: path.basename(cached),
-          dir: dir ? path.resolve(dir, `v${version}`) : path.dirname(cached),
+          dir: process.argv[2]
+            ? path.resolve(process.argv[2], `v${version}`)
+            : path.dirname(cached),
         }),
       );
     } catch (error) {

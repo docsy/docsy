@@ -46,7 +46,6 @@ const MAKE_SITE = path.join(repoRoot, 'scripts', 'make-site.sh');
 // build tool, not a dependency under test) is borrowed from the repo, through
 // its shim.
 const HUGO_BIN = path.join(repoRoot, 'hugo', 'hugo-pinned.mjs');
-const HUGO_FETCH = path.join(repoRoot, 'hugo', 'hugo-fetch.mjs');
 const THEME_VERSION = JSON.parse(
   readFileSync(path.join(repoRoot, 'theme', 'package.json'), 'utf8'),
 ).version;
@@ -176,7 +175,7 @@ function run(cmd, args, opts = {}) {
 }
 
 function hugo(args, opts = {}) {
-  return run(process.execPath, [HUGO_BIN, ...args], opts);
+  return run(HUGO_BIN, args, opts);
 }
 
 // Stream a progress line via fd 2 directly: node:test buffers a test's console
@@ -540,15 +539,23 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   ).match(/^\s*hugoVersion:\s*\n(?:\s+extended:.*\n)?\s+min:\s*(\S+)/m)?.[1];
   assert.ok(min, 'theme/hugo.yaml declares module.hugoVersion.min');
 
-  // Cached across runs, in the fetcher's per-user cache.
-  progress(`min-hugo: fetching Hugo v${min}, unless cached…`);
-  const fetched = run(process.execPath, [HUGO_FETCH, min]);
-  assert.equal(fetched.status, 0, `Hugo v${min} is fetched`);
-  const minHugo = fetched.stdout.trim();
+  // Cached across runs under TMP.
+  const minHugo = path.join(TMP, `hugo-${min}`, 'node_modules', '.bin', 'hugo');
+  if (!existsSync(minHugo)) {
+    progress(`min-hugo: npm install hugo-extended@${min}…`);
+    const dir = path.join(TMP, `hugo-${min}`);
+    mkdirSync(dir, { recursive: true });
+    const install = run(
+      'npm',
+      ['install', '--no-audit', '--no-fund', `hugo-extended@${min}`],
+      { cwd: dir },
+    );
+    assert.equal(install.status, 0, `hugo-extended@${min} installs`);
+  }
   assert.match(
     run(minHugo, ['version']).stdout ?? '',
-    new RegExp(`v${min.replaceAll('.', '\\.')}(?!\\d)`),
-    `fetched Hugo is v${min}`,
+    new RegExp(`v${min.replaceAll('.', '\\.')}(?!\\d).*extended`),
+    `scratch Hugo is extended v${min}`,
   );
 
   const name = 'smoke-min-hugo';
