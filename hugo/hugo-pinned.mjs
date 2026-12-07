@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import path from 'node:path';
 
 const root = path.join(import.meta.dirname, '..');
@@ -16,13 +17,20 @@ const pinned = /^v(\d+\.\d+\.\d+)/.exec(
 )?.[1];
 if (!pinned) fail('.hvm does not start with a version, vX.Y.Z');
 
-// hvm's cached binary for the pin, when it has one; else a hugo on PATH.
-// hvm reads .hvm from its working directory only.
+// hvm's cached binary for the pin, when it has one; else what hugo-fetch.sh
+// keeps for it; else a hugo on PATH. hvm reads .hvm from its working
+// directory only.
 const hvm = spawnSync('hvm', ['status', '--printExecPathCached'], {
   cwd: root,
   encoding: 'utf8',
 });
-const hugo = (hvm.status === 0 && hvm.stdout.trim()) || 'hugo';
+const fetched = path.join(
+  process.env.XDG_CACHE_HOME || path.join(homedir(), '.cache'),
+  `dev.docsy/hugo/v${pinned}/hugo`,
+);
+const hugo =
+  (hvm.status === 0 && hvm.stdout.trim()) ||
+  (existsSync(fetched) ? fetched : 'hugo');
 
 const probe = spawnSync(hugo, ['version'], { encoding: 'utf8' });
 if (probe.error) fail(probe.error.message);

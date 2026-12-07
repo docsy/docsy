@@ -146,15 +146,6 @@ test('workflows: the visual net runs unconditionally as reviewed', () => {
             },
             {
               uses: null,
-              run:
-                'hugo/hugo-fetch.sh "$HOME/.local/bin"\n' +
-                'echo "$HOME/.local/bin" >> "$GITHUB_PATH"\n',
-              conditioned: false,
-              redirected: false,
-              with: [],
-            },
-            {
-              uses: null,
               run: 'npm run install:browser',
               conditioned: false,
               redirected: false,

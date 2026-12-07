@@ -47,12 +47,6 @@ jobs:
       - name: 'Sanity check: install left the working tree pristine'
         run: npm run -s is:clean
 
-      - if: runner.os == 'Linux'
-        name: Install the pinned Hugo
-        run: |
-          hugo/hugo-fetch.sh "$HOME/.local/bin"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-
       # Outside the repo tree: npm run PATH-walks ancestor
       # node_modules/.bin dirs, so an in-repo scaffold could silently
       # borrow the repo's sass.

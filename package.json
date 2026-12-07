@@ -29,7 +29,7 @@
     "_commit:public": "npm run -C docsy.dev _commit:public",
     "_cp:bs-scrollspy": "perl scripts/scrollspy-patch/extract-method.pl",
     "_gen-chroma-styles": "bash -c scripts/gen-chroma-styles.sh",
-    "_install:safe:post": "npm run install:theme-deps",
+    "_install:safe:post": "bash hugo/hugo-fetch.sh \"${XDG_CACHE_HOME:-$HOME/.cache}/dev.docsy/hugo\" && npm run install:theme-deps",
     "_install:safe:pre": "npm ci --ignore-scripts --no-audit --no-fund",
     "_netlify:prepare": "npm run -s is:clean && npm run install:safe && npm run -s is:clean && npm run -s _netlify:set-build-id",
     "_netlify:set-build-id": "test -n \"$COMMIT_REF\" || { echo 'COMMIT_REF is not set' >&2; exit 1; } && npm run -s set:version -- --id \"$(echo \"$COMMIT_REF\" | cut -c1-8)\"",
