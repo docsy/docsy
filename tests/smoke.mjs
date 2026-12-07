@@ -43,8 +43,9 @@ const TMP = path.join(os.tmpdir(), 'docsy-smoke');
 const MAKE_SITE = path.join(repoRoot, 'scripts', 'make-site.sh');
 // Smoke sites build under the OS temp dir, outside the repo, so Node can't
 // resolve the repo's own node_modules and mask a packaging gap. Only Hugo (the
-// build tool, not a dependency under test) is borrowed from the repo install.
-const HUGO_BIN = path.join(repoRoot, 'node_modules', '.bin', 'hugo');
+// build tool, not a dependency under test) is borrowed from the repo, through
+// its shim.
+const HUGO_BIN = path.join(repoRoot, 'hugo', 'hugo-pinned.mjs');
 const THEME_VERSION = JSON.parse(
   readFileSync(path.join(repoRoot, 'theme', 'package.json'), 'utf8'),
 ).version;
