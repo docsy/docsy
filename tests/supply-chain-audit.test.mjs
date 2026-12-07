@@ -382,10 +382,8 @@ const REVIEWED_SCRIPTS = {
   // No --omit=optional: the Dart Sass compiler (sass-embedded) ships its
   // binary as platform-keyed optional packages, npm's script-free
   // platform-dispatch form; omitting optionals leaves no compiler.
-  'install:safe': 'npm run _install:safe:pre && npm run _install:safe:post',
-  '_install:safe:pre': 'npm ci --ignore-scripts --no-audit --no-fund',
-  '_install:safe:post':
-    'node hugo/hugo-fetch.mjs && npm run install:theme-deps',
+  'install:safe':
+    'npm ci --ignore-scripts --no-audit --no-fund && node hugo/hugo-fetch.mjs && npm run install:theme-deps',
   'install:theme-deps':
     'npm ci --prefix theme --ignore-scripts --omit=dev --omit=peer --no-audit --no-fund',
   'install:browser': 'node node_modules/puppeteer/install.mjs',

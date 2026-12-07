@@ -1,6 +1,5 @@
-// Guard under the update:theme-dep script: the script owns target policy
-// (the package, the flags that route it to its manifest, any follow-up
-// steps); this helper owns the install invariants.
+// Guard under the update:theme-dep script: bumps a declared theme dependency
+// to an exact version, script-free. The script owns the follow-up steps.
 
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -19,37 +18,31 @@ export const STABLE_SEMVER = /^(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}$/;
 const USAGE = 'usage: npm run update:theme-dep -- PKG X.Y.Z';
 
 export function declaredDeps({ root = repoRoot } = {}) {
-  const manifest = (relPath) =>
-    JSON.parse(fs.readFileSync(path.join(root, relPath), 'utf8'));
-  return {
-    root: Object.keys(manifest('package.json').devDependencies ?? {}),
-    theme: Object.keys(manifest('theme/package.json').dependencies ?? {}),
-  };
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(root, 'theme/package.json'), 'utf8'),
+  );
+  return Object.keys(manifest.dependencies ?? {});
 }
 
-const ALLOWED_FLAGS = ['-D', '--workspace=theme'];
-
 /**
- * Plan the npm-install invocation that bumps a declared dependency to an
- * exact version. argv is `PKG [NPM_FLAGS...] X.Y.Z`: the npm scripts
- * prepend the package and its target flags, the caller appends the
- * version.
+ * Plan the npm-install invocation that bumps a declared theme dependency to
+ * an exact version. argv is `PKG X.Y.Z`, and nothing more: any further token
+ * would ride into npm.
  * Returns the argument list, or an error string.
  */
 export function planInstall(argv, { deps = declaredDeps() } = {}) {
-  const [dep, ...rest] = argv;
-  const version = rest.at(-1);
-  const flags = rest.slice(0, -1);
-  if (
-    !dep ||
-    !flags.every((flag) => ALLOWED_FLAGS.includes(flag)) ||
-    !STABLE_SEMVER.test(version ?? '')
-  ) {
+  const [dep, version, ...extra] = argv;
+  if (!dep || extra.length > 0 || !STABLE_SEMVER.test(version ?? '')) {
     return USAGE;
   }
-  const declared = flags.includes('--workspace=theme') ? deps.theme : deps.root;
-  if (!declared.includes(dep)) return `not a declared dependency: ${dep}`;
-  return ['install', '-E', '--ignore-scripts', ...flags, `${dep}@${version}`];
+  if (!deps.includes(dep)) return `not a declared dependency: ${dep}`;
+  return [
+    'install',
+    '-E',
+    '--ignore-scripts',
+    '--workspace=theme',
+    `${dep}@${version}`,
+  ];
 }
 
 export function updateDep(argv, { env = process.env, spawn = spawnSync } = {}) {

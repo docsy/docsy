@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Fetches the Hugo pinned in .hvm into DIR/vX.Y.Z, unless it is there already,
-// and prints the binary's path. DIR defaults to the user's cache folder, where
-// hugo-pinned.mjs looks. Linux and Windows x64 only so far.
+// Fetches the Hugo pinned in .hvm into the user's cache folder, where
+// hugo-pinned.mjs looks, unless it is there already, and prints the binary's
+// path. Linux and Windows x64 only so far.
 
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -10,11 +10,21 @@ import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/**
+ * The Hugo version that .hvm pins, if it starts with one. Only the version is
+ * read: what follows it is hvm's to check.
+ */
+export function pinnedVersion() {
+  return /^v(\d+\.\d+\.\d+)/.exec(
+    fs.readFileSync(path.join(import.meta.dirname, '../.hvm'), 'utf8'),
+  )?.[1];
+}
+
 /** Where the fetched Hugo of a version is kept, in the user's cache folder. */
 export function cachedHugo(version) {
   const windows = process.platform === 'win32';
   const cache = windows
-    ? (process.env.LOCALAPPDATA ?? path.join(homedir(), 'AppData/Local'))
+    ? process.env.LOCALAPPDATA
     : process.env.XDG_CACHE_HOME || path.join(homedir(), '.cache');
   return path.join(
     cache,
@@ -38,13 +48,9 @@ export async function fetchBinary({ base, archive, checksums, binary, dir }) {
   };
   const [bytes, sums] = await Promise.all([get(archive), get(checksums)]);
   const sha256 = createHash('sha256').update(bytes).digest('hex');
-  const listed = sums
-    .toString()
-    .split('\n')
-    .some(
-      (line) => line.trim().split(/\s+/).join(' ') === `${sha256} ${archive}`,
-    );
-  if (!listed) throw new Error(`${archive} does not match its SHA-256`);
+  if (!sums.toString().split('\n').includes(`${sha256}  ${archive}`)) {
+    throw new Error(`${archive} does not match its SHA-256`);
+  }
 
   // Unpacked in the folder itself, so that the binary appears there whole or
   // not at all.
@@ -81,9 +87,7 @@ if (isMain) {
     );
   } else {
     try {
-      const version = /^v(\d+\.\d+\.\d+)/.exec(
-        fs.readFileSync(path.join(import.meta.dirname, '../.hvm'), 'utf8'),
-      )?.[1];
+      const version = pinnedVersion();
       if (!version) {
         throw new Error('.hvm does not start with a version, vX.Y.Z');
       }
@@ -94,9 +98,7 @@ if (isMain) {
           archive: `hugo_${version}_${asset}`,
           checksums: `hugo_${version}_checksums.txt`,
           binary: path.basename(cached),
-          dir: process.argv[2]
-            ? path.resolve(process.argv[2], `v${version}`)
-            : path.dirname(cached),
+          dir: path.dirname(cached),
         }),
       );
     } catch (error) {

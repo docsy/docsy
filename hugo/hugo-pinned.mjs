@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 
-import { cachedHugo } from './hugo-fetch.mjs';
+import { cachedHugo, pinnedVersion } from './hugo-fetch.mjs';
 
 const root = path.join(import.meta.dirname, '..');
 
@@ -12,10 +12,7 @@ function fail(message) {
   process.exit(1);
 }
 
-// Only the version is read. What follows it is hvm's to check.
-const pinned = /^v(\d+\.\d+\.\d+)/.exec(
-  readFileSync(path.join(root, '.hvm'), 'utf8'),
-)?.[1];
+const pinned = pinnedVersion();
 if (!pinned) fail('.hvm does not start with a version, vX.Y.Z');
 
 // hvm's cached binary for the pin, when it has one; else what hugo-fetch.mjs
