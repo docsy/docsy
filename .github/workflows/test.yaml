@@ -36,6 +36,12 @@ jobs:
       - name: 'Sanity check: install left the working tree pristine'
         run: npm run -s is:clean
 
+      - if: runner.os == 'Linux'
+        name: Install the pinned Hugo
+        run: |
+          hugo/hugo-fetch.sh "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
       # Twin of link-cache-refresh.yaml's checksum-verified install: keep the
       # pinned versions in step.
       - if: runner.os != 'Windows'
@@ -81,6 +87,12 @@ jobs:
           cache: npm
 
       - run: npm run install:safe
+
+      - if: runner.os == 'Linux'
+        name: Install the pinned Hugo
+        run: |
+          hugo/hugo-fetch.sh "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - run: npm run install:browser
 
