@@ -5,12 +5,13 @@ description:
 cSpell:ignore: LOCALAPPDATA
 ---
 
-Every npm script runs Hugo through `hugo/run-pinned.mjs`. It takes the first of
-these that exists, and stops if that one is not the version [pinned in
+The repo's npm scripts run Hugo through `hugo/run-pinned.mjs`; the one exception
+is [test:smoke][]'s build on the minimum Hugo version. The runner takes the
+first of these that exists, and stops if that one is not the version [pinned in
 `.hvm`][pin]:
 
 1. The binary that [hvm][] has cached for the pinned version
-2. The binary that `install:safe` fetched
+2. The binary in the repo's own cache, described below
 3. A `hugo` on your `PATH`
 
 `install:safe` fetches a binary only when it finds no Hugo of the pinned
@@ -25,12 +26,13 @@ version:
   - `$XDG_CACHE_HOME` or `~/.cache` on Linux
   - `%LOCALAPPDATA%` on Windows
 
-To see which Hugo the npm scripts run, use `node hugo/get-pinned.mjs`. Nothing
-prunes the cache: delete a version's folder to free the space or to force a
-fresh fetch.
+To see which Hugo the npm scripts run, use `node hugo/get-pinned.mjs`; like the
+install, it first fetches the pinned version if it finds none. Nothing prunes
+the cache: delete a version's folder to free the space.
 
 <!-- prettier-ignore-start -->
 [hugo-releases]: https://github.com/gohugoio/hugo/releases
 [hvm]: https://github.com/jmooring/hvm
 [pin]: /project/about/maintainer-notes/#official-hugo-version
+[test:smoke]: /project/about/maintainer-notes/#testsmoke
 <!-- prettier-ignore-end -->

@@ -20,12 +20,11 @@ setup options:
 
 ## Prerequisites
 
-Install the following, each as its link describes:
+Install the following:
 
 - [Hugo][Install Hugo]
 - [Node.js][Install Node.js]
-- [Dart Sass][Install Dart Sass]; run Hugo through [npm scripts][], as that
-  section recommends
+- [Dart Sass][Install Dart Sass]
 - [PostCSS][Install PostCSS] (optional)
 
 ## Option 1: Docsy as a Git submodule

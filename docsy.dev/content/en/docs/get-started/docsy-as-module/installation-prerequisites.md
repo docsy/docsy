@@ -13,8 +13,10 @@ description: >
 > Hugo and Dart Sass through their install step. For either, skip those
 > sections: install only [Git](#install-git-vcs-client) and
 > [Node.js](#install-nodejs), plus [Go](#install-go-language) for the example
-> site. On Windows, also ensure that Bash is on your `PATH`: the npm scripts run
-> under Bash, which ships with [Git for Windows](https://gitforwindows.org/).
+> site. For the platforms on which the Docsy repo's install can't fetch Hugo,
+> see [Pinned Hugo][]. On Windows, also ensure that Bash is on your `PATH`: the
+> npm scripts run under Bash, which ships with
+> [Git for Windows](https://gitforwindows.org/).
 
 ## Install Hugo
 
@@ -148,6 +150,7 @@ site
 [hvm]: https://github.com/jmooring/hvm
 [node-lts]: https://nodejs.org/en/about/releases/
 [npm scripts]: https://docs.npmjs.com/cli/v11/using-npm/scripts
+[Pinned Hugo]: /project/build/hugo/
 [nvm]: https://github.com/nvm-sh/nvm/blob/master/README.md#installing-and-updating
 [postcss]: https://www.npmjs.com/package/postcss
 [rtl]: /docs/language/#right-to-left-languages

@@ -146,8 +146,8 @@ frame that move as optional.
 
 Current-state pages (docs and the changelog's official-support section) render
 these versions live, via the `hugoMinVersion` site param and the `hugo-version`
-shortcode; blog posts freeze them as page params
-([Content placement](#content-placement)).
+shortcode (`hugo.Version`: docsy.dev builds always run the pinned Hugo); blog
+posts freeze them as page params ([Content placement](#content-placement)).
 
 ### Minimum Hugo version
 
@@ -177,10 +177,9 @@ with Hugo pinned to the declared minimum, run [test:smoke](#test-suites).
 The Hugo version that Docsy [officially supports][] is pinned in the root
 [`.hvm`][] file. For how the repo gets that Hugo, see [Pinned Hugo][].
 
-This version is generally kept in sync with the latest Hugo release. To update
-it, from the repo root:
+To update this version, from the repo root:
 
-1. Review the target [Hugo release][hugo-releases] (usually the newest) and its
+1. Review the target [Hugo release][hugo-releases], usually the newest, and its
    notes. Wait until the release is at least `min-release-age` days old
    (`.npmrc`), the hold on npm packages: nothing enforces it for `.hvm`, so this
    step keeps it. A fix that can't wait is the exception.
@@ -189,9 +188,6 @@ it, from the repo root:
 
 Nothing automates this bump: the [Renovate config](#dependency-updates) has no
 manager for `.hvm`.
-
-Docs render this version live through the `hugo-version` shortcode
-(`hugo.Version`): docsy.dev builds always run the pinned Hugo.
 
 ### Default script-dependency versions {#script-versions}
 
