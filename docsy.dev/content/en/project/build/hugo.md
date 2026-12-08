@@ -2,6 +2,7 @@
 title: Pinned Hugo
 description:
   Where the repo's npm scripts get their Hugo, and what the install fetches
+cSpell:ignore: LOCALAPPDATA
 ---
 
 Every npm script runs Hugo through `hugo/run-pinned.mjs`. It takes the first of
@@ -20,8 +21,9 @@ version:
 - For macOS, and for Linux and Windows on x64; on another platform, provide the
   pinned Hugo through hvm or your `PATH` first, or the install fails
 - Into `dev.docsy/hugo` under your user cache folder, one folder per version:
-  `~/Library/Caches` on macOS, `$XDG_CACHE_HOME` or `~/.cache` on Linux, and
-  `%LOCALAPPDATA%` on Windows
+  - `~/Library/Caches` on macOS
+  - `$XDG_CACHE_HOME` or `~/.cache` on Linux
+  - `%LOCALAPPDATA%` on Windows
 
 To see which Hugo the npm scripts run, use `node hugo/get-pinned.mjs`. Nothing
 prunes the cache: delete a version's folder to free the space or to force a
