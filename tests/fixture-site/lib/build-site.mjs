@@ -22,7 +22,7 @@ export const repoRoot = path.resolve(
   '../../..',
 );
 const FIXTURE_SITE_TMP = path.join(repoRoot, 'tmp', 'fixture-site');
-export const hugoCli = path.join(repoRoot, 'hugo', 'hugo-pinned.mjs');
+export const hugoCli = path.join(repoRoot, 'hugo', 'run-pinned.mjs');
 
 // Fixture sites pin their own config; inherited HUGO_* env (HUGO_THEME
 // from worktree checkouts, HUGO_PARAMS_* from a maintainer shell or a

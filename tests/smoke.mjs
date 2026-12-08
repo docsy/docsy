@@ -1,5 +1,6 @@
 // Smoke tests: builds a Docsy-based site several ways and asserts each produces
-// a real, fully-styled site (not merely a zero exit code).
+// a real, fully-styled site (not merely a zero exit code). Also runs the fetched
+// pinned Hugo without hvm.
 //
 //   Usage: npm run test:smoke -- [options]
 //   Options:
@@ -35,6 +36,8 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
 
+import { pinnedVersion } from '../hugo/pinned.mjs';
+
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
@@ -45,7 +48,8 @@ const MAKE_SITE = path.join(repoRoot, 'scripts', 'make-site.sh');
 // resolve the repo's own node_modules and mask a packaging gap. Only Hugo (the
 // build tool, not a dependency under test) is borrowed from the repo, through
 // its shim.
-const HUGO_BIN = path.join(repoRoot, 'hugo', 'hugo-pinned.mjs');
+const HUGO_BIN = path.join(repoRoot, 'hugo', 'run-pinned.mjs');
+const HUGO_GET = path.join(repoRoot, 'hugo', 'get-pinned.mjs');
 const THEME_VERSION = JSON.parse(
   readFileSync(path.join(repoRoot, 'theme', 'package.json'), 'utf8'),
 ).version;
@@ -175,7 +179,7 @@ function run(cmd, args, opts = {}) {
 }
 
 function hugo(args, opts = {}) {
-  return run(HUGO_BIN, args, opts);
+  return run(process.execPath, [HUGO_BIN, ...args], opts);
 }
 
 // Stream a progress line via fd 2 directly: node:test buffers a test's console
@@ -539,23 +543,14 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   ).match(/^\s*hugoVersion:\s*\n(?:\s+extended:.*\n)?\s+min:\s*(\S+)/m)?.[1];
   assert.ok(min, 'theme/hugo.yaml declares module.hugoVersion.min');
 
-  // Cached across runs under TMP.
-  const minHugo = path.join(TMP, `hugo-${min}`, 'node_modules', '.bin', 'hugo');
-  if (!existsSync(minHugo)) {
-    progress(`min-hugo: npm install hugo-extended@${min}…`);
-    const dir = path.join(TMP, `hugo-${min}`);
-    mkdirSync(dir, { recursive: true });
-    const install = run(
-      'npm',
-      ['install', '--no-audit', '--no-fund', `hugo-extended@${min}`],
-      { cwd: dir },
-    );
-    assert.equal(install.status, 0, `hugo-extended@${min} installs`);
-  }
+  progress(`min-hugo: fetching Hugo v${min}, unless cached…`);
+  const fetched = run(process.execPath, [HUGO_GET, min]);
+  assert.equal(fetched.status, 0, `Hugo v${min} is fetched`);
+  const minHugo = fetched.stdout.trim();
   assert.match(
     run(minHugo, ['version']).stdout ?? '',
-    new RegExp(`v${min.replaceAll('.', '\\.')}(?!\\d).*extended`),
-    `scratch Hugo is extended v${min}`,
+    new RegExp(`v${min.replaceAll('.', '\\.')}(?!\\d)`),
+    `fetched Hugo is v${min}`,
   );
 
   const name = 'smoke-min-hugo';
@@ -581,6 +576,25 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   assert.equal(r.status, 0, `min-Hugo site build exited 0`);
   assertBuilt(name);
   progress('min-hugo: ok');
+});
+
+// --- the fetched pin runs without hvm ---------------------------------------
+// Where hvm answers, no other check runs the fetched copy.
+test('shim runs the fetched pin with hvm off PATH', (t) => {
+  progress('fetched-pin: fetching the pinned Hugo, unless cached…');
+  assert.equal(
+    run(process.execPath, [HUGO_GET, pinnedVersion()]).status,
+    0,
+    'pinned Hugo is fetched',
+  );
+  const emptyDir = mkdtempSync(path.join(TMP, 'empty-path-'));
+  t.after(() => rmSync(emptyDir, { recursive: true }));
+  assert.equal(
+    hugo(['version'], { env: { ...process.env, PATH: emptyDir } }).status,
+    0,
+    'shim runs the fetched pin',
+  );
+  progress('fetched-pin: ok');
 });
 
 // --- non-module clone into themes/docsy/ (no CI smoke coverage otherwise) ---

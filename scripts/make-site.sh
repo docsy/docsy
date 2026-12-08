@@ -13,7 +13,7 @@ FORCE_DELETE=false
 # The repo's pinned Hugo, through its shim; bare-npx rationale:
 # tests/runner-lint.test.mjs. Exported for the scaffolded site's hugo
 # script (see _npm_install).
-: "${HUGO:=$SCRIPT_DIR/../hugo/hugo-pinned.mjs}"
+: "${HUGO:=$SCRIPT_DIR/../hugo/run-pinned.mjs}"
 export HUGO
 SITE_NAME="test-site"
 THEMESDIR="node_modules"
@@ -155,7 +155,7 @@ function _npm_install() {
 }
 
 function set_up_and_cd_into_site() {
-  $HUGO new site --format yaml --quiet "$SITE_NAME"
+  "$HUGO" new site --format yaml --quiet "$SITE_NAME"
   cd "$SITE_NAME"
   eval _npm_install $OUTPUT_REDIRECT
 
@@ -177,10 +177,10 @@ function _set_up_site_using_hugo_modules() {
 
   echo "[INFO] Getting Docsy as Hugo module $HUGO_MOD_WITH_VERS"
 
-  eval "$HUGO mod init github.com/$user_name/$SITE_NAME" $OUTPUT_REDIRECT
+  eval "\"\$HUGO\" mod init github.com/$user_name/$SITE_NAME" $OUTPUT_REDIRECT
 
   if [[ "$DOCSY_REPO" == "$DOCSY_REPO_DEFAULT" ]]; then
-    eval "$HUGO mod get github.com/$HUGO_MOD_WITH_VERS" $OUTPUT_REDIRECT
+    eval "\"\$HUGO\" mod get github.com/$HUGO_MOD_WITH_VERS" $OUTPUT_REDIRECT
   else
     echo "[INFO] Fetch Docsy GitHub repo '$DOCSY_REPO' @ '$DOCSY_VERS'"
     mkdir tmp
@@ -201,14 +201,14 @@ function _set_up_site_using_hugo_modules() {
       if [[ -n $SWITCH_NEEDED ]]; then git switch --detach $DOCSY_VERS; fi \
     )
     echo "replace github.com/$DOCSY_REPO_DEFAULT/theme => ./tmp/docsy/theme" >> go.mod
-    eval "$HUGO mod get github.com/$DOCSY_REPO_DEFAULT/theme" $OUTPUT_REDIRECT
+    eval "\"\$HUGO\" mod get github.com/$DOCSY_REPO_DEFAULT/theme" $OUTPUT_REDIRECT
   fi
 
   echo "module: {proxy: direct, hugoVersion: {extended: true}, imports: [{path: github.com/$DOCSY_REPO_DEFAULT/theme, disable: false}]}" >> hugo.yaml
 
   # Consolidate the theme's declared npm deps into this project's workspace,
   # then install them script-free: none of these deps needs install scripts.
-  eval "$HUGO mod npm pack" $OUTPUT_REDIRECT
+  eval "\"\$HUGO\" mod npm pack" $OUTPUT_REDIRECT
   eval "npm install --ignore-scripts --no-audit --no-fund" $OUTPUT_REDIRECT
 }
 

@@ -16,7 +16,7 @@ import { extractFaviconLinks } from './lib/extract.mjs';
 
 const repoDir = fileURLToPath(new URL('../../../', import.meta.url));
 const themesDir = repoDir.replace(/\/$/, '');
-const hugoPinned = join(repoDir, 'hugo', 'hugo-pinned.mjs');
+const hugoPinned = join(repoDir, 'hugo', 'run-pinned.mjs');
 
 // Build a throwaway site that uses the theme, optionally with a site-supplied
 // favicons partial and/or files in `static/`, and return the favicon `<link>`

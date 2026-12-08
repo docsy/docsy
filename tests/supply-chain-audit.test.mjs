@@ -383,7 +383,7 @@ const REVIEWED_SCRIPTS = {
   // binary as platform-keyed optional packages, npm's script-free
   // platform-dispatch form; omitting optionals leaves no compiler.
   'install:safe':
-    'npm ci --ignore-scripts --no-audit --no-fund && node hugo/hugo-fetch.mjs && npm run install:theme-deps',
+    'npm ci --ignore-scripts --no-audit --no-fund && node hugo/get-pinned.mjs && npm run install:theme-deps',
   'install:theme-deps':
     'npm ci --prefix theme --ignore-scripts --omit=dev --omit=peer --no-audit --no-fund',
   'install:browser': 'node node_modules/puppeteer/install.mjs',
@@ -457,7 +457,7 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
   // names outright: the interpreters and VCS (node, npm, git, shells,
   // perl), npx (the smoke suite runs the sanctioned `npx --no` form
   // under npm-run PATH), hugo, hvm and tar (the Hugo shim and its fetcher
-  // look them up on PATH, on every build and install), and the external
+  // look them up on PATH), and the external
   // commands the production Netlify chain reaches (cut, in
   // _netlify:set-build-id). Runner names nothing invokes (yarn, pnpm,
   // corepack) need no reservation, and the dev/test lanes'
