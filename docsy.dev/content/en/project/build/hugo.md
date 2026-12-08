@@ -5,9 +5,9 @@ description:
 cSpell:ignore: LOCALAPPDATA
 ---
 
-The repo's npm scripts run Hugo through `hugo/run-pinned.mjs`; the one exception
-is [test:smoke][]'s build on the minimum Hugo version. The runner takes the
-first of these that exists, and stops if that one is not the version [pinned in
+The repo's npm scripts build sites through `hugo/run-pinned.mjs`, except when
+[test:smoke][] builds with the minimum Hugo version. The runner takes the first
+of these that exists, and stops if that one is not the version [pinned in
 `.hvm`][pin]:
 
 1. The binary that [hvm][] has cached for the pinned version
@@ -26,7 +26,7 @@ version:
   - `$XDG_CACHE_HOME` or `~/.cache` on Linux
   - `%LOCALAPPDATA%` on Windows
 
-To see which Hugo the npm scripts run, use `node hugo/get-pinned.mjs`; like the
+To see which Hugo the runner picks, use `node hugo/get-pinned.mjs`; like the
 install, it first fetches the pinned version if it finds none. Nothing prunes
 the cache: delete a version's folder to free the space.
 

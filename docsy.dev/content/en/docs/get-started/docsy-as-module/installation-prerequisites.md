@@ -9,13 +9,12 @@ description: >
 
 > [!NOTE]
 >
-> The [example site](example-site-as-template/) and the Docsy repo each provide
-> Hugo and Dart Sass through their install step. For either, skip those
-> sections: install only [Git](#install-git-vcs-client) and
-> [Node.js](#install-nodejs), plus [Go](#install-go-language) for the example
-> site. For the platforms on which the Docsy repo's install can't fetch Hugo,
-> see [Pinned Hugo][]. On Windows, also ensure that Bash is on your `PATH`: the
-> npm scripts run under Bash, which ships with
+> For the [example site](example-site-as-template/) and the Docsy repo, install
+> [Git](#install-git-vcs-client) and [Node.js](#install-nodejs). For the example
+> site, also install [Go](#install-go-language). Both projects provide Dart Sass
+> and normally provide Hugo. If the Docsy repo has no download for your
+> platform, install the [pinned Hugo][] first. On Windows, also ensure that Bash
+> is on your `PATH`: the npm scripts run under Bash, which ships with
 > [Git for Windows](https://gitforwindows.org/).
 
 ## Install Hugo
