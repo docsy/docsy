@@ -32,8 +32,8 @@ npm run install:safe
 npm run serve
 ```
 
-The npm scripts run only the Hugo version that the repo pins, which
-`install:safe` provides. For how, see [`hugo/README.md`][].
+The npm scripts run only the repo's [pinned Hugo][], which `install:safe`
+provides.
 
 ## Branch model
 
@@ -149,12 +149,12 @@ the published docs change only when `release` moves.
 
 <!-- prettier-ignore-start -->
 [Docsy example site repository]: <{{% param github_repo %}}-example>
-[`hugo/README.md`]: <{{% param github_repo %}}/blob/main/hugo/README.md>
 [dr-site]: https://doc-rooted--docsydocs.netlify.app
 [Goldydocs]: <{{% param example_site_url %}}>
 [main Docsy repository]: <{{% param github_repo %}}>
 [Merge requirements]: /project/about/maintainer-notes/#merge-requirements
 [next-site]: https://main--docsydocs.netlify.app
+[pinned Hugo]: /project/build/hugo/
 [prereqs]: /docs/get-started/docsy-as-module/installation-prerequisites/
 [prod-site]: https://www.docsy.dev
 [publishing a release]: /project/about/maintainer-notes/#publishing-a-release
