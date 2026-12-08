@@ -1,12 +1,8 @@
----
-title: Pinned Hugo
-description:
-  Where the repo's npm scripts get their Hugo, and what the install fetches
----
+# Pinned Hugo
 
-Every npm script runs Hugo through `hugo/run-pinned.mjs`. It takes the first of
-these that exists, and stops if that one is not the version [pinned in
-`.hvm`][pin]:
+Every npm script runs Hugo through `run-pinned.mjs`. It takes the first of these
+that exists, and stops if that one is not the version pinned in
+[`.hvm`](../.hvm):
 
 1. The binary that [hvm][] has cached for the pinned version
 2. The binary that `install:safe` fetched
@@ -27,8 +23,5 @@ To see which Hugo the npm scripts run, use `node hugo/get-pinned.mjs`. Nothing
 prunes the cache: delete a version's folder to free the space or to force a
 fresh fetch.
 
-<!-- prettier-ignore-start -->
 [hugo-releases]: https://github.com/gohugoio/hugo/releases
 [hvm]: https://github.com/jmooring/hvm
-[pin]: /project/about/maintainer-notes/#official-hugo-version
-<!-- prettier-ignore-end -->

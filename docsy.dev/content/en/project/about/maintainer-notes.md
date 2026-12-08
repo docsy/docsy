@@ -175,7 +175,7 @@ with Hugo pinned to the declared minimum, run [test:smoke](#test-suites).
 ### Officially supported Hugo version {#official-hugo-version}
 
 The Hugo version that Docsy [officially supports][] is pinned in the root
-[`.hvm`][] file. For how the repo gets that Hugo, see [Pinned Hugo][].
+[`.hvm`][] file. For how the repo gets that Hugo, see [`hugo/README.md`][].
 
 This version is generally kept in sync with the latest Hugo release. To update
 it, from the repo root:
@@ -1208,12 +1208,12 @@ To test a Docsy branch or release from a consumer site, for each site:
 [go.mod]: <{{% param github_repo %}}/blob/main/theme/go.mod>
 [hugo-releases]: https://github.com/gohugoio/hugo/releases
 [`.hvm`]: <{{% param github_repo %}}/blob/main/.hvm>
+[`hugo/README.md`]: <{{% param github_repo %}}/blob/main/hugo/README.md>
 [link-cache fields]: https://github.com/chalin/link-cache/blob/main/docs/cache-format.md#fields
 [link-cache's one rule]: https://github.com/chalin/link-cache/blob/main/docs/operating-model.md#one-rule
 [main ruleset]: <{{% param github_repo %}}/rules/23697379>
 [milestones]: <{{% param github_repo %}}/milestones>
 [officially supports]: /project/about/changelog/#official-support
-[Pinned Hugo]: /project/build/hugo/
 [opentelemetry.io]: https://github.com/open-telemetry/opentelemetry.io
 [osv]: https://osv.dev/list?ecosystem=npm
 [otel-zizmor]: https://github.com/open-telemetry/shared-workflows/blob/main/zizmor/README.md

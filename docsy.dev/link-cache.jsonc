@@ -889,6 +889,12 @@
     "when": "2026-12-03T02:39:08Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/blob/main/hugo/README.md": {
+    "result": 206,
+    "when": "2026-12-08T17:26:19Z",
+    "via": "manual",
+    "expires": "2026-12-08",
+  },
   "https://github.com/docsy/docsy/blob/main/package.json": {
     "result": 200,
     "when": "2026-12-07T04:27:00Z",
