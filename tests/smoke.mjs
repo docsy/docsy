@@ -36,6 +36,8 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
 
+import { pinnedVersion } from '../hugo/hugo-pinned.mjs';
+
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
@@ -583,7 +585,7 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
 test('shim runs the fetched pin with hvm off PATH', () => {
   progress('fetched-pin: fetching the pinned Hugo, unless cached…');
   assert.equal(
-    run(process.execPath, [HUGO_FETCH]).status,
+    run(process.execPath, [HUGO_FETCH, pinnedVersion()]).status,
     0,
     'pinned Hugo is fetched',
   );
