@@ -32,30 +32,8 @@ npm run install:safe
 npm run serve
 ```
 
-#### Hugo
-
-The repo pins its Hugo version in [`.hvm`][], and every npm script runs Hugo
-through `hugo/run-pinned.mjs`, which runs no other version. It takes the first
-of these that exists, and stops if that one is not the pinned version:
-
-1. The binary that [hvm][] has cached for the pinned version
-2. The binary that `install:safe` fetched
-3. A `hugo` on your `PATH`
-
-`install:safe` fetches a binary only when it finds no Hugo of the pinned
-version:
-
-- From Hugo's [releases][hugo-releases], checked against the release's SHA-256
-  list
-- For macOS, and for Linux and Windows on x64; on another platform, provide the
-  pinned Hugo through hvm or your `PATH` first, or the install fails
-- Into `dev.docsy/hugo` under your user cache folder, one folder per version:
-  `~/Library/Caches` on macOS, `$XDG_CACHE_HOME` or `~/.cache` on Linux, and
-  `%LOCALAPPDATA%` on Windows
-
-To see which Hugo the npm scripts run, use `node hugo/get-pinned.mjs`. Nothing
-prunes the cache: delete a version's folder to free the space or to force a
-fresh fetch.
+The npm scripts run only the repo's [pinned Hugo][], which `install:safe`
+provides.
 
 ## Branch model
 
@@ -170,15 +148,13 @@ the published docs change only when `release` moves.
   separate from cutting the release.
 
 <!-- prettier-ignore-start -->
-[`.hvm`]: <{{% param github_repo %}}/blob/main/.hvm>
 [Docsy example site repository]: <{{% param github_repo %}}-example>
 [dr-site]: https://doc-rooted--docsydocs.netlify.app
 [Goldydocs]: <{{% param example_site_url %}}>
-[hugo-releases]: https://github.com/gohugoio/hugo/releases
-[hvm]: https://github.com/jmooring/hvm
 [main Docsy repository]: <{{% param github_repo %}}>
 [Merge requirements]: /project/about/maintainer-notes/#merge-requirements
 [next-site]: https://main--docsydocs.netlify.app
+[pinned Hugo]: /project/build/hugo/
 [prereqs]: /docs/get-started/docsy-as-module/installation-prerequisites/
 [prod-site]: https://www.docsy.dev
 [publishing a release]: /project/about/maintainer-notes/#publishing-a-release

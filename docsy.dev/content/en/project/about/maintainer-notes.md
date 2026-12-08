@@ -175,18 +175,17 @@ with Hugo pinned to the declared minimum, run [test:smoke](#test-suites).
 ### Officially supported Hugo version {#official-hugo-version}
 
 The Hugo version that Docsy [officially supports][] is pinned in the root
-[`.hvm`][] file. For how the repo gets that Hugo, see [Local build][].
+[`.hvm`][] file. For how the repo gets that Hugo, see [Pinned Hugo][].
 
 This version is generally kept in sync with the latest Hugo release. To update
 it, from the repo root:
 
 1. Review the target [Hugo release][hugo-releases] (usually the newest) and its
-   notes. Wait until the release is at least seven days old: the hold that
-   `.npmrc` sets for npm packages (`min-release-age`), kept here by procedure,
-   since nothing enforces it for `.hvm`. A fix that can't wait is the exception.
+   notes. Wait until the release is at least `min-release-age` days old
+   (`.npmrc`), the hold on npm packages: nothing enforces it for `.hvm`, so this
+   step keeps it. A fix that can't wait is the exception.
 2. Set the version in `.hvm`.
-3. Run `npm run install:safe`: it fetches the new version unless hvm or your
-   `PATH` already provides it.
+3. Run `npm run install:safe`.
 
 Nothing automates this bump: the [Renovate config](#dependency-updates) has no
 manager for `.hvm`.
@@ -1211,10 +1210,10 @@ To test a Docsy branch or release from a consumer site, for each site:
 [`.hvm`]: <{{% param github_repo %}}/blob/main/.hvm>
 [link-cache fields]: https://github.com/chalin/link-cache/blob/main/docs/cache-format.md#fields
 [link-cache's one rule]: https://github.com/chalin/link-cache/blob/main/docs/operating-model.md#one-rule
-[Local build]: /project/build/git-repo/#local-build
 [main ruleset]: <{{% param github_repo %}}/rules/23697379>
 [milestones]: <{{% param github_repo %}}/milestones>
 [officially supports]: /project/about/changelog/#official-support
+[Pinned Hugo]: /project/build/hugo/
 [opentelemetry.io]: https://github.com/open-telemetry/opentelemetry.io
 [osv]: https://osv.dev/list?ecosystem=npm
 [otel-zizmor]: https://github.com/open-telemetry/shared-workflows/blob/main/zizmor/README.md
