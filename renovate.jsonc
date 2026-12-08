@@ -27,10 +27,6 @@
       "branchTopic": "{{{depNameSanitized}}}-{{{newDigest}}}",
     },
     {
-      "matchPackageNames": ["hugo-extended"],
-      "enabled": false,
-    },
-    {
       "matchPackageNames": ["bootstrap", "@fortawesome/fontawesome-free"],
       "enabled": false,
     },

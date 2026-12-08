@@ -824,6 +824,11 @@
     "when": "2026-12-03T02:39:05Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/blob/main/.hvm": {
+    "result": 200,
+    "when": "2026-12-08T16:28:06Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/blob/main/LICENSE": {
     "result": 200,
     "when": "2026-12-07T04:27:00Z",
@@ -2047,6 +2052,11 @@
   "https://github.com/docsy/docsy/issues/new?title=Other%20setup%20options": {
     "result": 200,
     "when": "2026-12-03T02:41:23Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/issues/new?title=Pinned%20Hugo": {
+    "result": 200,
+    "when": "2026-12-08T17:35:28Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/new?title=Plugins": {
@@ -4626,6 +4636,12 @@
     "when": "2026-12-03T02:38:57Z",
     "via": "lychee",
   },
+  "https://main--docsydocs.netlify.app/project/build/hugo/": {
+    "result": 206,
+    "when": "2026-12-08T17:35:27Z",
+    "via": "manual",
+    "expires": "2026-12-08",
+  },
   "https://main--docsydocs.netlify.app/project/design/": {
     "result": 200,
     "when": "2026-12-07T04:27:03Z",
@@ -5459,6 +5475,13 @@
     "result": 200,
     "when": "2026-12-07T04:26:59Z",
     "via": "lychee",
+  },
+  // Live at the v0.19.0 release.
+  "https://www.docsy.dev/project/build/hugo/": {
+    "result": 206,
+    "when": "2026-12-08T17:35:27Z",
+    "via": "manual",
+    "expires": "2027-01-03",
   },
   "https://www.docsy.dev/project/design/": {
     "result": 200,

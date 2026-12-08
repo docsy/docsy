@@ -9,39 +9,26 @@ description: >
 
 > [!NOTE]
 >
-> The [example site](example-site-as-template/)'s pinned npm dependencies, like
-> the Docsy repo's own, provide Hugo and Dart Sass. For either, skip those
-> sections: install only [Git](#install-git-vcs-client) and
-> [Node.js](#install-nodejs), plus [Go](#install-go-language) for the example
-> site. On Windows, also ensure that Bash is on your `PATH`: the npm scripts run
-> under Bash, which ships with [Git for Windows](https://gitforwindows.org/).
+> For the [example site](example-site-as-template/) and the Docsy repo, install
+> [Git](#install-git-vcs-client) and [Node.js](#install-nodejs). For the example
+> site, also install [Go](#install-go-language). Both projects provide Dart Sass
+> and normally provide Hugo. If the Docsy repo has no download for your
+> platform, install the [pinned Hugo][] first. On Windows, also ensure that Bash
+> is on your `PATH`: the npm scripts run under Bash, which ships with
+> [Git for Windows](https://gitforwindows.org/).
 
 ## Install Hugo
 
-You need a recent **extended** version of [Hugo](https://gohugo.io/), version
-{{% param "hugoMinVersion" %}} or later, to build and preview sites that use
-Docsy. Check your version, and ensure that the output mentions `extended`:
+Install [Hugo](https://gohugo.io/) v{{% hugo-version %}}, the version that Docsy
+[officially supports](/project/about/changelog/#official-support). Docsy
+requires at least v{{% param "hugoMinVersion" %}}. Check your version:
 
 ```bash
 hugo version
 ```
 
-To install or upgrade, see [Install Hugo](https://gohugo.io/installation/). If
-you install from the [Hugo releases](https://github.com/gohugoio/hugo/releases)
-page, pick an **extended** asset; you may need to scroll down the list of
-releases to see it.
-
-For the tool versions that Docsy officially supports, see
-[Official support](/project/about/changelog/#official-support).
-
-### As an `npm` module
-
-You can conveniently install any Hugo version using [hugo-extended][] (replace
-`latest` with the version you want to install):
-
-```bash
-npm install hugo-extended@latest --save-dev
-```
+To install or upgrade, see [Install Hugo](https://gohugo.io/installation/).
+Consider using [hvm][] to install and manage Hugo versions.
 
 ## Install Dart Sass
 
@@ -159,9 +146,10 @@ site
 [browserslist-defaults]: https://github.com/browserslist/browserslist
 [dart sass]: https://sass-lang.com/dart-sass/
 [hugo-dart-sass]: https://gohugo.io/functions/css/sass/#dart-sass
-[hugo-extended]: https://www.npmjs.com/package/hugo-extended
+[hvm]: https://github.com/jmooring/hvm
 [node-lts]: https://nodejs.org/en/about/releases/
 [npm scripts]: https://docs.npmjs.com/cli/v11/using-npm/scripts
+[Pinned Hugo]: /project/build/hugo/
 [nvm]: https://github.com/nvm-sh/nvm/blob/master/README.md#installing-and-updating
 [postcss]: https://www.npmjs.com/package/postcss
 [rtl]: /docs/language/#right-to-left-languages

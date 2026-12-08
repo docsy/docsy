@@ -24,6 +24,9 @@ example), either run npm scripts through the `wt` helper
 (`npm run wt -- serve`), or set `HUGO_THEME=`_`DIR_NAME`_`/theme`, where
 _`DIR_NAME`_ is the checkout's directory name.
 
+Site builds run only the repo's [pinned Hugo][], which `install:safe` fetches on
+the platforms that page lists.
+
 With the [prerequisites][prereqs] installed, install and serve the website from
 the checkout root:
 
@@ -151,6 +154,7 @@ the published docs change only when `release` moves.
 [main Docsy repository]: <{{% param github_repo %}}>
 [Merge requirements]: /project/about/maintainer-notes/#merge-requirements
 [next-site]: https://main--docsydocs.netlify.app
+[pinned Hugo]: /project/build/hugo/
 [prereqs]: /docs/get-started/docsy-as-module/installation-prerequisites/
 [prod-site]: https://www.docsy.dev
 [publishing a release]: /project/about/maintainer-notes/#publishing-a-release

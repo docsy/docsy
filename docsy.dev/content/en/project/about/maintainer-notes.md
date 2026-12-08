@@ -146,8 +146,8 @@ frame that move as optional.
 
 Current-state pages (docs and the changelog's official-support section) render
 these versions live, via the `hugoMinVersion` site param and the `hugo-version`
-shortcode; blog posts freeze them as page params
-([Content placement](#content-placement)).
+shortcode (`hugo.Version`: docsy.dev builds always run the pinned Hugo); blog
+posts freeze them as page params ([Content placement](#content-placement)).
 
 ### Minimum Hugo version
 
@@ -174,31 +174,20 @@ with Hugo pinned to the declared minimum, run [test:smoke](#test-suites).
 
 ### Officially supported Hugo version {#official-hugo-version}
 
-The Hugo version that Docsy [officially supports][] is pinned as the
-`hugo-extended` dev dependency in the root [package.json][].
+The Hugo version that Docsy [officially supports][] is pinned in the root
+[`.hvm`][] file. For how the repo gets that Hugo, see [Pinned Hugo][].
 
-This version is generally kept in sync with the latest Hugo release. Updating it
-is a two-step flow, run from the repo root:
+To update this version, from the repo root:
 
-1. Review the target [hugo-extended][] release (usually the newest), then run
-   `npm run update:hugo -- X.Y.Z`: bumps the pin script-free (the exact,
-   reviewed **stable** version only).
-2. Run `npm run approve:hugo`: syncs the tree to the lock (script-free),
-   approves the new version's install script, re-runs the supply-chain audit --
-   which flags any root-`overrides` drift the bump caused (npm applies overrides
-   only while re-resolving) **before** the newly approved installer executes --
-   then rebuilds the package so the `hugo` binary lands. The approval gates the
-   install script only (the hugo binary self-installs at first use), so don't
-   run builds between the two steps. Script-enabled installs, CI's
-   `install:safe` included, fail until the new version is approved.
+1. Review the target [Hugo release][hugo-releases], usually the newest, and its
+   notes. Wait until the release is at least `min-release-age` days old
+   (`.npmrc`), the hold on npm packages: nothing enforces it for `.hvm`, so this
+   step keeps it. A fix that can't wait is the exception.
+2. Set the version in `.hvm`.
+3. Run `npm run install:safe`.
 
-Renovate doesn't bump hugo-extended: its [config](#dependency-updates) disables
-the updates, [alert PRs](#security-updates) included. GitHub's config-free
-Dependabot security updates can still bump it; such a PR fails CI until the bump
-is approved (step 2 above).
-
-Docs render this version live through the `hugo-version` shortcode
-(`hugo.Version`): docsy.dev builds always run the pinned Hugo.
+Nothing automates this bump: the [Renovate config](#dependency-updates) has no
+manager for `.hvm`.
 
 ### Default script-dependency versions {#script-versions}
 
@@ -267,8 +256,6 @@ Settings rationale:
     families that Renovate's presets keep in lockstep (the
     [artifact actions](#github-actions-updates), for one).
   - [GitHub Actions updates](#github-actions-updates) stay outside those groups.
-  - `hugo-extended` updates are [carefully chosen](#official-hugo-version) at
-    Docsy release time.
   - Bootstrap and Font Awesome are updated deliberately via
     `npm run update:theme-dep -- PKG X.Y.Z` (declared dependencies only, exact
     stable versions; the chain restores `theme/node_modules`, which a
@@ -304,10 +291,10 @@ Dependabot security updates; a duplicate PR is accepted. Renovate's alert PRs:
 For a fix that can't wait, set `NPM_CONFIG_MIN_RELEASE_AGE` to the fix's age in
 whole days on the command that bumps the dependency. A lower value over-relaxes:
 the override applies to everything that command resolves. For example, for a
-three-day-old hugo-extended release:
+three-day-old Bootstrap release:
 
 ```sh
-NPM_CONFIG_MIN_RELEASE_AGE=3 npm run update:hugo -- X.Y.Z
+NPM_CONFIG_MIN_RELEASE_AGE=3 npm run update:theme-dep -- bootstrap X.Y.Z
 ```
 
 ### GitHub Actions updates
@@ -1183,8 +1170,7 @@ To test a Docsy branch or release from a consumer site, for each site:
 
 ## Release helper scripts
 
-- NPM scripts: `set:version` and `set:version:*`; `update:hugo`,
-  `update:theme-dep`, and `approve:hugo` (see [Hugo versions](#hugo-versions))
+- NPM scripts: `set:version` and `set:version:*`; `update:theme-dep`
 - `scripts/get-build-id.sh`: Builds `X.Y.Z-dev+…-over-main-…` from the latest
   semver tag on `main`, commit offset, and tip SHA; if **`package.json`**’s
   X.Y.Z core is already **greater** than that git-derived core, keeps the higher
@@ -1216,12 +1202,14 @@ To test a Docsy branch or release from a consumer site, for each site:
 [Examples page]: /examples/
 [github.com/docsy/docsy/theme]: <{{% param github_repo %}}/blob/main/theme/>
 [go.mod]: <{{% param github_repo %}}/blob/main/theme/go.mod>
-[hugo-extended]: https://github.com/jakejarvis/hugo-extended/releases
+[hugo-releases]: https://github.com/gohugoio/hugo/releases
+[`.hvm`]: <{{% param github_repo %}}/blob/main/.hvm>
 [link-cache fields]: https://github.com/chalin/link-cache/blob/main/docs/cache-format.md#fields
 [link-cache's one rule]: https://github.com/chalin/link-cache/blob/main/docs/operating-model.md#one-rule
 [main ruleset]: <{{% param github_repo %}}/rules/23697379>
 [milestones]: <{{% param github_repo %}}/milestones>
 [officially supports]: /project/about/changelog/#official-support
+[Pinned Hugo]: /project/build/hugo/
 [opentelemetry.io]: https://github.com/open-telemetry/opentelemetry.io
 [osv]: https://osv.dev/list?ecosystem=npm
 [otel-zizmor]: https://github.com/open-telemetry/shared-workflows/blob/main/zizmor/README.md

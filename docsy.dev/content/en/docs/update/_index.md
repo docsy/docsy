@@ -45,14 +45,8 @@ Replace _`NODE_VERSION`_ with the version that the upgrade post names.
 
 **Applies if** your site builds with a Hugo other than your target release's
 supported version, the one its upgrade [blog post](/tags/upgrade/) names
-([official support policy][]). For projects using the [hugo-extended NPM
-package][hugo-extended], update the package version, for example:
-
-```sh
-npm install --save-exact --save-dev hugo-extended@HUGO_VERSION
-```
-
-Replace _`HUGO_VERSION`_ with the version that the upgrade post names.
+([official support policy][]). Update Hugo the way you installed it; for
+options, see [Install Hugo][install-hugo].
 
 After updating, also refresh any CI/CD cache keys so that builds don't reuse a
 cached Hugo.
@@ -118,8 +112,8 @@ Also perform any release-specific checks listed in the release's
 
 <!-- prettier-ignore-start -->
 [Heading self-links]: /docs/content/navigation/#heading-self-links
-[hugo-extended]: /docs/get-started/docsy-as-module/installation-prerequisites/#as-an-npm-module
 [hugo-override]: https://gohugo.io/getting-started/directory-structure/#theme-skeleton
+[install-hugo]: /docs/get-started/docsy-as-module/installation-prerequisites/#install-hugo
 [lookandfeel]: /docs/content/lookandfeel/#project-style-files
 [nvm]: https://github.com/nvm-sh/nvm/blob/master/README.md#installing-and-updating
 [official support policy]: /project/about/changelog/#official-support
