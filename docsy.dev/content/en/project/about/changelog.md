@@ -131,8 +131,10 @@ Specifically, the Docsy team **officially supports** the following:
 
 - Operating systems: macOS (latest minor release) and Linux.
 
-Everything else is supported on a best-effort basis: this includes Windows, and
-older Hugo versions down to Docsy's declared [minimum Hugo version][].
+Everything else is supported on a best-effort basis, including:
+
+- Windows
+- Older Hugo versions, down to Docsy's declared [minimum Hugo version][]
 
 <!-- prettier-ignore-start -->
 [@docsy/theme]: https://www.npmjs.com/package/@docsy/theme
