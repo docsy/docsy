@@ -18,19 +18,16 @@ description: >
 
 ## Install Hugo
 
-You need a recent version of [Hugo](https://gohugo.io/), version
-{{% param "hugoMinVersion" %}} or later, to build and preview sites that use
-Docsy. Check your version:
+Install [Hugo](https://gohugo.io/) v{{% hugo-version %}}, the version that Docsy
+[officially supports](/project/about/changelog/#official-support). Docsy
+requires at least v{{% param "hugoMinVersion" %}}. Check your version:
 
 ```bash
 hugo version
 ```
 
-To install or upgrade, see [Install Hugo](https://gohugo.io/installation/)
-(consider using [hvm][] to install and manage Hugo versions).
-
-For the tool versions that Docsy officially supports, see
-[Official support](/project/about/changelog/#official-support).
+To install or upgrade, see [Install Hugo](https://gohugo.io/installation/).
+Consider using [hvm][] to install and manage Hugo versions.
 
 ## Install Dart Sass
 
