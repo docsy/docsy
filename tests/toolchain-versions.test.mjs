@@ -46,7 +46,7 @@ const declarations = {
 const readJSON = (relPath) =>
   JSON.parse(fs.readFileSync(path.join(repoRoot, relPath), 'utf8'));
 
-const pin = () => readJSON('package.json').devDependencies['hugo-extended'];
+const pin = () => extract('.hvm', /^v(\d+\.\d+\.\d+)/, 'the Hugo pin');
 
 function assertInSync(entries, what) {
   const values = Object.entries(entries).map(([file, get]) => {
@@ -101,7 +101,6 @@ test('docsy.dev module Hugo minimum aliases the params anchor', () => {
 test('Hugo minimum is at most the officially supported version', () => {
   const minimum = declarations['theme/hugo.yaml']();
   const supported = pin();
-  assert.match(supported, STABLE_SEMVER, 'hugo-extended pin is X.Y.Z semver');
   const toParts = (v) => v.split('.').map(Number);
   const cmp = toParts(minimum)
     .map((n, i) => n - toParts(supported)[i])
