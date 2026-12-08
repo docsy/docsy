@@ -157,7 +157,6 @@ security:
 
 module:
   hugoVersion:
-    extended: true
     min: *hugoMinVersion
   mounts:
     # French landing page overrides home for fr

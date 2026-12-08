@@ -111,7 +111,6 @@ Add the settings in the following snippet at the end of your site's
   # uncomment line below for temporary local development of module
   # replacements = "github.com/docsy/docsy/theme -> ../../docsy/theme"
   [module.hugoVersion]
-    extended = true
     min = "{{% param "hugoMinVersion" %}}"
   [[module.imports]]
     path = "github.com/docsy/docsy/theme"
@@ -121,7 +120,6 @@ Add the settings in the following snippet at the end of your site's
 module:
   proxy: direct
   hugoVersion:
-    extended: true
     min: {{% param "hugoMinVersion" %}}
   imports:
     - path: github.com/docsy/docsy/theme
@@ -132,7 +130,6 @@ module:
   "module": {
     "proxy": "direct",
     "hugoVersion": {
-      "extended": true,
       "min": "{{% param "hugoMinVersion" %}}"
     },
     "imports": [

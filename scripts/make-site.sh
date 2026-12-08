@@ -204,7 +204,7 @@ function _set_up_site_using_hugo_modules() {
     eval "\"\$HUGO\" mod get github.com/$DOCSY_REPO_DEFAULT/theme" $OUTPUT_REDIRECT
   fi
 
-  echo "module: {proxy: direct, hugoVersion: {extended: true}, imports: [{path: github.com/$DOCSY_REPO_DEFAULT/theme, disable: false}]}" >> hugo.yaml
+  echo "module: {proxy: direct, imports: [{path: github.com/$DOCSY_REPO_DEFAULT/theme, disable: false}]}" >> hugo.yaml
 
   # Consolidate the theme's declared npm deps into this project's workspace,
   # then install them script-free: none of these deps needs install scripts.

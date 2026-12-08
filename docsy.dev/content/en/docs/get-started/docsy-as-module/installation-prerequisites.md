@@ -18,18 +18,15 @@ description: >
 
 ## Install Hugo
 
-You need a recent **extended** version of [Hugo](https://gohugo.io/), version
+You need a recent version of [Hugo](https://gohugo.io/), version
 {{% param "hugoMinVersion" %}} or later, to build and preview sites that use
-Docsy. Check your version, and ensure that the output mentions `extended`:
+Docsy. Check your version:
 
 ```bash
 hugo version
 ```
 
-To install or upgrade, see [Install Hugo](https://gohugo.io/installation/). If
-you install from the [Hugo releases](https://github.com/gohugoio/hugo/releases)
-page, pick an **extended** asset; you may need to scroll down the list of
-releases to see it.
+To install or upgrade, see [Install Hugo](https://gohugo.io/installation/).
 
 For the tool versions that Docsy officially supports, see
 [Official support](/project/about/changelog/#official-support).

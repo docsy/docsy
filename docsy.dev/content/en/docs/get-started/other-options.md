@@ -22,7 +22,7 @@ setup options:
 
 ### Install Hugo
 
-You need a recent **extended** version of [Hugo](https://gohugo.io/), version
+You need a recent version of [Hugo](https://gohugo.io/), version
 {{% param "hugoMinVersion" %}} or later. For installation options, see [Install
 Hugo][].
 
