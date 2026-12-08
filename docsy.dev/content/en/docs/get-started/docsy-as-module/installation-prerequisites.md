@@ -26,7 +26,8 @@ Docsy. Check your version:
 hugo version
 ```
 
-To install or upgrade, see [Install Hugo](https://gohugo.io/installation/).
+To install or upgrade, see [Install Hugo](https://gohugo.io/installation/)
+(consider using [hvm][] to install and manage Hugo versions).
 
 For the tool versions that Docsy officially supports, see
 [Official support](/project/about/changelog/#official-support).
@@ -147,6 +148,7 @@ site
 [browserslist-defaults]: https://github.com/browserslist/browserslist
 [dart sass]: https://sass-lang.com/dart-sass/
 [hugo-dart-sass]: https://gohugo.io/functions/css/sass/#dart-sass
+[hvm]: https://github.com/jmooring/hvm
 [node-lts]: https://nodejs.org/en/about/releases/
 [npm scripts]: https://docs.npmjs.com/cli/v11/using-npm/scripts
 [nvm]: https://github.com/nvm-sh/nvm/blob/master/README.md#installing-and-updating
