@@ -124,8 +124,8 @@ Specifically, the Docsy team **officially supports** the following:
 
 - The tool versions as specified for the Docsy release you are using:
   - **Hugo** v{{% hugo-version %}}
-  - **Node.js** versions matching `engines.node` in [package.json][]
   - **Dart Sass** version pinned as `sass-embedded` in [package.json][]
+  - **Node.js** versions matching `engines.node` in [package.json][]
   - **Script dependencies** (Mermaid, KaTeX, MarkMap, Redoc): the versions
     pinned in the theme's configuration ([pinned versions][])
 
