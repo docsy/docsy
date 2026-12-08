@@ -543,7 +543,6 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   ).match(/^\s*hugoVersion:\s*\n(?:\s+extended:.*\n)?\s+min:\s*(\S+)/m)?.[1];
   assert.ok(min, 'theme/hugo.yaml declares module.hugoVersion.min');
 
-  // Cached across runs, in the fetcher's per-user cache.
   progress(`min-hugo: fetching Hugo v${min}, unless cached…`);
   const fetched = run(process.execPath, [HUGO_GET, min]);
   assert.equal(fetched.status, 0, `Hugo v${min} is fetched`);
@@ -580,17 +579,16 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
 });
 
 // --- the fetched pin runs without hvm ---------------------------------------
-// CI shows this on Linux and Windows, where every build runs the fetched pin.
-// This suite is what shows it on a Mac, where hvm would otherwise answer.
-test('shim runs the fetched pin with hvm off PATH', () => {
+// Where hvm answers, no other check runs the fetched copy.
+test('shim runs the fetched pin with hvm off PATH', (t) => {
   progress('fetched-pin: fetching the pinned Hugo, unless cached…');
   assert.equal(
     run(process.execPath, [HUGO_GET, pinnedVersion()]).status,
     0,
     'pinned Hugo is fetched',
   );
-  const emptyDir = path.join(TMP, 'empty-path');
-  mkdirSync(emptyDir, { recursive: true });
+  const emptyDir = mkdtempSync(path.join(TMP, 'empty-path-'));
+  t.after(() => rmSync(emptyDir, { recursive: true }));
   assert.equal(
     hugo(['version'], { env: { ...process.env, PATH: emptyDir } }).status,
     0,

@@ -72,8 +72,9 @@ export function findHugo() {
 }
 
 /**
- * Puts `binary`, unpacked from the release archive at `base`, into `dir`.
- * Returns the binary's path.
+ * Puts `binary` into `dir`, unless it is there already: unpacked from the
+ * release archive at `base`, once the archive matches its line in
+ * `checksums`. Returns the binary's path.
  */
 export async function fetchBinary({ base, archive, checksums, binary, dir }) {
   const target = path.join(dir, binary);
@@ -144,14 +145,20 @@ function fetchHugo(version) {
 
 /**
  * The Hugo to use: with a `version`, that version, fetched; without, what
- * findHugo() answers, after fetching the pinned version if it finds none.
+ * findHugo() answers, the pinned version being fetched first when the find
+ * fails, for whatever reason.
  */
 export async function getHugo(version) {
   if (version) return fetchHugo(version);
+  const pinned = pinnedVersion();
   try {
     return findHugo();
-  } catch {
-    await fetchHugo(pinnedVersion());
+  } catch (unfound) {
+    try {
+      await fetchHugo(pinned);
+    } catch (error) {
+      throw new Error(`${unfound.message}; then: ${error.message}`);
+    }
     return findHugo();
   }
 }

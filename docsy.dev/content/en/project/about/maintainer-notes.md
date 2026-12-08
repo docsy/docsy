@@ -376,8 +376,7 @@ builds auto-target the current branch's GitHub upstream.
 - Builds with the pinned Hugo; the Hugo-module site also with the declared
   minimum Hugo version
 - Runs the Hugo that `hugo/get-pinned.mjs` fetches, through
-  `hugo/run-pinned.mjs` with hvm off `PATH`: CI shows this on Linux and Windows
-  only
+  `hugo/run-pinned.mjs` with hvm off `PATH`
 
 Security:
 
