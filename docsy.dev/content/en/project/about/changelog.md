@@ -123,18 +123,16 @@ Specifically, the Docsy team **officially supports** the following:
   the `main` branch.
 
 - The tool versions as specified for the Docsy release you are using:
-  - **Hugo**:
-    - {{% hugo-version %}}
-    - Older versions, down to Docsy's declared [minimum Hugo version][], usually
-      work.
-  - **Node.js**: versions matching `engines.node` in [package.json][]
-  - **Dart Sass**: the version pinned as `sass-embedded` in [package.json][]
+  - **Hugo** v{{% hugo-version %}}
+  - **Node.js** versions matching `engines.node` in [package.json][]
+  - **Dart Sass** version pinned as `sass-embedded` in [package.json][]
   - **Script dependencies** (Mermaid, KaTeX, MarkMap, Redoc): the versions
     pinned in the theme's configuration ([pinned versions][])
 
 - Operating systems: macOS (latest minor release) and Linux.
 
-Everything else — including Windows — is supported on a best-effort basis.
+Everything else is supported on a best-effort basis: this includes Windows, and
+older Hugo versions down to Docsy's declared [minimum Hugo version][].
 
 <!-- prettier-ignore-start -->
 [@docsy/theme]: https://www.npmjs.com/package/@docsy/theme
