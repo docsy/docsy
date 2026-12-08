@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { fetchBinary } from './get-pinned.mjs';
+import { fetchBinary } from './pinned.mjs';
 
 test('an archive that does not match its checksum is refused', async (t) => {
   const files = {
@@ -18,7 +18,7 @@ test('an archive that does not match its checksum is refused', async (t) => {
   ).listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(() => server.close());
-  const dir = fs.mkdtempSync(path.join(tmpdir(), 'get-pinned-'));
+  const dir = fs.mkdtempSync(path.join(tmpdir(), 'pinned-test-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
 
   await assert.rejects(

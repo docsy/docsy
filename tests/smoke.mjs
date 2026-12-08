@@ -36,7 +36,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
 
-import { pinnedVersion } from '../hugo/run-pinned.mjs';
+import { pinnedVersion } from '../hugo/pinned.mjs';
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
