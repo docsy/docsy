@@ -1,5 +1,6 @@
 // Smoke tests: builds a Docsy-based site several ways and asserts each produces
-// a real, fully-styled site (not merely a zero exit code).
+// a real, fully-styled site (not merely a zero exit code). Also runs the fetched
+// pinned Hugo without hvm.
 //
 //   Usage: npm run test:smoke -- [options]
 //   Options:
@@ -176,7 +177,7 @@ function run(cmd, args, opts = {}) {
 }
 
 function hugo(args, opts = {}) {
-  return run(HUGO_BIN, args, opts);
+  return run(process.execPath, [HUGO_BIN, ...args], opts);
 }
 
 // Stream a progress line via fd 2 directly: node:test buffers a test's console
@@ -574,6 +575,26 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   assert.equal(r.status, 0, `min-Hugo site build exited 0`);
   assertBuilt(name);
   progress('min-hugo: ok');
+});
+
+// --- the fetched pin runs without hvm ---------------------------------------
+// CI shows this on Linux and Windows, where every build runs the fetched pin.
+// This suite is what shows it on a Mac, where hvm would otherwise answer.
+test('shim runs the fetched pin with hvm off PATH', () => {
+  progress('fetched-pin: fetching the pinned Hugo, unless cached…');
+  assert.equal(
+    run(process.execPath, [HUGO_FETCH]).status,
+    0,
+    'pinned Hugo is fetched',
+  );
+  const emptyDir = path.join(TMP, 'empty-path');
+  mkdirSync(emptyDir, { recursive: true });
+  assert.equal(
+    hugo(['version'], { env: { ...process.env, PATH: emptyDir } }).status,
+    0,
+    'shim runs the fetched pin',
+  );
+  progress('fetched-pin: ok');
 });
 
 // --- non-module clone into themes/docsy/ (no CI smoke coverage otherwise) ---
