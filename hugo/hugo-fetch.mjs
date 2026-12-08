@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-// Fetches the Hugo pinned in .hvm into the user's cache folder, where
-// hugo-pinned.mjs looks, unless it is there already, and prints the binary's
-// path. Linux and Windows x64 only so far.
+// Usage: hugo-fetch.mjs [X.Y.Z]
+//
+// Fetches Hugo X.Y.Z, by default the version pinned in .hvm, into the user's
+// cache folder, where hugo-pinned.mjs looks, unless it is there already, and
+// prints the binary's path. For macOS, and for Linux and Windows on x64.
 
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -22,14 +24,17 @@ export function pinnedVersion() {
 
 /** Where the fetched Hugo of a version is kept, in the user's cache folder. */
 export function cachedHugo(version) {
-  const windows = process.platform === 'win32';
-  const cache = windows
-    ? process.env.LOCALAPPDATA
-    : process.env.XDG_CACHE_HOME || path.join(homedir(), '.cache');
+  const { platform } = process;
+  const cache =
+    platform === 'win32'
+      ? process.env.LOCALAPPDATA
+      : platform === 'darwin'
+        ? path.join(homedir(), 'Library/Caches')
+        : process.env.XDG_CACHE_HOME || path.join(homedir(), '.cache');
   return path.join(
     cache,
     `dev.docsy/hugo/v${version}`,
-    windows ? 'hugo.exe' : 'hugo',
+    platform === 'win32' ? 'hugo.exe' : 'hugo',
   );
 }
 
@@ -58,17 +63,22 @@ export async function fetchBinary({ base, archive, checksums, binary, dir }) {
   const tmp = fs.mkdtempSync(path.join(dir, 'tmp.'));
   try {
     fs.writeFileSync(path.join(tmp, archive), bytes);
-    // On Windows, the system's own tar: it reads zip, and a tar earlier on
-    // PATH (Git's) may not.
-    const tar = spawnSync(
-      process.platform === 'win32'
-        ? path.join(process.env.SystemRoot, 'System32/tar.exe')
-        : 'tar',
-      ['-xf', archive, binary],
-      { cwd: tmp },
-    );
-    if (tar.status !== 0) throw new Error(`tar could not unpack ${archive}`);
-    fs.renameSync(path.join(tmp, binary), target);
+    // A macOS .pkg holds its files under Payload. On Windows, the system's own
+    // tar: it reads zip, and a tar earlier on PATH (Git's) may not.
+    const pkg = archive.endsWith('.pkg');
+    const unpack = pkg
+      ? spawnSync('/usr/sbin/pkgutil', ['--expand-full', archive, 'pkg'], {
+          cwd: tmp,
+        })
+      : spawnSync(
+          process.platform === 'win32'
+            ? path.join(process.env.SystemRoot, 'System32/tar.exe')
+            : 'tar',
+          ['-xf', archive, binary],
+          { cwd: tmp },
+        );
+    if (unpack.status !== 0) throw new Error(`could not unpack ${archive}`);
+    fs.renameSync(path.join(tmp, pkg ? 'pkg/Payload' : '', binary), target);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
@@ -81,6 +91,8 @@ const isMain =
     fs.realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   const asset = {
+    'darwin-arm64': 'darwin-universal.pkg',
+    'darwin-x64': 'darwin-universal.pkg',
     'linux-x64': 'linux-amd64.tar.gz',
     'win32-x64': 'windows-amd64.zip',
   }[`${process.platform}-${process.arch}`];
@@ -90,7 +102,7 @@ if (isMain) {
     );
   } else {
     try {
-      const version = pinnedVersion();
+      const version = process.argv[2] ?? pinnedVersion();
       if (!version) {
         throw new Error('.hvm does not start with a version, vX.Y.Z');
       }
