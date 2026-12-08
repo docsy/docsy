@@ -457,7 +457,7 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
   // names outright: the interpreters and VCS (node, npm, git, shells,
   // perl), npx (the smoke suite runs the sanctioned `npx --no` form
   // under npm-run PATH), hugo, hvm and tar (the Hugo shim and its fetcher
-  // look them up on PATH, on every build and install), and the external
+  // look them up on PATH), and the external
   // commands the production Netlify chain reaches (cut, in
   // _netlify:set-build-id). Runner names nothing invokes (yarn, pnpm,
   // corepack) need no reservation, and the dev/test lanes'
