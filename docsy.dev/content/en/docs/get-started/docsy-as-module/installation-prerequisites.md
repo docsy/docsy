@@ -9,8 +9,8 @@ description: >
 
 > [!NOTE]
 >
-> The [example site](example-site-as-template/)'s pinned npm dependencies, like
-> the Docsy repo's own, provide Hugo and Dart Sass. For either, skip those
+> The [example site](example-site-as-template/) and the Docsy repo each provide
+> Hugo and Dart Sass through their install step. For either, skip those
 > sections: install only [Git](#install-git-vcs-client) and
 > [Node.js](#install-nodejs), plus [Go](#install-go-language) for the example
 > site. On Windows, also ensure that Bash is on your `PATH`: the npm scripts run
@@ -33,15 +33,6 @@ releases to see it.
 
 For the tool versions that Docsy officially supports, see
 [Official support](/project/about/changelog/#official-support).
-
-### As an `npm` module
-
-You can conveniently install any Hugo version using [hugo-extended][] (replace
-`latest` with the version you want to install):
-
-```bash
-npm install hugo-extended@latest --save-dev
-```
 
 ## Install Dart Sass
 
@@ -159,7 +150,6 @@ site
 [browserslist-defaults]: https://github.com/browserslist/browserslist
 [dart sass]: https://sass-lang.com/dart-sass/
 [hugo-dart-sass]: https://gohugo.io/functions/css/sass/#dart-sass
-[hugo-extended]: https://www.npmjs.com/package/hugo-extended
 [node-lts]: https://nodejs.org/en/about/releases/
 [npm scripts]: https://docs.npmjs.com/cli/v11/using-npm/scripts
 [nvm]: https://github.com/nvm-sh/nvm/blob/master/README.md#installing-and-updating

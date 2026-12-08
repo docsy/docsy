@@ -124,8 +124,7 @@ Specifically, the Docsy team **officially supports** the following:
 
 - The tool versions as specified for the Docsy release you are using:
   - **Hugo**:
-    - The version pinned as `hugo-extended` in [package.json][]
-      ({{% hugo-version %}})
+    - {{% hugo-version %}}
     - Older versions, down to Docsy's declared [minimum Hugo version][], usually
       work.
   - **Node.js**: versions matching `engines.node` in [package.json][]

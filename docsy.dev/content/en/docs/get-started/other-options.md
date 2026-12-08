@@ -20,11 +20,11 @@ setup options:
 
 ## Prerequisites
 
-### Install Hugo <a id="hugo-extended-npm"></a>
+### Install Hugo
 
 You need a recent **extended** version of [Hugo](https://gohugo.io/), version
-{{% param "hugoMinVersion" %}} or later. For installation options, including the
-npm-managed [hugo-extended][] package, see [Install Hugo][].
+{{% param "hugoMinVersion" %}} or later. For installation options, see [Install
+Hugo][].
 
 ### Install Node.js
 
@@ -184,11 +184,6 @@ site that uses the Docsy NPM package:
     npm pkg set scripts.hugo=hugo
     ```
 
-    > [!TIP] Hugo install tip
-    >
-    > To also install Hugo as an NPM package, see
-    > [As an npm module](/docs/get-started/docsy-as-module/installation-prerequisites/#as-an-npm-module).
-
 3.  Add Docsy as your site's theme by including the following in your project's
     `hugo.yaml`:
 
@@ -273,7 +268,6 @@ fails with missing-parameter errors, add the required defaults per
 <!-- prettier-ignore-start -->
 [`@docsy/theme`]: https://www.npmjs.com/package/@docsy/theme
 [dist-tag]: https://docs.npmjs.com/cli/v11/commands/npm-dist-tag/
-[hugo-extended]: https://www.npmjs.com/package/hugo-extended
 [Install Dart Sass]: /docs/get-started/docsy-as-module/installation-prerequisites/#install-dart-sass
 [Install Hugo]: /docs/get-started/docsy-as-module/installation-prerequisites/#install-hugo
 [Install Node.js]: /docs/get-started/docsy-as-module/installation-prerequisites/#install-nodejs
