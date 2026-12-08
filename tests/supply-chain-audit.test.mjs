@@ -383,7 +383,7 @@ const REVIEWED_SCRIPTS = {
   // binary as platform-keyed optional packages, npm's script-free
   // platform-dispatch form; omitting optionals leaves no compiler.
   'install:safe':
-    'npm ci --ignore-scripts --no-audit --no-fund && node hugo/hugo-fetch.mjs && npm run install:theme-deps',
+    'npm ci --ignore-scripts --no-audit --no-fund && node hugo/get-pinned.mjs && npm run install:theme-deps',
   'install:theme-deps':
     'npm ci --prefix theme --ignore-scripts --omit=dev --omit=peer --no-audit --no-fund',
   'install:browser': 'node node_modules/puppeteer/install.mjs',

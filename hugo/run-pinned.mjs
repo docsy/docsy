@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Usage: hugo-pinned.mjs [HUGO_ARGS]
+// Usage: run-pinned.mjs [HUGO_ARGS]
 //
 // Runs Hugo, and only a Hugo of the version pinned in .hvm.
 
@@ -46,7 +46,7 @@ export function cachedHugo(version) {
 
 /**
  * The Hugo to run: hvm's cached binary for the pin, when it has one; else the
- * one hugo-fetch.mjs keeps for it; else a hugo on PATH. hvm reads .hvm from
+ * one get-pinned.mjs keeps for it; else a hugo on PATH. hvm reads .hvm from
  * its working directory only. Throws unless that Hugo runs and is of the
  * pinned version.
  */
@@ -65,7 +65,7 @@ export function findHugo() {
   if (probe.error) {
     throw new Error(
       `no Hugo ${pinned}, the version pinned in .hvm ` +
-        `(${probe.error.message}): hugo-fetch.mjs fetches it`,
+        `(${probe.error.message}): get-pinned.mjs fetches it`,
     );
   }
   const version =
@@ -82,7 +82,7 @@ export function findHugo() {
 
 if (isMain(import.meta.url)) {
   const fail = ({ message }) => {
-    console.error(`hugo-pinned: ${message}`);
+    console.error(`run-pinned: ${message}`);
     process.exit(1);
   };
   let hugo;

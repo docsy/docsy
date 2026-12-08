@@ -36,7 +36,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
 
-import { pinnedVersion } from '../hugo/hugo-pinned.mjs';
+import { pinnedVersion } from '../hugo/run-pinned.mjs';
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -48,8 +48,8 @@ const MAKE_SITE = path.join(repoRoot, 'scripts', 'make-site.sh');
 // resolve the repo's own node_modules and mask a packaging gap. Only Hugo (the
 // build tool, not a dependency under test) is borrowed from the repo, through
 // its shim.
-const HUGO_BIN = path.join(repoRoot, 'hugo', 'hugo-pinned.mjs');
-const HUGO_FETCH = path.join(repoRoot, 'hugo', 'hugo-fetch.mjs');
+const HUGO_BIN = path.join(repoRoot, 'hugo', 'run-pinned.mjs');
+const HUGO_GET = path.join(repoRoot, 'hugo', 'get-pinned.mjs');
 const THEME_VERSION = JSON.parse(
   readFileSync(path.join(repoRoot, 'theme', 'package.json'), 'utf8'),
 ).version;
@@ -545,7 +545,7 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
 
   // Cached across runs, in the fetcher's per-user cache.
   progress(`min-hugo: fetching Hugo v${min}, unless cached…`);
-  const fetched = run(process.execPath, [HUGO_FETCH, min]);
+  const fetched = run(process.execPath, [HUGO_GET, min]);
   assert.equal(fetched.status, 0, `Hugo v${min} is fetched`);
   const minHugo = fetched.stdout.trim();
   assert.match(
@@ -585,7 +585,7 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
 test('shim runs the fetched pin with hvm off PATH', () => {
   progress('fetched-pin: fetching the pinned Hugo, unless cached…');
   assert.equal(
-    run(process.execPath, [HUGO_FETCH, pinnedVersion()]).status,
+    run(process.execPath, [HUGO_GET, pinnedVersion()]).status,
     0,
     'pinned Hugo is fetched',
   );

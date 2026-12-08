@@ -7,7 +7,7 @@ set -eo pipefail
 # The repo's pinned Hugo only: this script redirects hugo's stdout into the
 # generated .scss. Bare-npx fallback rationale: tests/runner-lint.test.mjs.
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-HUGO="${HUGO:-$SCRIPT_DIR/../hugo/hugo-pinned.mjs}"
+HUGO="${HUGO:-$SCRIPT_DIR/../hugo/run-pinned.mjs}"
 CHROMA_STYLE=
 DEST_DIR=theme/assets/scss/td/chroma
 DEST_FILE=

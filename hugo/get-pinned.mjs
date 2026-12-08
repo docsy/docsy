@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Usage: hugo-fetch.mjs [X.Y.Z]
+// Usage: get-pinned.mjs [X.Y.Z]
 //
-// Without an argument, prints the Hugo that hugo-pinned.mjs runs, after
+// Without an argument, prints the Hugo that run-pinned.mjs runs, after
 // fetching the version pinned in .hvm if it finds none. With one, fetches Hugo
 // X.Y.Z, unless it is there already, and prints the binary's path. Fetches into
 // the user's cache folder, for macOS, and for Linux and Windows on x64.
@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { cachedHugo, findHugo, isMain, pinnedVersion } from './hugo-pinned.mjs';
+import { cachedHugo, findHugo, isMain, pinnedVersion } from './run-pinned.mjs';
 
 /**
  * Puts `binary`, unpacked from the release archive at `base`, into `dir`.
@@ -96,7 +96,7 @@ if (isMain(import.meta.url)) {
     }
     console.log(hugo);
   } catch (error) {
-    console.error(`hugo-fetch: ${error.message}`);
+    console.error(`get-pinned: ${error.message}`);
     process.exitCode = 1;
   }
 }

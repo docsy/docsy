@@ -13,7 +13,7 @@ FORCE_DELETE=false
 # The repo's pinned Hugo, through its shim; bare-npx rationale:
 # tests/runner-lint.test.mjs. Exported for the scaffolded site's hugo
 # script (see _npm_install).
-: "${HUGO:=$SCRIPT_DIR/../hugo/hugo-pinned.mjs}"
+: "${HUGO:=$SCRIPT_DIR/../hugo/run-pinned.mjs}"
 export HUGO
 SITE_NAME="test-site"
 THEMESDIR="node_modules"
