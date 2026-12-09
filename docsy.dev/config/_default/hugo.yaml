@@ -129,6 +129,9 @@ params:
   docsy:
     plugins:
       markmap: { enable: true }
+      predictygraph:
+        enable: true
+        options: '{"theme": "github-light", "darkTheme": "catppuccin-mocha"}'
   drawio:
     enable: true
 
