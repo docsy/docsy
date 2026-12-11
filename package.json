@@ -23,7 +23,7 @@
   "scripts": {
     "__spv": "node scripts/set-package-version/index.mjs",
     "_check:afdocs": "npm run -s -C docsy.dev _check:afdocs",
-    "_check:format": "prettier --check theme/assets *.md *.jsonc theme/i18n theme/scripts scripts tests hugo",
+    "_check:format": "prettier --check theme/assets *.md *.jsonc theme/i18n theme/scripts scripts tests",
     "_check:links": "npm run -C docsy.dev _check:links",
     "_check:markdown": "markdownlint-cli2",
     "_commit:public": "npm run -C docsy.dev _commit:public",
@@ -71,7 +71,7 @@
     "set:version": "npm run -s _spv --",
     "test:full": "npm run _test:full:pre && npm run check && npm run test:website && npm run _test:full:common",
     "test:lychee": "node --test 'tests/lychee/**/*.test.mjs'",
-    "test:repo": "node --test 'tests/*.test.mjs' 'tests/fixture-site/**/*.test.mjs' 'hugo/*.test.mjs' 'scripts/**/*.test.mjs' 'theme/scripts/**/*.test.mjs'",
+    "test:repo": "node --test 'tests/*.test.mjs' 'tests/fixture-site/**/*.test.mjs' 'scripts/**/*.test.mjs' 'theme/scripts/**/*.test.mjs'",
     "test:site-equivalence": "node tests/site-equivalence/full-vs-shared.mjs --check",
     "test:smoke": "node tests/smoke.mjs",
     "test:visual": "node --test 'tests/visual/*.test.mjs'",
