@@ -11,7 +11,8 @@ Hugo version, which it gets through the same package.
 
 `install:safe` gets that Hugo, with the package's `get-hugo` command:
 
-- From Hugo's [releases][hugo-releases]
+- From Hugo's [releases][hugo-releases], checked against the release's SHA-256
+  list
 - Into `node_modules/.cache/@docsy/get-hugo`, one folder per version
 - Anew at each install, since `npm ci` empties `node_modules`
 
