@@ -108,6 +108,12 @@ test('Hugo minimum is at most the officially supported version', () => {
   assert.ok((cmp ?? 0) <= 0, `minimum ${minimum} <= pin ${supported}`);
 });
 
+// FIXME: for as long as the pin has two homes, `.hvm` and the package's version.
+test('@docsy/get-hugo is the package for the Hugo pin', () => {
+  const { version } = readJSON('node_modules/@docsy/get-hugo/package.json');
+  assert.equal(version, pin(), '@docsy/get-hugo version matches the Hugo pin');
+});
+
 const blogDir = path.join(repoRoot, 'docsy.dev/content/en/blog');
 const blogPosts = () =>
   fs.readdirSync(blogDir, { recursive: true }).filter((f) => f.endsWith('.md'));
