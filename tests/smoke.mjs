@@ -575,7 +575,7 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   // FIXME: a commit of the package's fork, at the theme's minimum. Name the tag
   // `v${min}` of its repository once that has pushed tags.
   const getHugoSpec =
-    'github:chalin/get-hugo#22b7f11a08b96f26ac8cd3fffee55095f7e5cc37';
+    'github:chalin/get-hugo#36729055eac963890757daf61e373c5ca7dc0fb1';
   progress('min-hugo: npm install @docsy/get-hugo…');
   const install = run(
     'npm',
