@@ -824,11 +824,6 @@
     "when": "2026-12-03T02:39:05Z",
     "via": "lychee",
   },
-  "https://github.com/docsy/docsy/blob/main/.hvm": {
-    "result": 200,
-    "when": "2026-12-08T16:28:06Z",
-    "via": "lychee",
-  },
   "https://github.com/docsy/docsy/blob/main/LICENSE": {
     "result": 200,
     "when": "2026-12-07T04:27:00Z",

@@ -174,20 +174,20 @@ with Hugo pinned to the declared minimum, run [test:smoke](#test-suites).
 
 ### Officially supported Hugo version {#official-hugo-version}
 
-The Hugo version that Docsy [officially supports][] is pinned in the root
-[`.hvm`][] file. For how the repo gets that Hugo, see [Pinned Hugo][].
+The Hugo version that Docsy [officially supports][] is the version of the
+`@docsy/get-hugo` dev dependency in the root `package.json`: that package's
+version is the version of the Hugo that it gets. For how the repo gets that
+Hugo, see [Pinned Hugo][].
 
 To update this version, from the repo root:
 
 1. Review the target [Hugo release][hugo-releases], usually the newest, and its
    notes. Wait until the release is at least `min-release-age` days old
-   (`.npmrc`), the hold on npm packages: nothing enforces it for `.hvm`, so this
-   step keeps it. A fix that can't wait is the exception.
-2. Set the version in `.hvm`.
+   (`.npmrc`): the hold on npm packages, kept by hand for Hugo. A fix that can't
+   wait is the exception.
+2. Set the dependency's ref to the tag of that version, `v`_`X.Y.Z`_, and update
+   `package-lock.json` to match.
 3. Run `npm run install:safe`.
-
-Nothing automates this bump: the [Renovate config](#dependency-updates) has no
-manager for `.hvm`.
 
 ### Default script-dependency versions {#script-versions}
 
@@ -1201,7 +1201,6 @@ To test a Docsy branch or release from a consumer site, for each site:
 [github.com/docsy/docsy/theme]: <{{% param github_repo %}}/blob/main/theme/>
 [go.mod]: <{{% param github_repo %}}/blob/main/theme/go.mod>
 [hugo-releases]: https://github.com/gohugoio/hugo/releases
-[`.hvm`]: <{{% param github_repo %}}/blob/main/.hvm>
 [link-cache fields]: https://github.com/chalin/link-cache/blob/main/docs/cache-format.md#fields
 [link-cache's one rule]: https://github.com/chalin/link-cache/blob/main/docs/operating-model.md#one-rule
 [main ruleset]: <{{% param github_repo %}}/rules/23697379>
