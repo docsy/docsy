@@ -4,10 +4,10 @@
 
 set -eo pipefail
 
-# The repo's pinned Hugo only, through its hugo script: this script redirects
-# hugo's stdout into the generated .scss, so npm runs silent. Bare-npx fallback
-# rationale: tests/runner-lint.test.mjs.
-HUGO="${HUGO:-npm run --silent hugo --}"
+# The repo's Hugo, through its hugo script, which alone reads
+# DOCSY_TEST_HUGO_CMD: this script redirects hugo's stdout into the generated
+# .scss, so npm runs silent. Bare-npx rationale: tests/runner-lint.test.mjs.
+HUGO="npm run --silent hugo --"
 CHROMA_STYLE=
 DEST_DIR=theme/assets/scss/td/chroma
 DEST_FILE=
