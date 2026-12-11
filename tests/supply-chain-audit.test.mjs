@@ -463,10 +463,16 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
   // under npm-run PATH), tar and pkgutil (@docsy/get-hugo requires them of
   // the system, and its `get.mjs` looks them up on PATH), and the external
   // commands the production Netlify chain reaches (cut, in
-  // _netlify:set-build-id). Runner names nothing invokes (yarn, pnpm,
+  // _netlify:set-build-id). The commands that the repo's scripts call by
+  // name are reserved for the one package that supplies them
+  // (soleSupplier). Runner names nothing invokes (yarn, pnpm,
   // corepack) need no reservation, and the dev/test lanes'
   // external-command closure (patch, cp, ...) is unbounded and stays
   // review's: reserving it would be baseline without end.
+  const soleSupplier = {
+    'get-hugo': 'node_modules/@docsy/get-hugo',
+    'run-hugo': 'node_modules/@docsy/get-hugo',
+  };
   const reservedBins = new Set([
     'node',
     'npm',
@@ -478,6 +484,7 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
     'cut',
     'tar',
     'pkgutil',
+    ...Object.keys(soleSupplier),
   ]);
   let binNames = 0;
   for (const [lockPath, lock] of Object.entries(locks)) {
@@ -515,7 +522,7 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
         // filesystems resolve `node` to a shim named `Node`.
         const folded = name.toLowerCase();
         assert.ok(
-          !reservedBins.has(folded),
+          !reservedBins.has(folded) || soleSupplier[folded] === key,
           `${id} bin ${name} leaves trusted command names unshadowed`,
         );
       }
