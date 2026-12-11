@@ -9,4 +9,17 @@
 #      - ...
 #      # cSpell:enable
 
-[]
+- package: css-what
+  rationale: >-
+    Dev-only, through afdocs 0.23.0, node-html-parser 7.1.0, and css-select
+    5.2.2. css-select calls parse() on afdocs's own selectors for the manual
+    scorecard and does not call stringify(). The only fix is css-what 8.1.0,
+    which is ESM-only; css-select 5 loads css-what with require(), and
+    node-html-parser through 9.0.17 still declares css-select ^5.1.0. Remove
+    these entries when that chain resolves css-what >= 8.1.0.
+  advisories:
+    # cSpell:disable
+    - GHSA-2xp8-p559-r942
+    - GHSA-4x64-245j-54h4
+    - GHSA-9j36-46c5-8qff
+    # cSpell:enable
