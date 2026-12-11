@@ -10,12 +10,10 @@ DOCSY_REPO=$DOCSY_REPO_DEFAULT
 DOCSY_VERS=""
 DOCSY_SRC="NPM"
 FORCE_DELETE=false
-# The repo's pinned Hugo, at the path that get.mjs prints; bare-npx
+# The repo's pinned Hugo, through the run-hugo command, by its path; bare-npx
 # rationale: tests/runner-lint.test.mjs. Exported for the scaffolded site's
 # hugo script (see _npm_install).
-if [[ -z "$HUGO" ]]; then
-  HUGO=$(node "$SCRIPT_DIR/../node_modules/@docsy/get-hugo/get.mjs")
-fi
+: "${HUGO:=$SCRIPT_DIR/../node_modules/.bin/run-hugo}"
 export HUGO
 SITE_NAME="test-site"
 THEMESDIR="node_modules"

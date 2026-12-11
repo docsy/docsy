@@ -43,9 +43,9 @@ const TMP = path.join(os.tmpdir(), 'docsy-smoke');
 const MAKE_SITE = path.join(repoRoot, 'scripts', 'make-site.sh');
 // Smoke sites build under the OS temp dir, outside the repo, so Node can't
 // resolve the repo's own node_modules and mask a packaging gap. Only Hugo (the
-// build tool, not a dependency under test) is borrowed from the repo, at the
-// path that the repo's `get.mjs` prints.
-let pinnedHugoPath; // Set in before().
+// build tool, not a dependency under test) is borrowed from the repo, through
+// its `run-hugo` command, called by its path.
+const RUN_HUGO = hugoCommandPath(repoRoot, 'run-hugo');
 const THEME_VERSION = JSON.parse(
   readFileSync(path.join(repoRoot, 'theme', 'package.json'), 'utf8'),
 ).version;
@@ -79,7 +79,7 @@ if (ageGateOverride !== undefined)
 // PATH for consumer-site Hugo builds: the site's own bin dir first, and this
 // checkout's directories removed, so a consumer site missing its own sass
 // compiler fails loud instead of silently borrowing the maintainer repo's
-// (only Hugo is deliberately borrowed, via pinnedHugoPath above).
+// (only Hugo is deliberately borrowed, via RUN_HUGO above).
 function consumerEnv(site) {
   const cleaned = (process.env.PATH ?? '')
     .split(path.delimiter)
@@ -177,17 +177,13 @@ function run(cmd, args, opts = {}) {
 }
 
 function hugo(args, opts = {}) {
-  return run(pinnedHugoPath, args, opts);
+  return run(RUN_HUGO, args, { shell: winShell, ...opts });
 }
 
-// Gets Hugo for the project at `projectDir`, an npm root that has
-// @docsy/get-hugo installed, and returns Hugo's path.
-function getHugo(projectDir, label) {
-  const getRun = run(process.execPath, [
-    path.join(projectDir, 'node_modules', '@docsy', 'get-hugo', 'get.mjs'),
-  ]);
-  assert.equal(getRun.status, 0, label);
-  return getRun.stdout.trim();
+// The path of a command of @docsy/get-hugo, in the project at `projectDir`,
+// an npm root that has the package installed.
+function hugoCommandPath(projectDir, command) {
+  return path.join(projectDir, 'node_modules', '.bin', command);
 }
 
 // Stream a progress line via fd 2 directly: node:test buffers a test's console
@@ -234,11 +230,11 @@ function assertBuilt(name) {
 before(() => {
   if (!existsSync(TMP)) mkdirSync(TMP);
   progress(`Target: ${TARGET}  (override with --repo / --branch)`);
-  pinnedHugoPath = getHugo(
-    repoRoot,
-    'get.mjs gets the pinned Hugo (package missing? run `npm run install:safe` at the repo root)',
+  assert.equal(
+    hugo(['version']).status,
+    0,
+    'pinned Hugo runs (missing? run `npm run install:safe` at the repo root)',
   );
-  assert.equal(hugo(['version']).status, 0, 'pinned Hugo runs');
 });
 
 // An npm install of @docsy/theme wires the package bins into
@@ -271,7 +267,7 @@ for (const src of ['NPM', 'HUGO_MODULE']) {
     const r = run(
       'bash',
       [MAKE_SITE, '-s', src, '-r', REPO, '-v', BRANCH, '-f', '-n', name],
-      { cwd: TMP, env: { ...process.env, HUGO: pinnedHugoPath } },
+      { cwd: TMP, env: { ...process.env, HUGO: RUN_HUGO } },
     );
     assert.equal(r.status, 0, `${src} site build exited 0`);
     assertBuilt(name);
@@ -552,7 +548,7 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   assert.ok(min, 'theme/hugo.yaml declares module.hugoVersion.min');
 
   // A scratch project of its own, emptied at each run: Hugo left by an earlier
-  // run would hide a `get.mjs` that no longer works.
+  // run would hide a `get-hugo` that no longer works.
   const dir = path.join(TMP, `get-hugo-${min}`);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir);
@@ -568,8 +564,10 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   assert.equal(install.status, 0, '@docsy/get-hugo installs');
 
   progress(`min-hugo: getting Hugo v${min}…`);
-  const minHugoPath = getHugo(dir, `get.mjs gets Hugo v${min}`);
-  const runResult = run(minHugoPath, ['version']);
+  const getRun = run(hugoCommandPath(dir, 'get-hugo'), [], { shell: winShell });
+  assert.equal(getRun.status, 0, `get-hugo gets Hugo v${min}`);
+  const minRunHugo = hugoCommandPath(dir, 'run-hugo');
+  const runResult = run(minRunHugo, ['version'], { shell: winShell });
   assert.equal(runResult.status, 0, 'hugo command runs');
   assert.match(
     runResult.stdout ?? '',
@@ -595,7 +593,7 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
       '-n',
       name,
     ],
-    { cwd: TMP, env: { ...process.env, HUGO: minHugoPath } },
+    { cwd: TMP, env: { ...process.env, HUGO: minRunHugo } },
   );
   assert.equal(r.status, 0, `min-Hugo site build exited 0`);
   assertBuilt(name);

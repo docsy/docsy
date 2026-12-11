@@ -22,8 +22,8 @@ pinned version, the script stops and gives the command that gets it.
 
 To build with another Hugo, change the `hugo` script to run it, in both the root
 `package.json` and `docsy.dev/package.json`. This doesn't reach [test:smoke][]
-or `scripts/make-site.sh`, which take Hugo's path from `get.mjs`; `make-site.sh`
-takes another path in `HUGO`.
+or `scripts/make-site.sh`, which call `run-hugo` by its path; `make-site.sh`
+takes another command in `HUGO`.
 
 To see Hugo's path, use `node node_modules/@docsy/get-hugo/get.mjs`; it gets
 Hugo first if the repo has none.
