@@ -572,9 +572,10 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   const dir = path.join(TMP, `get-hugo-${min}`);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir);
-  // FIXME: the package's local clone, by its local tag for `min`. Name its
-  // repository on GitHub once that has pushed tags.
-  const getHugoSpec = `git+file:///Users/chalin/git/lf/docsy/get-hugo#v${min}`;
+  // FIXME: a commit of the package's fork, at the theme's minimum. Name the tag
+  // `v${min}` of its repository once that has pushed tags.
+  const getHugoSpec =
+    'github:chalin/get-hugo#14bfb1e23991d5fa985759b61b5332b86430521f';
   progress('min-hugo: npm install @docsy/get-hugo…');
   const install = run(
     'npm',

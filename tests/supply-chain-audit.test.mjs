@@ -78,7 +78,7 @@ const envLeavesInstallConfigUntouched = (key) => {
   );
 };
 
-// FIXME: skipped while the dependency on @docsy/get-hugo names a local branch.
+// FIXME: skipped while the dependency on @docsy/get-hugo names a fork's commit.
 // Run it again once the dependency names a reviewed ref.
 test.skip('locks: every package is registry+integrity, workspace-local, or an allowlisted git pin', () => {
   let registryPackages = 0;
@@ -281,7 +281,7 @@ test('locks and manifests: install scripts stay inventoried and denied', () => {
 // A git-spec denylist would miss npm's other non-registry forms (owner/repo
 // shorthand, URLs, aliases): require the registry semver shape instead, so
 // unknown bypass classes fail closed.
-// FIXME: skipped while the dependency on @docsy/get-hugo names a local branch.
+// FIXME: skipped while the dependency on @docsy/get-hugo names a fork's commit.
 // Run it again once the dependency names a reviewed ref.
 test.skip('manifests: every dependency spec is a registry semver range', () => {
   let specs = 0;
