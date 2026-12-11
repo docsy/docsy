@@ -545,24 +545,24 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   ).match(/^\s*hugoVersion:\s*\n(?:\s+extended:.*\n)?\s+min:\s*(\S+)/m)?.[1];
   assert.ok(min, 'theme/hugo.yaml declares module.hugoVersion.min');
 
-  // A scratch project of its own, kept across runs under TMP with the Hugo that
-  // it fetched. The package is installed at each run: its spec may name a
-  // branch, which moves.
+  // A scratch project of its own, emptied at each run: a Hugo left by an
+  // earlier run would hide a fetch that no longer works.
   const dir = path.join(TMP, `get-hugo-${min}`);
-  mkdirSync(dir, { recursive: true });
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir);
   // FIXME: a local branch, at v0.160.1. Name a ref for `min` once the package
   // has one for each version.
-  const spec =
+  const getHugoSpec =
     'git+file:///Users/chalin/git/lf/docsy/get-hugo#chalin-m24-get-hugo-from-api-2026-1210';
   progress('min-hugo: npm install @docsy/get-hugo…');
   const install = run(
     'npm',
-    ['install', '--ignore-scripts', '--no-audit', '--no-fund', spec],
+    ['install', '--ignore-scripts', '--no-audit', '--no-fund', getHugoSpec],
     { cwd: dir, shell: winShell },
   );
   assert.equal(install.status, 0, '@docsy/get-hugo installs');
 
-  progress(`min-hugo: fetching Hugo v${min}, unless cached…`);
+  progress(`min-hugo: fetching Hugo v${min}…`);
   const pathToHugoBin = run(
     process.execPath,
     ['node_modules/@docsy/get-hugo/get.mjs'],
