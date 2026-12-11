@@ -22,9 +22,9 @@ pinned version, the script stops and gives the command that gets it.
 
 For a local run with another Hugo, set `DOCSY_TEST_HUGO_CMD` to its command, a
 path or a name on your `PATH`. The `hugo` scripts read it, so site builds obey
-it too, as do [test:smoke][] and `scripts/make-site.sh`. Each test suite then
-reports that Hugo and fails one test, so that such a run never passes for one
-with the pinned Hugo.
+it too, as do [test:smoke][] and `scripts/make-site.sh`. The repo tests and the
+smoke suite then report that Hugo and fail one test each, so that such a run
+never passes for one with the pinned Hugo.
 
 To see Hugo's path, use `node node_modules/@docsy/get-hugo/get.mjs`; it gets
 Hugo first if the repo has none.
