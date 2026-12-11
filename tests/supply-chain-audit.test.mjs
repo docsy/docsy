@@ -460,8 +460,8 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
   // chains trust would hijack every later script step, so reserve those
   // names outright: the interpreters and VCS (node, npm, git, shells,
   // perl), npx (the smoke suite runs the sanctioned `npx --no` form
-  // under npm-run PATH), hugo, hvm and tar (the Hugo shim and its fetcher
-  // look them up on PATH), and the external
+  // under npm-run PATH), tar and pkgutil (@docsy/get-hugo requires them of
+  // the system, and its `get.mjs` looks them up on PATH), and the external
   // commands the production Netlify chain reaches (cut, in
   // _netlify:set-build-id). Runner names nothing invokes (yarn, pnpm,
   // corepack) need no reservation, and the dev/test lanes'
@@ -476,9 +476,8 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
     'sh',
     'perl',
     'cut',
-    'hugo',
-    'hvm',
     'tar',
+    'pkgutil',
   ]);
   let binNames = 0;
   for (const [lockPath, lock] of Object.entries(locks)) {
