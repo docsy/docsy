@@ -10,10 +10,7 @@ DOCSY_REPO=$DOCSY_REPO_DEFAULT
 DOCSY_VERS=""
 DOCSY_SRC="NPM"
 FORCE_DELETE=false
-# The repo's pinned Hugo, through its shim; bare-npx rationale:
-# tests/runner-lint.test.mjs. Exported for the scaffolded site's hugo
-# script (see _npm_install).
-: "${HUGO:=$SCRIPT_DIR/../hugo/run-pinned.mjs}"
+HUGO="${DOCSY_TEST_HUGO_CMD:-$SCRIPT_DIR/../node_modules/.bin/run-hugo}"
 export HUGO
 SITE_NAME="test-site"
 THEMESDIR="node_modules"
@@ -215,6 +212,7 @@ function _set_up_site_using_hugo_modules() {
 function main() {
   process_CLI_args "$@"
   create_site_directory
+  echo "[INFO] Hugo command: $HUGO"
 
   if [[ "$DOCSY_SRC" == "NPM" ]]; then
     NPM_PKG=$DOCSY_REPO
