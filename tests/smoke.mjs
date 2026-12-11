@@ -167,10 +167,12 @@ const winShell = process.platform === 'win32';
 // checkouts) would override their pinned themes.
 delete process.env.HUGO_THEME;
 
-// Run a command; surface its output only on failure.
+// Run a command; surface its output and any spawn error only on failure.
 function run(cmd, args, opts = {}) {
   const r = spawnSync(cmd, args, { encoding: 'utf8', ...opts });
-  if (r.status !== 0) {
+  if (r.error) {
+    process.stderr.write(`\n$ ${cmd} ${args.join(' ')}\n${r.error.message}\n`);
+  } else if (r.status !== 0) {
     process.stderr.write(
       `\n$ ${cmd} ${args.join(' ')}\n${r.stdout ?? ''}${r.stderr ?? ''}\n`,
     );
@@ -544,13 +546,17 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   assert.ok(min, 'theme/hugo.yaml declares module.hugoVersion.min');
 
   progress(`min-hugo: fetching Hugo v${min}, unless cached…`);
-  const fetched = run(process.execPath, [HUGO_GET, min]);
-  assert.equal(fetched.status, 0, `Hugo v${min} is fetched`);
-  const minHugo = fetched.stdout.trim();
+  const pathToHugoBin = run(process.execPath, [
+    path.join(repoRoot, 'node_modules/@docsy/get-hugo/get.mjs'),
+  ]);
+  assert.equal(pathToHugoBin.status, 0, `Hugo v${min} is fetched`);
+  const minHugo = pathToHugoBin.stdout.trim();
+  const runResult = run(minHugo, ['version']);
+  assert.equal(runResult.status, 0, 'hugo command runs');
   assert.match(
-    run(minHugo, ['version']).stdout ?? '',
+    runResult.stdout ?? '',
     new RegExp(`v${min.replaceAll('.', '\\.')}(?!\\d)`),
-    `fetched Hugo is v${min}`,
+    `hugo version is v${min}`,
   );
 
   const name = 'smoke-min-hugo';
