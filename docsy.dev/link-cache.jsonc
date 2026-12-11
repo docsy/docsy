@@ -3181,6 +3181,11 @@
     "when": "2026-12-03T02:39:15Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/get-hugo": {
+    "result": 200,
+    "when": "2026-12-11T17:47:29Z",
+    "via": "lychee",
+  },
   "https://github.com/emckean": {
     "result": 200,
     "when": "2026-12-03T02:39:13Z",
