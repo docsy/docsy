@@ -26,7 +26,7 @@
     "fix:link-cache": "npm run check:links --",
     "fix:refcache": "echo 'WARNING: fix:refcache is deprecated. Use fix:link-cache moving forward.' >&2 && npm run fix:link-cache --",
     "fix": "npm run fix:format",
-    "hugo": "node ../node_modules/@docsy/get-hugo/run-hugo.mjs",
+    "hugo": "run-hugo",
     "link-cache": "link-cache",
     "make:public": "git init -b main public",
     "refcache": "echo 'WARNING: refcache is deprecated. Use link-cache moving forward.' >&2 && npm run link-cache --",

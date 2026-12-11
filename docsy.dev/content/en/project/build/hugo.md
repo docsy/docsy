@@ -9,16 +9,16 @@ The repo's npm scripts build sites with one Hugo: the one that
 is the [pinned Hugo version][pin]. [test:smoke][] also builds with the minimum
 Hugo version, which it gets through the same package.
 
-`install:safe` gets that Hugo, with the package's `get.mjs`:
+`install:safe` gets that Hugo, with the package's `get-hugo` command:
 
 - From Hugo's [releases][hugo-releases]
 - Into `node_modules/.cache/@docsy/get-hugo`, one folder per version
 - Anew at each install, since `npm ci` empties `node_modules`
 
 The `hugo` script of the repo root and of `docsy.dev` runs it, with the
-package's `run-hugo.mjs`, and runs no other Hugo: not one that [hvm][] manages,
-and not a `hugo` on your `PATH`. When the repo has no Hugo of the pinned
-version, the script stops and gives the command that gets it.
+package's `run-hugo` command, and runs no other Hugo: not one that [hvm][]
+manages, and not a `hugo` on your `PATH`. When the repo has no Hugo of the
+pinned version, the script stops and gives the command that gets it.
 
 To build with another Hugo, change the `hugo` script to run it, in both the root
 `package.json` and `docsy.dev/package.json`. This doesn't reach [test:smoke][]
