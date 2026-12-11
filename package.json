@@ -97,7 +97,7 @@
     "markdownlint-rule-no-shortcut-ref-link": "0.4.0",
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "puppeteer": "25.19.0",
     "sass-embedded": "1.108.2",
     "yaml": "2.9.1"
