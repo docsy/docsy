@@ -9,14 +9,14 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { delimiter, join } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { extractFaviconLinks } from './lib/extract.mjs';
 
 const repoDir = fileURLToPath(new URL('../../../', import.meta.url));
 const themesDir = repoDir.replace(/\/$/, '');
-const hugoPinned = join(repoDir, 'hugo', 'run-pinned.mjs');
+const docsyDevDir = fileURLToPath(new URL('../../', import.meta.url));
 
 // Build a throwaway site that uses the theme, optionally with a site-supplied
 // favicons partial and/or files in `static/`, and return the favicon `<link>`
@@ -55,10 +55,16 @@ function buildSiteFavicons(
         partial,
       );
     }
+    // npm runs the `hugo` script in docsy.dev, so --source names the site.
     const res = spawnSync(
-      process.execPath,
+      'npm',
       [
-        hugoPinned,
+        'run',
+        '--silent',
+        'hugo',
+        '--',
+        '--source',
+        dir,
         '--themesDir',
         themesDir,
         '--cleanDestinationDir',
@@ -66,13 +72,11 @@ function buildSiteFavicons(
         'error',
       ],
       {
-        cwd: dir,
+        cwd: docsyDevDir,
         encoding: 'utf8',
-        // Ensure the theme's PostCSS/SCSS pipeline binaries resolve even when
-        // the test runs outside an `npm run` PATH.
+        shell: process.platform === 'win32',
         env: {
           ...process.env,
-          PATH: `${join(repoDir, 'node_modules', '.bin')}${delimiter}${process.env.PATH ?? ''}`,
           // An inherited HUGO_THEME (worktree checkouts) overrides the
           // pinned theme.
           HUGO_THEME: undefined,
