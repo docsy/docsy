@@ -91,7 +91,7 @@
   },
   "devDependencies": {
     "@cspell/dict-fr-fr": "2.3.2",
-    "@docsy/get-hugo": "github:chalin/get-hugo#58d9f935536021cf10d350b2a318f9b925093c63",
+    "@docsy/get-hugo": "github:chalin/get-hugo#2facb0a5923587f6bb1d8a26558fb2a82425850e",
     "@pchalin/markdownlint-rule-link-pattern": "0.3.0",
     "jsdom": "31.0.1",
     "markdownlint-cli2": "0.24.2",
