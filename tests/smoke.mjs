@@ -550,8 +550,8 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   // branch, which moves.
   const dir = path.join(TMP, `get-hugo-${min}`);
   mkdirSync(dir, { recursive: true });
-  // For now a local branch, at v0.160.1; a ref named for `min` once the
-  // package has one for each version.
+  // FIXME: a local branch, at v0.160.1. Name a ref for `min` once the package
+  // has one for each version.
   const spec =
     'git+file:///Users/chalin/git/lf/docsy/get-hugo#chalin-m24-get-hugo-from-api-2026-1210';
   progress('min-hugo: npm install @docsy/get-hugo…');
