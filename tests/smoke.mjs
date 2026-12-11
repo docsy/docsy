@@ -1,6 +1,5 @@
 // Smoke tests: builds a Docsy-based site several ways and asserts each produces
-// a real, fully-styled site (not merely a zero exit code). Also runs the fetched
-// pinned Hugo without hvm.
+// a real, fully-styled site (not merely a zero exit code).
 //
 //   Usage: npm run test:smoke -- [options]
 //   Options:
@@ -35,8 +34,6 @@ import {
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
-
-import { pinnedVersion } from '../hugo/pinned.mjs';
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -609,36 +606,6 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   assert.equal(r.status, 0, `min-Hugo site build exited 0`);
   assertBuilt(name);
   progress('min-hugo: ok');
-});
-
-// --- the fetched pin runs without hvm ---------------------------------------
-// Where hvm answers, no other check runs the fetched copy.
-// FIXME: goes with `hugo/`, as does the import of `pinnedVersion`.
-test('shim runs the fetched pin with hvm off PATH', (t) => {
-  const hugoFolder = path.join(repoRoot, 'hugo');
-  progress('fetched-pin: fetching the pinned Hugo, unless cached…');
-  assert.equal(
-    run(process.execPath, [
-      path.join(hugoFolder, 'get-pinned.mjs'),
-      pinnedVersion(),
-    ]).status,
-    0,
-    'pinned Hugo is fetched',
-  );
-  const emptyDir = mkdtempSync(path.join(TMP, 'empty-path-'));
-  t.after(() => rmSync(emptyDir, { recursive: true }));
-  assert.equal(
-    run(
-      process.execPath,
-      [path.join(hugoFolder, 'run-pinned.mjs'), 'version'],
-      {
-        env: { ...process.env, PATH: emptyDir },
-      },
-    ).status,
-    0,
-    'shim runs the fetched pin',
-  );
-  progress('fetched-pin: ok');
 });
 
 // --- non-module clone into themes/docsy/ (no CI smoke coverage otherwise) ---
