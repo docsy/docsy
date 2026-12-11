@@ -189,6 +189,9 @@ To update this version, from the repo root:
    `package-lock.json` to match.
 3. Run `npm run install:safe`.
 
+Nothing automates this bump, by design: a new Hugo version takes a maintainer's
+review.
+
 ### Default script-dependency versions {#script-versions}
 
 The versions of the script dependencies that Docsy loads from CDNs by default
