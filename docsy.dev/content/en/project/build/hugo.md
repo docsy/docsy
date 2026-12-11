@@ -1,36 +1,30 @@
 ---
 title: Pinned Hugo
 description:
-  Where the repo's npm scripts get their Hugo, and what the install fetches
-cSpell:ignore: LOCALAPPDATA
+  Where the repo's npm scripts get their Hugo, and what the install downloads
 ---
 
-The repo's npm scripts build sites through `hugo/run-pinned.mjs`, except when
-[test:smoke][] builds with the minimum Hugo version. The runner takes the first
-of these that exists, and stops if that one is not the version [pinned in
-`.hvm`][pin]:
+The repo's npm scripts build sites with one Hugo: the one that
+[@docsy/get-hugo][], a dev dependency, gets for the repo. The package's version
+is the [pinned Hugo version][pin]. [test:smoke][] also builds with the minimum
+Hugo version, which it gets through the same package.
 
-1. The binary that [hvm][] has cached for the pinned version
-2. The binary in the repo's own cache, described below
-3. A `hugo` on your `PATH`
+`install:safe` gets that Hugo, with the package's `get.mjs`:
 
-`install:safe` fetches a binary only when it finds no Hugo of the pinned
-version:
+- From Hugo's [releases][hugo-releases]
+- Into `node_modules/.cache/@docsy/get-hugo`, one folder per version
+- Anew at each install, since `npm ci` empties `node_modules`
 
-- From Hugo's [releases][hugo-releases], checked against the release's SHA-256
-  list
-- For macOS, and for Linux and Windows on x64; on another platform, provide the
-  pinned Hugo through hvm or your `PATH` first, or the install fails
-- Into `dev.docsy/hugo` under your user cache folder, one folder per version:
-  - `~/Library/Caches` on macOS
-  - `$XDG_CACHE_HOME` or `~/.cache` on Linux
-  - `%LOCALAPPDATA%` on Windows
+The `hugo` script of the repo root and of `docsy.dev` runs it, with the
+package's `run-hugo.mjs`, and runs no other Hugo: not one that [hvm][] manages,
+and not a `hugo` on your `PATH`. When the repo has no Hugo of the pinned
+version, the script stops and gives the command that gets it.
 
-To see which Hugo the runner picks, use `node hugo/get-pinned.mjs`; like the
-install, it first fetches the pinned version if it finds none. Nothing prunes
-the cache: delete a version's folder to free the space.
+To see Hugo's path, use `node node_modules/@docsy/get-hugo/get.mjs`; it gets
+Hugo first if the repo has none.
 
 <!-- prettier-ignore-start -->
+[@docsy/get-hugo]: https://github.com/docsy/get-hugo
 [hugo-releases]: https://github.com/gohugoio/hugo/releases
 [hvm]: https://github.com/jmooring/hvm
 [pin]: /project/about/maintainer-notes/#official-hugo-version

@@ -24,8 +24,7 @@ example), either run npm scripts through the `wt` helper
 (`npm run wt -- serve`), or set `HUGO_THEME=`_`DIR_NAME`_`/theme`, where
 _`DIR_NAME`_ is the checkout's directory name.
 
-Site builds run only the repo's [pinned Hugo][], which `install:safe` fetches on
-the platforms that page lists.
+Site builds run only the repo's [pinned Hugo][], which `install:safe` gets.
 
 With the [prerequisites][prereqs] installed, install and serve the website from
 the checkout root:
