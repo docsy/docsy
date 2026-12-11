@@ -10,10 +10,6 @@ DOCSY_REPO=$DOCSY_REPO_DEFAULT
 DOCSY_VERS=""
 DOCSY_SRC="NPM"
 FORCE_DELETE=false
-# The Hugo command: the repo's pinned Hugo, through run-hugo by its path,
-# unless DOCSY_TEST_HUGO_CMD names another, by path or by name, for a local
-# test run. Bare-npx rationale: tests/runner-lint.test.mjs. Exported for the
-# scaffolded site's hugo script (see _npm_install).
 HUGO="${DOCSY_TEST_HUGO_CMD:-$SCRIPT_DIR/../node_modules/.bin/run-hugo}"
 export HUGO
 SITE_NAME="test-site"
