@@ -20,12 +20,11 @@ package's `run-hugo` command, and runs no other Hugo: not one that [hvm][]
 manages, and not a `hugo` on your `PATH`. When the repo has no Hugo of the
 pinned version, the script stops and gives the command that gets it.
 
-To build with another Hugo, change the `hugo` script to run it, in both the root
-`package.json` and `docsy.dev/package.json`. This doesn't reach [test:smoke][]
-or `scripts/make-site.sh`, which call `run-hugo` by its path. For a local run of
-those with another Hugo, set `DOCSY_TEST_HUGO_CMD` to its command, a path or a
-name on your `PATH`; one test of the suite then fails, so that such a run never
-passes for one with the pinned Hugo.
+For a local run with another Hugo, set `DOCSY_TEST_HUGO_CMD` to its command, a
+path or a name on your `PATH`. The `hugo` scripts read it, so site builds obey
+it too, as do [test:smoke][] and `scripts/make-site.sh`. Each test suite then
+reports that Hugo and fails one test, so that such a run never passes for one
+with the pinned Hugo.
 
 To see Hugo's path, use `node node_modules/@docsy/get-hugo/get.mjs`; it gets
 Hugo first if the repo has none.

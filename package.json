@@ -57,7 +57,7 @@
     "fix:link-cache": "npm run -C docsy.dev fix:link-cache --",
     "fix:refcache": "npm run -C docsy.dev fix:refcache --",
     "fix": "npm run fix:format && npm run fix:markdown && npm run -C docsy.dev fix",
-    "hugo": "run-hugo",
+    "hugo": "${DOCSY_TEST_HUGO_CMD:-run-hugo}",
     "install:safe": "npm ci --ignore-scripts --no-audit --no-fund && get-hugo && npm run install:theme-deps",
     "install:theme-deps": "npm ci --prefix theme --ignore-scripts --omit=dev --omit=peer --no-audit --no-fund",
     "install:browser": "node node_modules/puppeteer/install.mjs",
