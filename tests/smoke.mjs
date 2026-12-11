@@ -46,10 +46,16 @@ const TMP = path.join(os.tmpdir(), 'docsy-smoke');
 const MAKE_SITE = path.join(repoRoot, 'scripts', 'make-site.sh');
 // Smoke sites build under the OS temp dir, outside the repo, so Node can't
 // resolve the repo's own node_modules and mask a packaging gap. Only Hugo (the
-// build tool, not a dependency under test) is borrowed from the repo, through
-// its shim.
-const HUGO_BIN = path.join(repoRoot, 'hugo', 'run-pinned.mjs');
-const HUGO_GET = path.join(repoRoot, 'hugo', 'get-pinned.mjs');
+// build tool, not a dependency under test) is borrowed from the repo, at the
+// path that the repo's `get.mjs` prints.
+const GET_HUGO = path.join(
+  repoRoot,
+  'node_modules',
+  '@docsy',
+  'get-hugo',
+  'get.mjs',
+);
+let pinnedHugoPath; // Set in before().
 const THEME_VERSION = JSON.parse(
   readFileSync(path.join(repoRoot, 'theme', 'package.json'), 'utf8'),
 ).version;
@@ -83,7 +89,7 @@ if (ageGateOverride !== undefined)
 // PATH for consumer-site Hugo builds: the site's own bin dir first, and this
 // checkout's directories removed, so a consumer site missing its own sass
 // compiler fails loud instead of silently borrowing the maintainer repo's
-// (only Hugo is deliberately borrowed, via HUGO_BIN above).
+// (only Hugo is deliberately borrowed, via pinnedHugoPath above).
 function consumerEnv(site) {
   const cleaned = (process.env.PATH ?? '')
     .split(path.delimiter)
@@ -181,7 +187,7 @@ function run(cmd, args, opts = {}) {
 }
 
 function hugo(args, opts = {}) {
-  return run(process.execPath, [HUGO_BIN, ...args], opts);
+  return run(pinnedHugoPath, args, opts);
 }
 
 // Stream a progress line via fd 2 directly: node:test buffers a test's console
@@ -228,11 +234,14 @@ function assertBuilt(name) {
 before(() => {
   if (!existsSync(TMP)) mkdirSync(TMP);
   progress(`Target: ${TARGET}  (override with --repo / --branch)`);
+  const getRun = run(process.execPath, [GET_HUGO]);
   assert.equal(
-    hugo(['version']).status,
+    getRun.status,
     0,
-    'pinned Hugo runs (missing? run `npm run install:safe` at the repo root)',
+    'get.mjs prints the path of the pinned Hugo (package missing? run `npm run install:safe` at the repo root)',
   );
+  pinnedHugoPath = getRun.stdout.trim();
+  assert.equal(hugo(['version']).status, 0, 'pinned Hugo runs');
 });
 
 // An npm install of @docsy/theme wires the package bins into
@@ -265,7 +274,7 @@ for (const src of ['NPM', 'HUGO_MODULE']) {
     const r = run(
       'bash',
       [MAKE_SITE, '-s', src, '-r', REPO, '-v', BRANCH, '-f', '-n', name],
-      { cwd: TMP, env: { ...process.env, HUGO: HUGO_BIN } },
+      { cwd: TMP, env: { ...process.env, HUGO: pinnedHugoPath } },
     );
     assert.equal(r.status, 0, `${src} site build exited 0`);
     assertBuilt(name);
@@ -604,17 +613,28 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
 
 // --- the fetched pin runs without hvm ---------------------------------------
 // Where hvm answers, no other check runs the fetched copy.
+// FIXME: goes with `hugo/`, as does the import of `pinnedVersion`.
 test('shim runs the fetched pin with hvm off PATH', (t) => {
+  const hugoFolder = path.join(repoRoot, 'hugo');
   progress('fetched-pin: fetching the pinned Hugo, unless cached…');
   assert.equal(
-    run(process.execPath, [HUGO_GET, pinnedVersion()]).status,
+    run(process.execPath, [
+      path.join(hugoFolder, 'get-pinned.mjs'),
+      pinnedVersion(),
+    ]).status,
     0,
     'pinned Hugo is fetched',
   );
   const emptyDir = mkdtempSync(path.join(TMP, 'empty-path-'));
   t.after(() => rmSync(emptyDir, { recursive: true }));
   assert.equal(
-    hugo(['version'], { env: { ...process.env, PATH: emptyDir } }).status,
+    run(
+      process.execPath,
+      [path.join(hugoFolder, 'run-pinned.mjs'), 'version'],
+      {
+        env: { ...process.env, PATH: emptyDir },
+      },
+    ).status,
     0,
     'shim runs the fetched pin',
   );
