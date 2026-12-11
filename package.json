@@ -58,7 +58,7 @@
     "fix:refcache": "npm run -C docsy.dev fix:refcache --",
     "fix": "npm run fix:format && npm run fix:markdown && npm run -C docsy.dev fix",
     "hugo": "node hugo/run-pinned.mjs",
-    "install:safe": "npm ci --ignore-scripts --no-audit --no-fund && node hugo/get-pinned.mjs && npm run install:theme-deps",
+    "install:safe": "npm ci --ignore-scripts --no-audit --no-fund && node node_modules/@docsy/get-hugo/get.mjs && npm run install:theme-deps",
     "install:theme-deps": "npm ci --prefix theme --ignore-scripts --omit=dev --omit=peer --no-audit --no-fund",
     "install:browser": "node node_modules/puppeteer/install.mjs",
     "is:clean": "bash -c 'o=$(git status --porcelain -uall); echo \"$o\"; [ -z \"$o\" ]'",
