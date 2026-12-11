@@ -545,8 +545,8 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   ).match(/^\s*hugoVersion:\s*\n(?:\s+extended:.*\n)?\s+min:\s*(\S+)/m)?.[1];
   assert.ok(min, 'theme/hugo.yaml declares module.hugoVersion.min');
 
-  // A scratch project of its own, emptied at each run: a Hugo left by an
-  // earlier run would hide a fetch that no longer works.
+  // A scratch project of its own, emptied at each run: Hugo left by an earlier
+  // run would hide a `get.mjs` that no longer works.
   const dir = path.join(TMP, `get-hugo-${min}`);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir);
@@ -561,13 +561,13 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   );
   assert.equal(install.status, 0, '@docsy/get-hugo installs');
 
-  progress(`min-hugo: fetching Hugo v${min}…`);
+  progress(`min-hugo: getting Hugo v${min}…`);
   const pathToHugoBin = run(
     process.execPath,
     ['node_modules/@docsy/get-hugo/get.mjs'],
     { cwd: dir },
   );
-  assert.equal(pathToHugoBin.status, 0, `Hugo v${min} is fetched`);
+  assert.equal(pathToHugoBin.status, 0, `get.mjs gets Hugo v${min}`);
   const minHugo = pathToHugoBin.stdout.trim();
   const runResult = run(minHugo, ['version']);
   assert.equal(runResult.status, 0, 'hugo command runs');
