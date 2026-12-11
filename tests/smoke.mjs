@@ -44,8 +44,11 @@ const MAKE_SITE = path.join(repoRoot, 'scripts', 'make-site.sh');
 // Smoke sites build under the OS temp dir, outside the repo, so Node can't
 // resolve the repo's own node_modules and mask a packaging gap. Only Hugo (the
 // build tool, not a dependency under test) is borrowed from the repo, through
-// its `run-hugo` command, called by its path.
-const RUN_HUGO = hugoCommandPath(repoRoot, 'run-hugo');
+// its `run-hugo` command, called by its path. For a local run with another
+// Hugo, DOCSY_TEST_HUGO_CMD names its command, by path or by name; one test
+// below then fails.
+const HUGO_CMD =
+  process.env.DOCSY_TEST_HUGO_CMD || hugoCommandPath(repoRoot, 'run-hugo');
 const THEME_VERSION = JSON.parse(
   readFileSync(path.join(repoRoot, 'theme', 'package.json'), 'utf8'),
 ).version;
@@ -79,7 +82,7 @@ if (ageGateOverride !== undefined)
 // PATH for consumer-site Hugo builds: the site's own bin dir first, and this
 // checkout's directories removed, so a consumer site missing its own sass
 // compiler fails loud instead of silently borrowing the maintainer repo's
-// (only Hugo is deliberately borrowed, via RUN_HUGO above).
+// (only Hugo is deliberately borrowed, via HUGO_CMD above).
 function consumerEnv(site) {
   const cleaned = (process.env.PATH ?? '')
     .split(path.delimiter)
@@ -177,7 +180,7 @@ function run(cmd, args, opts = {}) {
 }
 
 function hugo(args, opts = {}) {
-  return run(RUN_HUGO, args, { shell: winShell, ...opts });
+  return run(HUGO_CMD, args, { shell: winShell, ...opts });
 }
 
 // The path of a command of @docsy/get-hugo, in the project at `projectDir`,
@@ -230,10 +233,27 @@ function assertBuilt(name) {
 before(() => {
   if (!existsSync(TMP)) mkdirSync(TMP);
   progress(`Target: ${TARGET}  (override with --repo / --branch)`);
+  const versionRun = hugo(['version']);
   assert.equal(
-    hugo(['version']).status,
+    versionRun.status,
     0,
-    'pinned Hugo runs (missing? run `npm run install:safe` at the repo root)',
+    'Hugo runs (pinned Hugo missing? run `npm run install:safe` at the repo root)',
+  );
+  progress(
+    `Hugo: ${versionRun.stdout.trim()}  (${
+      process.env.DOCSY_TEST_HUGO_CMD
+        ? `DOCSY_TEST_HUGO_CMD=${process.env.DOCSY_TEST_HUGO_CMD}`
+        : 'pinned'
+    })`,
+  );
+});
+
+// A run with another Hugo must not pass for a run with the pinned one.
+test('suite runs with the pinned Hugo', () => {
+  assert.equal(
+    process.env.DOCSY_TEST_HUGO_CMD ?? '',
+    '',
+    'DOCSY_TEST_HUGO_CMD is unset',
   );
 });
 
@@ -267,7 +287,7 @@ for (const src of ['NPM', 'HUGO_MODULE']) {
     const r = run(
       'bash',
       [MAKE_SITE, '-s', src, '-r', REPO, '-v', BRANCH, '-f', '-n', name],
-      { cwd: TMP, env: { ...process.env, HUGO: RUN_HUGO } },
+      { cwd: TMP },
     );
     assert.equal(r.status, 0, `${src} site build exited 0`);
     assertBuilt(name);
@@ -593,7 +613,7 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
       '-n',
       name,
     ],
-    { cwd: TMP, env: { ...process.env, HUGO: minRunHugo } },
+    { cwd: TMP, env: { ...process.env, DOCSY_TEST_HUGO_CMD: minRunHugo } },
   );
   assert.equal(r.status, 0, `min-Hugo site build exited 0`);
   assertBuilt(name);
