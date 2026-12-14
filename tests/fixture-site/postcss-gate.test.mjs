@@ -9,7 +9,6 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
@@ -23,7 +22,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { hugoCli, hugoEnv } from './lib/build-site.mjs';
+import { hugoEnv, npmRunHugo } from './lib/build-site.mjs';
 
 const repoDir = fileURLToPath(new URL('../../', import.meta.url));
 const themesDir = repoDir.replace(/[/\\]$/, '');
@@ -68,21 +67,16 @@ function buildNonRtl({ withConfig = false } = {}) {
       );
     }
 
-    const res = spawnSync(
-      process.execPath,
+    const res = npmRunHugo(
+      dir,
       [
-        hugoCli,
         '--themesDir',
         themesDir,
         '--cleanDestinationDir',
         '--logLevel',
         'error',
       ],
-      {
-        cwd: dir,
-        encoding: 'utf8',
-        env: hugoEnv(),
-      },
+      hugoEnv(),
     );
     const output = `${res.stdout ?? ''}${res.stderr ?? ''}`;
     let css = '';
