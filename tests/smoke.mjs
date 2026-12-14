@@ -44,9 +44,7 @@ const MAKE_SITE = path.join(repoRoot, 'scripts', 'make-site.sh');
 // Smoke sites build under the OS temp dir, outside the repo, so Node can't
 // resolve the repo's own node_modules and mask a packaging gap. Only Hugo (the
 // build tool, not a dependency under test) is borrowed from the repo, by the
-// path of the one that `install:safe` puts there. Without one, the suite runs
-// the `hugo` on PATH, as the repo's `hugo` script and scripts/make-site.sh do;
-// the guard test below then fails.
+// path of the one that `install:safe` puts there.
 const HUGO_CMD = ['hugo', 'hugo.exe'].some((file) => existsSync(repoBin(file)))
   ? repoBin('hugo')
   : 'hugo';
@@ -186,7 +184,6 @@ function hugo(args, opts = {}) {
   return run(HUGO_CMD, args, { shell: winShell, ...opts });
 }
 
-// The path of a command in the repo's `node_modules/.bin`.
 function repoBin(command) {
   return path.join(repoRoot, 'node_modules', '.bin', command);
 }

@@ -468,8 +468,8 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
   // under npm-run PATH), hugo (the installer puts it in node_modules/.bin,
   // and the repo's scripts call it by name), tar and pkgutil (the installer
   // requires them of the system), and the external commands the production
-  // Netlify chain reaches (cut, in _netlify:set-build-id). A command that
-  // the repo's scripts call by name is reserved for the one package that
+  // Netlify chain reaches (cut, in _netlify:set-build-id). hugo-gh-installer,
+  // which `_install:hugo` calls by name, is reserved for the package that
   // supplies it (soleSupplier). Runner names nothing invokes (yarn, pnpm,
   // corepack) need no reservation, and the dev/test lanes'
   // external-command closure (patch, cp, ...) is unbounded and stays

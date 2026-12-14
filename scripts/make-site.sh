@@ -10,7 +10,6 @@ DOCSY_REPO=$DOCSY_REPO_DEFAULT
 DOCSY_VERS=""
 DOCSY_SRC="NPM"
 FORCE_DELETE=false
-# The repo's installed Hugo; without one, the `hugo` on PATH. -H names another.
 # Exported for the scaffolded site's hugo script (see _npm_install).
 HUGO="$SCRIPT_DIR/../node_modules/.bin/hugo"
 [[ -x "$HUGO" || -x "$HUGO.exe" ]] || HUGO="hugo"

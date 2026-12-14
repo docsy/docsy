@@ -1,7 +1,7 @@
 ---
 title: Pinned Hugo
 description:
-  Where the repo's npm scripts get their Hugo, and what the install downloads
+  Where the repo's npm scripts get their Hugo, and how to build with another
 ---
 
 The repo's npm scripts build sites with the `hugo` in `node_modules/.bin`:
@@ -17,8 +17,8 @@ Nothing checks the binary's version when it runs: after a change of the pin, run
 
 To build with another Hugo:
 
-- Another version: run `npm run _install:hugo --` with the version, as
-  _`X.Y.Z`_. It takes the place of the pinned one, until the next install.
+- Another version: `npm run _install:hugo --` _`X.Y.Z`_. It takes the place of
+  the pinned one, until the next install.
 - A Hugo of your own: `npm run uninstall:hugo` removes the installed one. The
   `hugo` scripts, `scripts/make-site.sh` and [test:smoke][] then run the `hugo`
   on your `PATH`.
