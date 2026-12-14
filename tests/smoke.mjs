@@ -44,16 +44,20 @@ const MAKE_SITE = path.join(repoRoot, 'scripts', 'make-site.sh');
 // Smoke sites build under the OS temp dir, outside the repo, so Node can't
 // resolve the repo's own node_modules and mask a packaging gap. Only Hugo (the
 // build tool, not a dependency under test) is borrowed from the repo, by the
-// path of the one that `install:safe` puts there. For a local run with another
-// Hugo, DOCSY_TEST_HUGO_CMD names its command, by path or by name; one test
-// below then fails.
-const HUGO_CMD = process.env.DOCSY_TEST_HUGO_CMD || repoBin('hugo');
+// path of the one that `install:safe` puts there. Without one, the suite runs
+// the `hugo` on PATH, as the repo's `hugo` script and scripts/make-site.sh do;
+// the guard test below then fails.
+const HUGO_CMD = ['hugo', 'hugo.exe'].some((file) => existsSync(repoBin(file)))
+  ? repoBin('hugo')
+  : 'hugo';
 const THEME_VERSION = JSON.parse(
   readFileSync(path.join(repoRoot, 'theme', 'package.json'), 'utf8'),
 ).version;
-const SASS_VERSION = JSON.parse(
+const rootManifest = JSON.parse(
   readFileSync(path.join(repoRoot, 'package.json'), 'utf8'),
-).devDependencies['sass-embedded'];
+);
+const HUGO_PIN = rootManifest.config.hugo;
+const SASS_VERSION = rootManifest.devDependencies['sass-embedded'];
 assert.match(
   SASS_VERSION ?? '',
   /^\d+\.\d+\.\d+[\w.+-]*$/,
@@ -228,6 +232,7 @@ function assertBuilt(name) {
   );
 }
 
+let hugoInUse;
 before(() => {
   if (!existsSync(TMP)) mkdirSync(TMP);
   progress(`Target: ${TARGET}  (override with --repo / --branch)`);
@@ -235,23 +240,26 @@ before(() => {
   assert.equal(
     versionRun.status,
     0,
-    'Hugo runs (pinned Hugo missing? run `npm run install:safe` at the repo root)',
+    'Hugo runs (no Hugo? run `npm run install:safe` at the repo root)',
   );
-  progress(
-    `Hugo: ${versionRun.stdout.trim()}  (${
-      process.env.DOCSY_TEST_HUGO_CMD
-        ? `DOCSY_TEST_HUGO_CMD=${process.env.DOCSY_TEST_HUGO_CMD}`
-        : 'pinned'
-    })`,
-  );
+  hugoInUse = versionRun.stdout.trim();
+  progress(`Hugo: ${hugoInUse}  (pinned: v${HUGO_PIN})`);
 });
 
-// A run with another Hugo must not pass for a run with the pinned one.
-test('suite runs with the pinned Hugo', () => {
-  assert.equal(
-    process.env.DOCSY_TEST_HUGO_CMD ?? '',
-    '',
-    'DOCSY_TEST_HUGO_CMD is unset',
+// A guard, not a check of the theme. The suite is meant to run with the pinned
+// Hugo: the version that `config.hugo` names in the root package.json. This
+// test fails, by design, when the suite runs any other Hugo, so that such a
+// run never passes for a run with the pinned one.
+//
+// Expect the failure after `npm run _install:hugo -- X.Y.Z`, or after
+// `npm run uninstall:hugo` with a Hugo of your own on `PATH`. If you mean to
+// test with that Hugo, this is the one failure to disregard. If not,
+// `npm run install:hugo` brings the pinned one back.
+test('guard: suite runs with the pinned Hugo, and this test fails, by design, with any other', () => {
+  assert.match(
+    hugoInUse,
+    new RegExp(`v${HUGO_PIN.replaceAll('.', '\\.')}(?!\\d)`),
+    `Hugo in use is the pinned v${HUGO_PIN} (if another Hugo is meant, disregard this guard; if not, run \`npm run install:hugo\`)`,
   );
 });
 
@@ -598,8 +606,10 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
       '-f',
       '-n',
       name,
+      '-H',
+      minHugo,
     ],
-    { cwd: TMP, env: { ...process.env, DOCSY_TEST_HUGO_CMD: minHugo } },
+    { cwd: TMP },
   );
   assert.equal(r.status, 0, `min-Hugo site build exited 0`);
   assertBuilt(name);

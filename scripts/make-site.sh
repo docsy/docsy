@@ -10,7 +10,10 @@ DOCSY_REPO=$DOCSY_REPO_DEFAULT
 DOCSY_VERS=""
 DOCSY_SRC="NPM"
 FORCE_DELETE=false
-HUGO="${DOCSY_TEST_HUGO_CMD:-$SCRIPT_DIR/../node_modules/.bin/hugo}"
+# The repo's installed Hugo; without one, the `hugo` on PATH. -H names another.
+# Exported for the scaffolded site's hugo script (see _npm_install).
+HUGO="$SCRIPT_DIR/../node_modules/.bin/hugo"
+[[ -x "$HUGO" || -x "$HUGO.exe" ]] || HUGO="hugo"
 export HUGO
 SITE_NAME="test-site"
 THEMESDIR="node_modules"
@@ -27,6 +30,8 @@ Usage: `basename $0` [options]
 
   -f            Force delete SITE_NAME if it exists before recreating it
   -h            Output this usage info
+  -H CMD        Hugo command to run: a path, or a name on PATH.
+                Default: '$HUGO'
   -l PATH       Use local Docsy from PATH: an installed checkout (theme
                 dependencies present, e.g. via npm run install:safe).
                 Default: '$THEMESDIR'
@@ -51,13 +56,16 @@ function usage() {
 }
 
 function process_CLI_args() {
-  while getopts ":fhl:n:qr:s:v:" opt; do
+  while getopts ":fhH:l:n:qr:s:v:" opt; do
     case $opt in
       f)
         FORCE_DELETE=true
         ;;
       h)
         usage
+        ;;
+      H)
+        HUGO="$OPTARG"
         ;;
       l)
         DOCSY_SRC="LOCAL"
@@ -82,6 +90,10 @@ function process_CLI_args() {
         ;;
       v)
         DOCSY_VERS="$OPTARG"
+        ;;
+      :)
+        echo "ERROR: flag -$OPTARG needs a value"
+        usage 1;
         ;;
       \?)
         echo "ERROR: unrecognized flag: -$OPTARG"
@@ -145,8 +157,8 @@ function _npm_install() {
   [[ "$sass_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+[A-Za-z0-9.+-]*$ ]] || { echo "ERROR: exact sass-embedded pin not found in the repo manifest (got: '$sass_version')" >&2; exit 1; }
   npm install --ignore-scripts --no-audit --no-fund --save-dev "sass-embedded@$sass_version"
   # The documented hugo passthrough script, with one harness twist: hugo is
-  # the borrowed repo binary ($HUGO, expanded by the script shell at run
-  # time), not a bare name. A name lookup would need the repo's bin dir on
+  # $HUGO, expanded by the script shell at run time. The repo's Hugo goes by
+  # its path, not its name: a name lookup would need the repo's bin dir on
   # PATH, whose sass could then mask a missing site compiler.
   npm pkg set 'scripts.hugo="$HUGO"'
 }

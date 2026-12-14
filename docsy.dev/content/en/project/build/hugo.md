@@ -25,12 +25,13 @@ To build with another Hugo:
 
 - Another version: run `npm run _install:hugo --` with the version, as
   _`X.Y.Z`_. It takes the place of the pinned one, until the next install.
-- A Hugo of your own: `npm run uninstall:hugo` removes the installed one, and
-  the `hugo` scripts then run the `hugo` on your `PATH`.
-- For one run: set `DOCSY_TEST_HUGO_CMD` to its command, a path or a name on
-  your `PATH`. The `hugo` scripts read it, so site builds obey it too, as do
-  [test:smoke][] and `scripts/make-site.sh`. The repo tests and the smoke suite
-  then report that Hugo and fail one test each.
+- A Hugo of your own: `npm run uninstall:hugo` removes the installed one. The
+  `hugo` scripts, `scripts/make-site.sh` and [test:smoke][] then run the `hugo`
+  on your `PATH`.
+
+Either way, one guard test fails in the repo tests and one in the smoke suite.
+They fail by design, so that a run with another Hugo never passes for a run with
+the pinned one. To get the pinned Hugo back, run `npm run install:hugo`.
 
 <!-- prettier-ignore-start -->
 [hugo-gh-installer]: https://github.com/docsy/hugo-gh-installer
