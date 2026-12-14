@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import {
   mkdirSync,
   mkdtempSync,
@@ -12,11 +11,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import {
+  hugoEnv,
+  npmRunHugo,
+} from '../../../tests/fixture-site/lib/build-site.mjs';
 import { extractFaviconLinks } from './lib/extract.mjs';
 
 const repoDir = fileURLToPath(new URL('../../../', import.meta.url));
 const themesDir = repoDir.replace(/\/$/, '');
-const docsyDevDir = fileURLToPath(new URL('../../', import.meta.url));
 
 // Build a throwaway site that uses the theme, optionally with a site-supplied
 // favicons partial and/or files in `static/`, and return the favicon `<link>`
@@ -55,33 +57,16 @@ function buildSiteFavicons(
         partial,
       );
     }
-    // npm runs the `hugo` script in docsy.dev, so --source names the site.
-    const res = spawnSync(
-      'npm',
+    const res = npmRunHugo(
+      dir,
       [
-        'run',
-        '--silent',
-        'hugo',
-        '--',
-        '--source',
-        dir,
         '--themesDir',
         themesDir,
         '--cleanDestinationDir',
         '--logLevel',
         'error',
       ],
-      {
-        cwd: docsyDevDir,
-        encoding: 'utf8',
-        shell: process.platform === 'win32',
-        env: {
-          ...process.env,
-          // An inherited HUGO_THEME (worktree checkouts) overrides the
-          // pinned theme.
-          HUGO_THEME: undefined,
-        },
-      },
+      hugoEnv(),
     );
     const output = `${res.stdout ?? ''}${res.stderr ?? ''}`;
     assert.equal(res.status, 0, `Build failed:\n${output}`);
