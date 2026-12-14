@@ -65,6 +65,8 @@ function process_CLI_args() {
         ;;
       H)
         HUGO="$OPTARG"
+        # A path is made absolute: the script changes directory.
+        [[ "$HUGO" == */* ]] && HUGO="$(cd "$(dirname "$HUGO")" && pwd)/${HUGO##*/}"
         ;;
       l)
         DOCSY_SRC="LOCAL"
