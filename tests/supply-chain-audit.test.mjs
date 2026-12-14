@@ -43,7 +43,9 @@ const workspaceDirs = new Set(rootManifest.workspaces ?? []);
 
 // Git deps allowed to bypass the npm registry: lock key -> reviewed
 // owner/repo.
-const gitDependencyRepos = {};
+const gitDependencyRepos = {
+  'node_modules/@docsy/hugo-gh-installer': 'docsy/hugo-gh-installer',
+};
 
 // Known-poisoned package@version pairs from the 2026-08 npm-worm campaign
 // (Datadog Security Labs). A denylist only ever samples: the structural
@@ -78,9 +80,7 @@ const envLeavesInstallConfigUntouched = (key) => {
   );
 };
 
-// FIXME: skipped while the dependency on @docsy/get-hugo names a fork's commit.
-// Run it again once the dependency names a reviewed ref.
-test.skip('locks: every package is registry+integrity, workspace-local, or an allowlisted git pin', () => {
+test('locks: every package is registry+integrity, workspace-local, or an allowlisted git pin', () => {
   let registryPackages = 0;
   for (const [lockPath, lock] of Object.entries(locks)) {
     for (const [key, pkg] of lockEntries(lock)) {
@@ -281,9 +281,7 @@ test('locks and manifests: install scripts stay inventoried and denied', () => {
 // A git-spec denylist would miss npm's other non-registry forms (owner/repo
 // shorthand, URLs, aliases): require the registry semver shape instead, so
 // unknown bypass classes fail closed.
-// FIXME: skipped while the dependency on @docsy/get-hugo names a fork's commit.
-// Run it again once the dependency names a reviewed ref.
-test.skip('manifests: every dependency spec is a registry semver range', () => {
+test('manifests: every dependency spec is a registry semver range, or names a reviewed git repo', () => {
   let specs = 0;
   for (const relPath of [
     'package.json',
@@ -296,6 +294,15 @@ test.skip('manifests: every dependency spec is a registry semver range', () => {
       ...Object.entries(devDependencies),
     ]) {
       specs += 1;
+      const gitRepo = gitDependencyRepos[`node_modules/${name}`];
+      if (gitRepo) {
+        assert.match(
+          spec,
+          new RegExp(`^github:${gitRepo}#`),
+          `${relPath} ${name} names its reviewed repo`,
+        );
+        continue;
+      }
       assert.match(
         spec,
         /^[~^]?\d/,
@@ -387,7 +394,10 @@ const REVIEWED_SCRIPTS = {
   // binary as platform-keyed optional packages, npm's script-free
   // platform-dispatch form; omitting optionals leaves no compiler.
   'install:safe':
-    'npm ci --ignore-scripts --no-audit --no-fund && get-hugo && npm run install:theme-deps',
+    'npm ci --ignore-scripts --no-audit --no-fund && npm run install:hugo && npm run install:theme-deps',
+  'install:hugo':
+    'npm run -s _install:hugo -- $npm_package_config_hugo_version',
+  '_install:hugo': 'hugo-gh-installer',
   'install:theme-deps':
     'npm ci --prefix theme --ignore-scripts --omit=dev --omit=peer --no-audit --no-fund',
   'install:browser': 'node node_modules/puppeteer/install.mjs',
@@ -460,18 +470,17 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
   // chains trust would hijack every later script step, so reserve those
   // names outright: the interpreters and VCS (node, npm, git, shells,
   // perl), npx (the smoke suite runs the sanctioned `npx --no` form
-  // under npm-run PATH), tar and pkgutil (@docsy/get-hugo requires them of
-  // the system, and its `get.mjs` looks them up on PATH), and the external
-  // commands the production Netlify chain reaches (cut, in
-  // _netlify:set-build-id). The commands that the repo's scripts call by
-  // name are reserved for the one package that supplies them
-  // (soleSupplier). Runner names nothing invokes (yarn, pnpm,
+  // under npm-run PATH), hugo (the installer puts it in node_modules/.bin,
+  // and the repo's scripts call it by name), tar and pkgutil (the installer
+  // requires them of the system), and the external commands the production
+  // Netlify chain reaches (cut, in _netlify:set-build-id). A command that
+  // the repo's scripts call by name is reserved for the one package that
+  // supplies it (soleSupplier). Runner names nothing invokes (yarn, pnpm,
   // corepack) need no reservation, and the dev/test lanes'
   // external-command closure (patch, cp, ...) is unbounded and stays
   // review's: reserving it would be baseline without end.
   const soleSupplier = {
-    'get-hugo': 'node_modules/@docsy/get-hugo',
-    'run-hugo': 'node_modules/@docsy/get-hugo',
+    'hugo-gh-installer': 'node_modules/@docsy/hugo-gh-installer',
   };
   const reservedBins = new Set([
     'node',
@@ -482,6 +491,7 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
     'sh',
     'perl',
     'cut',
+    'hugo',
     'tar',
     'pkgutil',
     ...Object.keys(soleSupplier),

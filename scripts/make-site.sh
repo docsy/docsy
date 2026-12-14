@@ -10,7 +10,7 @@ DOCSY_REPO=$DOCSY_REPO_DEFAULT
 DOCSY_VERS=""
 DOCSY_SRC="NPM"
 FORCE_DELETE=false
-HUGO="${DOCSY_TEST_HUGO_CMD:-$SCRIPT_DIR/../node_modules/.bin/run-hugo}"
+HUGO="${DOCSY_TEST_HUGO_CMD:-$SCRIPT_DIR/../node_modules/.bin/hugo}"
 export HUGO
 SITE_NAME="test-site"
 THEMESDIR="node_modules"
