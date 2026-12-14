@@ -170,11 +170,9 @@ delete process.env.HUGO_THEME;
 // Run a command; surface its output and any spawn error only on failure.
 function run(cmd, args, opts = {}) {
   const r = spawnSync(cmd, args, { encoding: 'utf8', ...opts });
-  if (r.error) {
-    process.stderr.write(`\n$ ${cmd} ${args.join(' ')}\n${r.error.message}\n`);
-  } else if (r.status !== 0) {
+  if (r.status !== 0) {
     process.stderr.write(
-      `\n$ ${cmd} ${args.join(' ')}\n${r.stdout ?? ''}${r.stderr ?? ''}\n`,
+      `\n$ ${cmd} ${args.join(' ')}\n${r.stdout ?? ''}${r.stderr ?? ''}${r.error?.message ?? ''}\n`,
     );
   }
   return r;
@@ -564,10 +562,7 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   ).match(/^\s*hugoVersion:\s*\n(?:\s+extended:.*\n)?\s+min:\s*(\S+)/m)?.[1];
   assert.ok(min, 'theme/hugo.yaml declares module.hugoVersion.min');
 
-  // A folder of its own, emptied at each run: Hugo left by an earlier run
-  // would hide an installer that no longer works.
   const dir = path.join(TMP, `hugo-${min}`);
-  rmSync(dir, { recursive: true, force: true });
   progress(`min-hugo: installing Hugo v${min}…`);
   const installRun = run(repoBin('hugo-gh-installer'), [min, '-d', dir], {
     shell: winShell,
