@@ -47,7 +47,7 @@ const readJSON = (relPath) =>
   JSON.parse(fs.readFileSync(path.join(repoRoot, relPath), 'utf8'));
 
 // The Hugo pin: the version that `install:hugo` has the installer get.
-const pin = () => readJSON('package.json').config.hugo_version;
+const pin = () => readJSON('package.json').config.hugo;
 
 function assertInSync(entries, what) {
   const values = Object.entries(entries).map(([file, get]) => {

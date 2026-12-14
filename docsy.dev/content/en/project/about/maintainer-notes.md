@@ -175,7 +175,7 @@ with Hugo pinned to the declared minimum, run [test:smoke](#test-suites).
 ### Officially supported Hugo version {#official-hugo-version}
 
 The Hugo version that Docsy [officially supports][] is pinned in the root
-`package.json`, as `config.hugo_version`. For how the repo gets that Hugo, see
+`package.json`, as `config.hugo`. For how the repo gets that Hugo, see
 [Pinned Hugo][].
 
 To update this version, from the repo root:
@@ -184,7 +184,7 @@ To update this version, from the repo root:
    notes. Wait until the release is at least `min-release-age` days old
    (`.npmrc`): the hold on npm packages, kept by hand for Hugo. A fix that can't
    wait is the exception.
-2. Set `config.hugo_version`.
+2. Set `config.hugo`.
 3. Run `npm run install:hugo`.
 
 Nothing automates this bump, by design: a new Hugo version takes a maintainer's

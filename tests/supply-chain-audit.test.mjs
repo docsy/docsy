@@ -396,7 +396,7 @@ const REVIEWED_SCRIPTS = {
   'install:safe':
     'npm ci --ignore-scripts --no-audit --no-fund && npm run install:hugo && npm run install:theme-deps',
   'install:hugo':
-    'npm run -s _install:hugo -- $npm_package_config_hugo_version',
+    'npm run -s _install:hugo -- $npm_package_config_hugo',
   '_install:hugo': 'hugo-gh-installer',
   'install:theme-deps':
     'npm ci --prefix theme --ignore-scripts --omit=dev --omit=peer --no-audit --no-fund',

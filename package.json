@@ -21,7 +21,7 @@
     "theme"
   ],
   "config": {
-    "hugo_version": "0.166.0"
+    "hugo": "0.166.0"
   },
   "scripts": {
     "__spv": "node scripts/set-package-version/index.mjs",
@@ -63,7 +63,7 @@
     "fix:refcache": "npm run -C docsy.dev fix:refcache --",
     "fix": "npm run fix:format && npm run fix:markdown && npm run -C docsy.dev fix",
     "hugo": "${DOCSY_TEST_HUGO_CMD:-hugo}",
-    "install:hugo": "npm run -s _install:hugo -- $npm_package_config_hugo_version",
+    "install:hugo": "npm run -s _install:hugo -- $npm_package_config_hugo",
     "install:safe": "npm ci --ignore-scripts --no-audit --no-fund && npm run install:hugo && npm run install:theme-deps",
     "install:theme-deps": "npm ci --prefix theme --ignore-scripts --omit=dev --omit=peer --no-audit --no-fund",
     "install:browser": "node node_modules/puppeteer/install.mjs",
