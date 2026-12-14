@@ -246,16 +246,10 @@ before(() => {
   progress(`Hugo: ${hugoInUse}  (pinned: v${HUGO_PIN})`);
 });
 
-// A guard, not a check of the theme. The suite is meant to run with the pinned
-// Hugo: the version that `config.hugo` names in the root package.json. This
-// test fails, by design, when the suite runs any other Hugo, so that such a
-// run never passes for a run with the pinned one.
-//
-// Expect the failure after `npm run _install:hugo -- X.Y.Z`, or after
-// `npm run uninstall:hugo` with a Hugo of your own on `PATH`. If you mean to
-// test with that Hugo, this is the one failure to disregard. If not,
-// `npm run install:hugo` brings the pinned one back.
-test('guard: suite runs with the pinned Hugo, and this test fails, by design, with any other', () => {
+// Guard: reports when the suite's Hugo is not of the pinned version. When to
+// expect a failure, and what to do then:
+// https://www.docsy.dev/project/build/hugo/
+test('guard: suite runs the pinned Hugo', () => {
   assert.match(
     hugoInUse,
     new RegExp(`v${HUGO_PIN.replaceAll('.', '\\.')}(?!\\d)`),

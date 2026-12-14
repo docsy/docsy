@@ -1,20 +1,13 @@
-// A guard, not a check of the theme. The tests are meant to run with the pinned
-// Hugo: the version that `config.hugo` names in the root package.json, which
-// `install:safe` puts in `node_modules/.bin`. This test fails, by design, when
-// the `hugo` script runs any other Hugo, so that such a run never passes for a
-// run with the pinned one.
-//
-// Expect the failure after `npm run _install:hugo -- X.Y.Z`, or after
-// `npm run uninstall:hugo` with a Hugo of your own on `PATH`. If you mean to
-// test with that Hugo, this is the one failure to disregard. If not,
-// `npm run install:hugo` brings the pinned one back.
+// Guard: reports when the Hugo that the `hugo` script runs is not of the pinned
+// version, the one that `install:hugo` installs. When to expect a failure, and
+// what to do then: https://www.docsy.dev/project/build/hugo/
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
-test('guard: tests run with the pinned Hugo, and this test fails, by design, with any other', (t) => {
+test('guard: the `hugo` script runs the pinned Hugo', (t) => {
   const pinned = JSON.parse(
     fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
   ).config.hugo;

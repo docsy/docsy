@@ -23,10 +23,11 @@ To build with another Hugo:
   `hugo` scripts, `scripts/make-site.sh` and [test:smoke][] then run the `hugo`
   on your `PATH`.
 
-With a Hugo of another version, one guard test fails in the repo tests and one
-in the smoke suite. They fail by design, so that such a run never passes for a
-run with the pinned version. To get the pinned Hugo back, run
-`npm run install:hugo`.
+The repo tests and the smoke suite each have a guard test, which reports a Hugo
+of another version than the pinned one, loudly: it fails, so that such a run
+never passes for a run with the pinned version. If you mean to test with that
+Hugo, it is the one failure to disregard. If not, `npm run install:hugo` brings
+the pinned Hugo back.
 
 <!-- prettier-ignore-start -->
 [hugo-gh-installer]: https://github.com/docsy/hugo-gh-installer
