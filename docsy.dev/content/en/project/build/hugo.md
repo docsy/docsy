@@ -18,7 +18,7 @@ Nothing checks the binary's version when it runs: after a change of the pin, run
 To build with another Hugo:
 
 - Another version: `npm run _install:hugo --` _`X.Y.Z`_. It takes the place of
-  the pinned one, until the next install.
+  the pinned one, until the next `install:safe`.
 - A Hugo of your own: `npm run uninstall:hugo` removes the installed one. The
   `hugo` scripts, `scripts/make-site.sh` and [test:smoke][] then run the `hugo`
   on your `PATH`.
