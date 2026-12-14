@@ -175,8 +175,8 @@ with Hugo pinned to the declared minimum, run [test:smoke](#test-suites).
 ### Officially supported Hugo version {#official-hugo-version}
 
 The Hugo version that Docsy [officially supports][] is pinned in the root
-`package.json`, as `config.hugo`. For how the repo gets that Hugo, see
-[Pinned Hugo][].
+`package.json`, as `config.hugo`. For how the repo gets that Hugo, see [Pinned
+Hugo][].
 
 To update this version, from the repo root:
 
