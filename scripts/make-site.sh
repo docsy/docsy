@@ -10,10 +10,9 @@ DOCSY_REPO=$DOCSY_REPO_DEFAULT
 DOCSY_VERS=""
 DOCSY_SRC="NPM"
 FORCE_DELETE=false
-# The repo's pinned Hugo, through its shim; bare-npx rationale:
-# tests/runner-lint.test.mjs. Exported for the scaffolded site's hugo
-# script (see _npm_install).
-: "${HUGO:=$SCRIPT_DIR/../hugo/run-pinned.mjs}"
+# Exported for the scaffolded site's hugo script (see _npm_install).
+HUGO="$SCRIPT_DIR/../node_modules/.bin/hugo"
+[[ -x "$HUGO" || -x "$HUGO.exe" ]] || HUGO="hugo"
 export HUGO
 SITE_NAME="test-site"
 THEMESDIR="node_modules"
@@ -30,6 +29,8 @@ Usage: `basename $0` [options]
 
   -f            Force delete SITE_NAME if it exists before recreating it
   -h            Output this usage info
+  -H CMD        Hugo command to run: a path, or a name on PATH.
+                Default: '$HUGO'
   -l PATH       Use local Docsy from PATH: an installed checkout (theme
                 dependencies present, e.g. via npm run install:safe).
                 Default: '$THEMESDIR'
@@ -54,13 +55,18 @@ function usage() {
 }
 
 function process_CLI_args() {
-  while getopts ":fhl:n:qr:s:v:" opt; do
+  while getopts ":fhH:l:n:qr:s:v:" opt; do
     case $opt in
       f)
         FORCE_DELETE=true
         ;;
       h)
         usage
+        ;;
+      H)
+        HUGO="$OPTARG"
+        # A path is made absolute: the script changes directory.
+        [[ "$HUGO" == */* ]] && HUGO="$(cd "$(dirname "$HUGO")" && pwd)/${HUGO##*/}"
         ;;
       l)
         DOCSY_SRC="LOCAL"
@@ -85,6 +91,10 @@ function process_CLI_args() {
         ;;
       v)
         DOCSY_VERS="$OPTARG"
+        ;;
+      :)
+        echo "ERROR: flag -$OPTARG needs a value"
+        usage 1;
         ;;
       \?)
         echo "ERROR: unrecognized flag: -$OPTARG"
@@ -148,8 +158,8 @@ function _npm_install() {
   [[ "$sass_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+[A-Za-z0-9.+-]*$ ]] || { echo "ERROR: exact sass-embedded pin not found in the repo manifest (got: '$sass_version')" >&2; exit 1; }
   npm install --ignore-scripts --no-audit --no-fund --save-dev "sass-embedded@$sass_version"
   # The documented hugo passthrough script, with one harness twist: hugo is
-  # the borrowed repo binary ($HUGO, expanded by the script shell at run
-  # time), not a bare name. A name lookup would need the repo's bin dir on
+  # $HUGO, expanded by the script shell at run time. The repo's Hugo goes by
+  # its path, not its name: a name lookup would need the repo's bin dir on
   # PATH, whose sass could then mask a missing site compiler.
   npm pkg set 'scripts.hugo="$HUGO"'
 }
@@ -215,6 +225,7 @@ function _set_up_site_using_hugo_modules() {
 function main() {
   process_CLI_args "$@"
   create_site_directory
+  echo "[INFO] Hugo command: $HUGO"
 
   if [[ "$DOCSY_SRC" == "NPM" ]]; then
     NPM_PKG=$DOCSY_REPO

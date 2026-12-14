@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import {
   mkdirSync,
   mkdtempSync,
@@ -9,14 +8,17 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { delimiter, join } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import {
+  hugoEnv,
+  npmRunHugo,
+} from '../../../tests/fixture-site/lib/build-site.mjs';
 import { extractFaviconLinks } from './lib/extract.mjs';
 
 const repoDir = fileURLToPath(new URL('../../../', import.meta.url));
 const themesDir = repoDir.replace(/\/$/, '');
-const hugoPinned = join(repoDir, 'hugo', 'run-pinned.mjs');
 
 // Build a throwaway site that uses the theme, optionally with a site-supplied
 // favicons partial and/or files in `static/`, and return the favicon `<link>`
@@ -55,29 +57,16 @@ function buildSiteFavicons(
         partial,
       );
     }
-    const res = spawnSync(
-      process.execPath,
+    const res = npmRunHugo(
+      dir,
       [
-        hugoPinned,
         '--themesDir',
         themesDir,
         '--cleanDestinationDir',
         '--logLevel',
         'error',
       ],
-      {
-        cwd: dir,
-        encoding: 'utf8',
-        // Ensure the theme's PostCSS/SCSS pipeline binaries resolve even when
-        // the test runs outside an `npm run` PATH.
-        env: {
-          ...process.env,
-          PATH: `${join(repoDir, 'node_modules', '.bin')}${delimiter}${process.env.PATH ?? ''}`,
-          // An inherited HUGO_THEME (worktree checkouts) overrides the
-          // pinned theme.
-          HUGO_THEME: undefined,
-        },
-      },
+      hugoEnv(),
     );
     const output = `${res.stdout ?? ''}${res.stderr ?? ''}`;
     assert.equal(res.status, 0, `Build failed:\n${output}`);

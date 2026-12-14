@@ -1,6 +1,5 @@
 // Smoke tests: builds a Docsy-based site several ways and asserts each produces
-// a real, fully-styled site (not merely a zero exit code). Also runs the fetched
-// pinned Hugo without hvm.
+// a real, fully-styled site (not merely a zero exit code).
 //
 //   Usage: npm run test:smoke -- [options]
 //   Options:
@@ -36,8 +35,6 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
 
-import { pinnedVersion } from '../hugo/pinned.mjs';
-
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
@@ -46,16 +43,19 @@ const TMP = path.join(os.tmpdir(), 'docsy-smoke');
 const MAKE_SITE = path.join(repoRoot, 'scripts', 'make-site.sh');
 // Smoke sites build under the OS temp dir, outside the repo, so Node can't
 // resolve the repo's own node_modules and mask a packaging gap. Only Hugo (the
-// build tool, not a dependency under test) is borrowed from the repo, through
-// its shim.
-const HUGO_BIN = path.join(repoRoot, 'hugo', 'run-pinned.mjs');
-const HUGO_GET = path.join(repoRoot, 'hugo', 'get-pinned.mjs');
+// build tool, not a dependency under test) is borrowed from the repo, by the
+// path of the one that `install:safe` puts there.
+const HUGO_CMD = ['hugo', 'hugo.exe'].some((file) => existsSync(repoBin(file)))
+  ? repoBin('hugo')
+  : 'hugo';
 const THEME_VERSION = JSON.parse(
   readFileSync(path.join(repoRoot, 'theme', 'package.json'), 'utf8'),
 ).version;
-const SASS_VERSION = JSON.parse(
+const rootManifest = JSON.parse(
   readFileSync(path.join(repoRoot, 'package.json'), 'utf8'),
-).devDependencies['sass-embedded'];
+);
+const HUGO_PIN = rootManifest.config.hugo;
+const SASS_VERSION = rootManifest.devDependencies['sass-embedded'];
 assert.match(
   SASS_VERSION ?? '',
   /^\d+\.\d+\.\d+[\w.+-]*$/,
@@ -83,7 +83,7 @@ if (ageGateOverride !== undefined)
 // PATH for consumer-site Hugo builds: the site's own bin dir first, and this
 // checkout's directories removed, so a consumer site missing its own sass
 // compiler fails loud instead of silently borrowing the maintainer repo's
-// (only Hugo is deliberately borrowed, via HUGO_BIN above).
+// (only Hugo is deliberately borrowed, via HUGO_CMD above).
 function consumerEnv(site) {
   const cleaned = (process.env.PATH ?? '')
     .split(path.delimiter)
@@ -167,19 +167,23 @@ const winShell = process.platform === 'win32';
 // checkouts) would override their pinned themes.
 delete process.env.HUGO_THEME;
 
-// Run a command; surface its output only on failure.
+// Run a command; surface its output and any spawn error only on failure.
 function run(cmd, args, opts = {}) {
   const r = spawnSync(cmd, args, { encoding: 'utf8', ...opts });
   if (r.status !== 0) {
     process.stderr.write(
-      `\n$ ${cmd} ${args.join(' ')}\n${r.stdout ?? ''}${r.stderr ?? ''}\n`,
+      `\n$ ${cmd} ${args.join(' ')}\n${r.stdout ?? ''}${r.stderr ?? ''}${r.error?.message ?? ''}\n`,
     );
   }
   return r;
 }
 
 function hugo(args, opts = {}) {
-  return run(process.execPath, [HUGO_BIN, ...args], opts);
+  return run(HUGO_CMD, args, { shell: winShell, ...opts });
+}
+
+function repoBin(command) {
+  return path.join(repoRoot, 'node_modules', '.bin', command);
 }
 
 // Stream a progress line via fd 2 directly: node:test buffers a test's console
@@ -223,13 +227,28 @@ function assertBuilt(name) {
   );
 }
 
+let hugoInUse;
 before(() => {
   if (!existsSync(TMP)) mkdirSync(TMP);
   progress(`Target: ${TARGET}  (override with --repo / --branch)`);
+  const versionRun = hugo(['version']);
   assert.equal(
-    hugo(['version']).status,
+    versionRun.status,
     0,
-    'pinned Hugo runs (missing? run `npm run install:safe` at the repo root)',
+    'Hugo runs (no Hugo? run `npm run install:safe` at the repo root)',
+  );
+  hugoInUse = versionRun.stdout.trim();
+  progress(`Hugo: ${hugoInUse}  (pinned: v${HUGO_PIN})`);
+});
+
+// Guard: reports when the suite's Hugo is not of the pinned version. When to
+// expect a failure, and what to do then:
+// https://www.docsy.dev/project/build/hugo/
+test('guard: suite runs the pinned Hugo', () => {
+  assert.match(
+    hugoInUse,
+    new RegExp(`v${HUGO_PIN.replaceAll('.', '\\.')}(?!\\d)`),
+    `Hugo in use is the pinned v${HUGO_PIN} (if another Hugo is meant, disregard this guard; if not, run \`npm run install:hugo\`)`,
   );
 });
 
@@ -263,7 +282,7 @@ for (const src of ['NPM', 'HUGO_MODULE']) {
     const r = run(
       'bash',
       [MAKE_SITE, '-s', src, '-r', REPO, '-v', BRANCH, '-f', '-n', name],
-      { cwd: TMP, env: { ...process.env, HUGO: HUGO_BIN } },
+      { cwd: TMP },
     );
     assert.equal(r.status, 0, `${src} site build exited 0`);
     assertBuilt(name);
@@ -543,14 +562,17 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
   ).match(/^\s*hugoVersion:\s*\n(?:\s+extended:.*\n)?\s+min:\s*(\S+)/m)?.[1];
   assert.ok(min, 'theme/hugo.yaml declares module.hugoVersion.min');
 
-  progress(`min-hugo: fetching Hugo v${min}, unless cached…`);
-  const fetched = run(process.execPath, [HUGO_GET, min]);
-  assert.equal(fetched.status, 0, `Hugo v${min} is fetched`);
-  const minHugo = fetched.stdout.trim();
+  const dir = path.join(TMP, `hugo-${min}`);
+  progress(`min-hugo: installing Hugo v${min}…`);
+  const installRun = run(repoBin('hugo-gh-installer'), [min, '-d', dir], {
+    shell: winShell,
+  });
+  assert.equal(installRun.status, 0, `Hugo v${min} installs`);
+  const minHugo = installRun.stdout.trim();
   assert.match(
     run(minHugo, ['version']).stdout ?? '',
     new RegExp(`v${min.replaceAll('.', '\\.')}(?!\\d)`),
-    `fetched Hugo is v${min}`,
+    `installed Hugo is v${min}`,
   );
 
   const name = 'smoke-min-hugo';
@@ -570,31 +592,14 @@ test('minimum Hugo version builds the HUGO_MODULE site', () => {
       '-f',
       '-n',
       name,
+      '-H',
+      minHugo,
     ],
-    { cwd: TMP, env: { ...process.env, HUGO: minHugo } },
+    { cwd: TMP },
   );
   assert.equal(r.status, 0, `min-Hugo site build exited 0`);
   assertBuilt(name);
   progress('min-hugo: ok');
-});
-
-// --- the fetched pin runs without hvm ---------------------------------------
-// Where hvm answers, no other check runs the fetched copy.
-test('shim runs the fetched pin with hvm off PATH', (t) => {
-  progress('fetched-pin: fetching the pinned Hugo, unless cached…');
-  assert.equal(
-    run(process.execPath, [HUGO_GET, pinnedVersion()]).status,
-    0,
-    'pinned Hugo is fetched',
-  );
-  const emptyDir = mkdtempSync(path.join(TMP, 'empty-path-'));
-  t.after(() => rmSync(emptyDir, { recursive: true }));
-  assert.equal(
-    hugo(['version'], { env: { ...process.env, PATH: emptyDir } }).status,
-    0,
-    'shim runs the fetched pin',
-  );
-  progress('fetched-pin: ok');
 });
 
 // --- non-module clone into themes/docsy/ (no CI smoke coverage otherwise) ---

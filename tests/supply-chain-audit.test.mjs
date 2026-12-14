@@ -8,9 +8,10 @@
 //
 // Boundary: the audit runs inside the npm toolchain it audits (npm-run
 // PATH, script-shell, node itself), so a malicious package already in the
-// lock could subvert this very run. That adversary passed cooldown and a
-// bump review to get there: bump vetting and review are the boundary, and
-// these checks are tamper-evident drift detection, not a sandbox.
+// lock could subvert this very run. That adversary passed a bump review to
+// get there, and cooldown if it came from the registry: bump vetting and
+// review are the boundary, and these checks are tamper-evident drift
+// detection, not a sandbox.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -43,7 +44,9 @@ const workspaceDirs = new Set(rootManifest.workspaces ?? []);
 
 // Git deps allowed to bypass the npm registry: lock key -> reviewed
 // owner/repo.
-const gitDependencyRepos = {};
+const gitDependencyRepos = {
+  'node_modules/@docsy/hugo-gh-installer': 'docsy/hugo-gh-installer',
+};
 
 // Known-poisoned package@version pairs from the 2026-08 npm-worm campaign
 // (Datadog Security Labs). A denylist only ever samples: the structural
@@ -71,11 +74,7 @@ const lockEntries = (lock) =>
 const altRunner = /\b(yarn|pnpm|bunx?|corepack)\b/;
 const envLeavesInstallConfigUntouched = (key) => {
   const normalized = key.toUpperCase();
-  return (
-    !normalized.startsWith('NPM_CONFIG_') &&
-    normalized !== 'HUGO' &&
-    normalized !== 'NODE_OPTIONS'
-  );
+  return !normalized.startsWith('NPM_CONFIG_') && normalized !== 'NODE_OPTIONS';
 };
 
 test('locks: every package is registry+integrity, workspace-local, or an allowlisted git pin', () => {
@@ -279,7 +278,7 @@ test('locks and manifests: install scripts stay inventoried and denied', () => {
 // A git-spec denylist would miss npm's other non-registry forms (owner/repo
 // shorthand, URLs, aliases): require the registry semver shape instead, so
 // unknown bypass classes fail closed.
-test('manifests: every dependency spec is a registry semver range', () => {
+test('manifests: every dependency spec is a registry semver range, or names a reviewed git repo', () => {
   let specs = 0;
   for (const relPath of [
     'package.json',
@@ -292,6 +291,15 @@ test('manifests: every dependency spec is a registry semver range', () => {
       ...Object.entries(devDependencies),
     ]) {
       specs += 1;
+      const gitRepo = gitDependencyRepos[`node_modules/${name}`];
+      if (gitRepo) {
+        assert.match(
+          spec,
+          new RegExp(`^github:${gitRepo}#`),
+          `${relPath} ${name} names its reviewed repo`,
+        );
+        continue;
+      }
       assert.match(
         spec,
         /^[~^]?\d/,
@@ -383,7 +391,9 @@ const REVIEWED_SCRIPTS = {
   // binary as platform-keyed optional packages, npm's script-free
   // platform-dispatch form; omitting optionals leaves no compiler.
   'install:safe':
-    'npm ci --ignore-scripts --no-audit --no-fund && node hugo/get-pinned.mjs && npm run install:theme-deps',
+    'npm ci --ignore-scripts --no-audit --no-fund && npm run install:hugo && npm run install:theme-deps',
+  'install:hugo': 'npm run -s _install:hugo -- $npm_package_config_hugo',
+  '_install:hugo': 'hugo-gh-installer',
   'install:theme-deps':
     'npm ci --prefix theme --ignore-scripts --omit=dev --omit=peer --no-audit --no-fund',
   'install:browser': 'node node_modules/puppeteer/install.mjs',
@@ -456,13 +466,18 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
   // chains trust would hijack every later script step, so reserve those
   // names outright: the interpreters and VCS (node, npm, git, shells,
   // perl), npx (the smoke suite runs the sanctioned `npx --no` form
-  // under npm-run PATH), hugo, hvm and tar (the Hugo shim and its fetcher
-  // look them up on PATH), and the external
-  // commands the production Netlify chain reaches (cut, in
-  // _netlify:set-build-id). Runner names nothing invokes (yarn, pnpm,
+  // under npm-run PATH), hugo (the installer puts it in node_modules/.bin,
+  // and the repo's scripts call it by name), tar and pkgutil (the installer
+  // requires them of the system), and the external commands the production
+  // Netlify chain reaches (cut, in _netlify:set-build-id). hugo-gh-installer,
+  // which `_install:hugo` calls by name, is reserved for the package that
+  // supplies it (soleSupplier). Runner names nothing invokes (yarn, pnpm,
   // corepack) need no reservation, and the dev/test lanes'
   // external-command closure (patch, cp, ...) is unbounded and stays
   // review's: reserving it would be baseline without end.
+  const soleSupplier = {
+    'hugo-gh-installer': 'node_modules/@docsy/hugo-gh-installer',
+  };
   const reservedBins = new Set([
     'node',
     'npm',
@@ -473,8 +488,9 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
     'perl',
     'cut',
     'hugo',
-    'hvm',
     'tar',
+    'pkgutil',
+    ...Object.keys(soleSupplier),
   ]);
   let binNames = 0;
   for (const [lockPath, lock] of Object.entries(locks)) {
@@ -512,7 +528,7 @@ test('locks: no package provides a bin that shadows a trusted command', () => {
         // filesystems resolve `node` to a shim named `Node`.
         const folded = name.toLowerCase();
         assert.ok(
-          !reservedBins.has(folded),
+          !reservedBins.has(folded) || soleSupplier[folded] === key,
           `${id} bin ${name} leaves trusted command names unshadowed`,
         );
       }
@@ -656,7 +672,7 @@ test('workflows: installs are locked and credential-isolated, action pins full-v
     netlifyEnvKeys += 1;
     assert.ok(
       envLeavesInstallConfigUntouched(key),
-      `Netlify env ${key} leaves npm, Node, and Hugo config untouched`,
+      `Netlify env ${key} leaves npm and Node config untouched`,
     );
     if (key === 'NPM_FLAGS') {
       assert.equal(
@@ -710,13 +726,13 @@ test('workflows: installs are locked and credential-isolated, action pins full-v
       undefined,
       `${file} uses the default workflow shell`,
     );
-    // Env can invert the audited config: NPM_CONFIG_* outranks .npmrc,
-    // the shell scripts honor a HUGO override, and NODE_OPTIONS injects
-    // code into every Node process (same check at the job and step levels).
+    // Env can invert the audited config: NPM_CONFIG_* outranks .npmrc, and
+    // NODE_OPTIONS injects code into every Node process (same check at the
+    // job and step levels).
     for (const key of Object.keys(workflow.env ?? {})) {
       assert.ok(
         envLeavesInstallConfigUntouched(key),
-        `${file} env ${key} leaves npm and Hugo config untouched`,
+        `${file} env ${key} leaves npm and Node config untouched`,
       );
     }
     for (const [jobId, job] of Object.entries(workflow.jobs ?? {})) {
@@ -752,14 +768,14 @@ test('workflows: installs are locked and credential-isolated, action pins full-v
       for (const key of Object.keys(job.env ?? {})) {
         assert.ok(
           envLeavesInstallConfigUntouched(key),
-          `${id} env ${key} leaves npm and Hugo config untouched`,
+          `${id} env ${key} leaves npm and Node config untouched`,
         );
       }
       for (const [stepIndex, step] of job.steps.entries()) {
         for (const key of Object.keys(step.env ?? {})) {
           assert.ok(
             envLeavesInstallConfigUntouched(key),
-            `${id} step env ${key} leaves npm and Hugo config untouched`,
+            `${id} step env ${key} leaves npm and Node config untouched`,
           );
         }
         if (step.shell !== undefined) {
