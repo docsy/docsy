@@ -73,11 +73,7 @@ const lockEntries = (lock) =>
 const altRunner = /\b(yarn|pnpm|bunx?|corepack)\b/;
 const envLeavesInstallConfigUntouched = (key) => {
   const normalized = key.toUpperCase();
-  return (
-    !normalized.startsWith('NPM_CONFIG_') &&
-    normalized !== 'HUGO' &&
-    normalized !== 'NODE_OPTIONS'
-  );
+  return !normalized.startsWith('NPM_CONFIG_') && normalized !== 'NODE_OPTIONS';
 };
 
 test('locks: every package is registry+integrity, workspace-local, or an allowlisted git pin', () => {
@@ -675,7 +671,7 @@ test('workflows: installs are locked and credential-isolated, action pins full-v
     netlifyEnvKeys += 1;
     assert.ok(
       envLeavesInstallConfigUntouched(key),
-      `Netlify env ${key} leaves npm, Node, and Hugo config untouched`,
+      `Netlify env ${key} leaves npm and Node config untouched`,
     );
     if (key === 'NPM_FLAGS') {
       assert.equal(
@@ -729,13 +725,13 @@ test('workflows: installs are locked and credential-isolated, action pins full-v
       undefined,
       `${file} uses the default workflow shell`,
     );
-    // Env can invert the audited config: NPM_CONFIG_* outranks .npmrc,
-    // the shell scripts honor a HUGO override, and NODE_OPTIONS injects
-    // code into every Node process (same check at the job and step levels).
+    // Env can invert the audited config: NPM_CONFIG_* outranks .npmrc, and
+    // NODE_OPTIONS injects code into every Node process (same check at the
+    // job and step levels).
     for (const key of Object.keys(workflow.env ?? {})) {
       assert.ok(
         envLeavesInstallConfigUntouched(key),
-        `${file} env ${key} leaves npm and Hugo config untouched`,
+        `${file} env ${key} leaves npm and Node config untouched`,
       );
     }
     for (const [jobId, job] of Object.entries(workflow.jobs ?? {})) {
@@ -771,14 +767,14 @@ test('workflows: installs are locked and credential-isolated, action pins full-v
       for (const key of Object.keys(job.env ?? {})) {
         assert.ok(
           envLeavesInstallConfigUntouched(key),
-          `${id} env ${key} leaves npm and Hugo config untouched`,
+          `${id} env ${key} leaves npm and Node config untouched`,
         );
       }
       for (const [stepIndex, step] of job.steps.entries()) {
         for (const key of Object.keys(step.env ?? {})) {
           assert.ok(
             envLeavesInstallConfigUntouched(key),
-            `${id} step env ${key} leaves npm and Hugo config untouched`,
+            `${id} step env ${key} leaves npm and Node config untouched`,
           );
         }
         if (step.shell !== undefined) {
