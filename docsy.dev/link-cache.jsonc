@@ -3181,9 +3181,9 @@
     "when": "2026-12-03T02:39:15Z",
     "via": "lychee",
   },
-  "https://github.com/docsy/get-hugo": {
+  "https://github.com/docsy/hugo-gh-installer": {
     "result": 200,
-    "when": "2026-12-11T17:47:29Z",
+    "when": "2026-12-14T15:38:37Z",
     "via": "lychee",
   },
   "https://github.com/emckean": {

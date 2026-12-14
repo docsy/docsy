@@ -146,8 +146,8 @@ frame that move as optional.
 
 Current-state pages (docs and the changelog's official-support section) render
 these versions live, via the `hugoMinVersion` site param and the `hugo-version`
-shortcode (`hugo.Version`: docsy.dev builds always run the pinned Hugo); blog
-posts freeze them as page params ([Content placement](#content-placement)).
+shortcode (`hugo.Version`: docsy.dev builds run the pinned Hugo); blog posts
+freeze them as page params ([Content placement](#content-placement)).
 
 ### Minimum Hugo version
 
@@ -174,10 +174,9 @@ with Hugo pinned to the declared minimum, run [test:smoke](#test-suites).
 
 ### Officially supported Hugo version {#official-hugo-version}
 
-The Hugo version that Docsy [officially supports][] is the version of the
-`@docsy/get-hugo` dev dependency in the root `package.json`: that package's
-version is the version of the Hugo that it gets. For how the repo gets that
-Hugo, see [Pinned Hugo][].
+The Hugo version that Docsy [officially supports][] is pinned in the root
+`package.json`, as `config.hugo_version`. For how the repo gets that Hugo, see
+[Pinned Hugo][].
 
 To update this version, from the repo root:
 
@@ -185,9 +184,8 @@ To update this version, from the repo root:
    notes. Wait until the release is at least `min-release-age` days old
    (`.npmrc`): the hold on npm packages, kept by hand for Hugo. A fix that can't
    wait is the exception.
-2. Set the dependency's ref to the tag of that version, `v`_`X.Y.Z`_, and update
-   `package-lock.json` to match.
-3. Run `npm run install:safe`.
+2. Set `config.hugo_version`.
+3. Run `npm run install:hugo`.
 
 Nothing automates this bump, by design: a new Hugo version takes a maintainer's
 review.
