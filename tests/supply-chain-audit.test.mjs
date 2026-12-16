@@ -9,9 +9,8 @@
 // Boundary: the audit runs inside the npm toolchain it audits (npm-run
 // PATH, script-shell, node itself), so a malicious package already in the
 // lock could subvert this very run. That adversary passed a bump review to
-// get there, and cooldown if it came from the registry: bump vetting and
-// review are the boundary, and these checks are tamper-evident drift
-// detection, not a sandbox.
+// get there: bump vetting and review are the boundary, and these checks are
+// tamper-evident drift detection, not a sandbox.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -42,12 +41,6 @@ const rootManifest = readJSON('package.json');
 // to its package name and canonical lock link.
 const workspaceDirs = new Set(rootManifest.workspaces ?? []);
 
-// Git deps allowed to bypass the npm registry: lock key -> reviewed
-// owner/repo.
-const gitDependencyRepos = {
-  'node_modules/@docsy/hugo-gh-installer': 'docsy/hugo-gh-installer',
-};
-
 // Known-poisoned package@version pairs from the 2026-08 npm-worm campaign
 // (Datadog Security Labs). A denylist only ever samples: the structural
 // checks (registry + integrity, allowlists) are the load-bearing part.
@@ -77,7 +70,7 @@ const envLeavesInstallConfigUntouched = (key) => {
   return !normalized.startsWith('NPM_CONFIG_') && normalized !== 'NODE_OPTIONS';
 };
 
-test('locks: every package is registry+integrity, workspace-local, or an allowlisted git pin', () => {
+test('locks: every package is registry+integrity or workspace-local', () => {
   let registryPackages = 0;
   for (const [lockPath, lock] of Object.entries(locks)) {
     for (const [key, pkg] of lockEntries(lock)) {
@@ -93,14 +86,6 @@ test('locks: every package is registry+integrity, workspace-local, or an allowli
             key ===
               `node_modules/${readJSON(`${pkg.resolved}/package.json`).name}`,
           `${id} is a workspace member's canonical link`,
-        );
-      } else if (key in gitDependencyRepos) {
-        assert.match(
-          pkg.resolved ?? '',
-          new RegExp(
-            `^git\\+ssh://git@github\\.com/${gitDependencyRepos[key]}\\.git#[0-9a-f]{40}$`,
-          ),
-          `${id} is commit-pinned to its reviewed repo`,
         );
       } else {
         assert.match(
@@ -278,7 +263,7 @@ test('locks and manifests: install scripts stay inventoried and denied', () => {
 // A git-spec denylist would miss npm's other non-registry forms (owner/repo
 // shorthand, URLs, aliases): require the registry semver shape instead, so
 // unknown bypass classes fail closed.
-test('manifests: every dependency spec is a registry semver range, or names a reviewed git repo', () => {
+test('manifests: every dependency spec is a registry semver range', () => {
   let specs = 0;
   for (const relPath of [
     'package.json',
@@ -291,15 +276,6 @@ test('manifests: every dependency spec is a registry semver range, or names a re
       ...Object.entries(devDependencies),
     ]) {
       specs += 1;
-      const gitRepo = gitDependencyRepos[`node_modules/${name}`];
-      if (gitRepo) {
-        assert.match(
-          spec,
-          new RegExp(`^github:${gitRepo}#`),
-          `${relPath} ${name} names its reviewed repo`,
-        );
-        continue;
-      }
       assert.match(
         spec,
         /^[~^]?\d/,

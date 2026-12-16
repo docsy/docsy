@@ -289,14 +289,26 @@ Dependabot security updates; a duplicate PR is accepted. Renovate's alert PRs:
   for a fix younger than `min-release-age` (`.npmrc`) fails with `ETARGET` until
   the release ages.
 
-For a fix that can't wait, set `NPM_CONFIG_MIN_RELEASE_AGE` to the fix's age in
-whole days on the command that bumps the dependency. A lower value over-relaxes:
-the override applies to everything that command resolves. For example, for a
-three-day-old Bootstrap release:
+For a fix that can't wait, exempt its package from npm's cooldown on the command
+that bumps the dependency. For example:
 
-```sh
-NPM_CONFIG_MIN_RELEASE_AGE=3 npm run update:theme-dep -- bootstrap X.Y.Z
-```
+- For a theme dependency, such as Bootstrap:
+
+  ```sh
+  npm_config_min_release_age_exclude=bootstrap npm run update:theme-dep -- bootstrap X.Y.Z
+  ```
+
+- For a dependency in the root `package.json`, such as
+  `@docsy/hugo-gh-installer`, set its version there, then update the lockfile:
+
+  ```sh
+  npm_config_min_release_age_exclude=@docsy/hugo-gh-installer npm install --package-lock-only --ignore-scripts
+  ```
+
+The package's own dependencies stay under the cooldown. If one of them is too
+young as well, set `npm_config_min_release_age` instead, to the age in whole
+days of the youngest release that you need. A lower value over-relaxes: the
+override applies to everything that command resolves.
 
 ### GitHub Actions updates
 
