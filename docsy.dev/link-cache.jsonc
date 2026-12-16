@@ -3761,6 +3761,11 @@
     "when": "2026-12-03T02:39:11Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/module/#settings": {
+    "result": 200,
+    "when": "2026-12-16T15:10:13Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/module/#top-level-settings": {
     "result": 200,
     "when": "2026-12-03T02:39:08Z",
