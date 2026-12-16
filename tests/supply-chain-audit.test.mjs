@@ -41,10 +41,6 @@ const rootManifest = readJSON('package.json');
 // to its package name and canonical lock link.
 const workspaceDirs = new Set(rootManifest.workspaces ?? []);
 
-// Git deps allowed to bypass the npm registry: lock key -> reviewed
-// owner/repo.
-const gitDependencyRepos = {};
-
 // Known-poisoned package@version pairs from the 2026-08 npm-worm campaign
 // (Datadog Security Labs). A denylist only ever samples: the structural
 // checks (registry + integrity, allowlists) are the load-bearing part.
@@ -74,7 +70,7 @@ const envLeavesInstallConfigUntouched = (key) => {
   return !normalized.startsWith('NPM_CONFIG_') && normalized !== 'NODE_OPTIONS';
 };
 
-test('locks: every package is registry+integrity, workspace-local, or an allowlisted git pin', () => {
+test('locks: every package is registry+integrity or workspace-local', () => {
   let registryPackages = 0;
   for (const [lockPath, lock] of Object.entries(locks)) {
     for (const [key, pkg] of lockEntries(lock)) {
@@ -90,14 +86,6 @@ test('locks: every package is registry+integrity, workspace-local, or an allowli
             key ===
               `node_modules/${readJSON(`${pkg.resolved}/package.json`).name}`,
           `${id} is a workspace member's canonical link`,
-        );
-      } else if (key in gitDependencyRepos) {
-        assert.match(
-          pkg.resolved ?? '',
-          new RegExp(
-            `^git\\+ssh://git@github\\.com/${gitDependencyRepos[key]}\\.git#[0-9a-f]{40}$`,
-          ),
-          `${id} is commit-pinned to its reviewed repo`,
         );
       } else {
         assert.match(
