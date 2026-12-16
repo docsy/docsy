@@ -297,9 +297,9 @@ npm_config_min_release_age_exclude=bootstrap npm run update:theme-dep -- bootstr
 ```
 
 The package's own dependencies stay under the cooldown. If one of them is too
-young as well, set `npm_config_min_release_age` instead, to the age in whole days
-of the youngest release that you need. A lower value over-relaxes: the override
-applies to everything that command resolves.
+young as well, set `npm_config_min_release_age` instead, to the age in whole
+days of the youngest release that you need. A lower value over-relaxes: the
+override applies to everything that command resolves.
 
 ### GitHub Actions updates
 
