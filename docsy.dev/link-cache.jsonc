@@ -824,11 +824,6 @@
     "when": "2026-12-14T04:31:40Z",
     "via": "lychee",
   },
-  "https://github.com/docsy/docsy/blob/main/.hvm": {
-    "result": 200,
-    "when": "2026-12-08T16:28:06Z",
-    "via": "lychee",
-  },
   "https://github.com/docsy/docsy/blob/main/LICENSE": {
     "result": 200,
     "when": "2026-12-07T04:27:00Z",
@@ -3186,6 +3181,11 @@
     "when": "2026-12-03T02:39:15Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/hugo-gh-installer": {
+    "result": 200,
+    "when": "2026-12-14T15:38:37Z",
+    "via": "lychee",
+  },
   "https://github.com/emckean": {
     "result": 200,
     "when": "2026-12-03T02:39:13Z",
@@ -3754,6 +3754,11 @@
   "https://gohugo.io/configuration/module/#files": {
     "result": 200,
     "when": "2026-12-03T02:39:11Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/configuration/module/#settings": {
+    "result": 200,
+    "when": "2026-12-16T15:10:13Z",
     "via": "lychee",
   },
   "https://gohugo.io/configuration/module/#top-level-settings": {

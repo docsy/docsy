@@ -72,7 +72,7 @@ release-pinned start, use option 1.
 > [!NOTE]
 >
 > Depending on your environment you may need to tweak the
-> [module top-level settings](https://gohugo.io/configuration/module/#top-level-settings)
+> [module top-level settings](https://gohugo.io/configuration/module/#settings)
 > in your `hugo.yaml` slightly, for example by adding a proxy to use when
 > downloading remote modules.
 

@@ -12,9 +12,8 @@ description: >
 > For the [example site](example-site-as-template/) and the Docsy repo, install
 > [Git](#install-git-vcs-client) and [Node.js](#install-nodejs). For the example
 > site, also install [Go](#install-go-language). Both projects provide Dart Sass
-> and normally provide Hugo. If the Docsy repo has no download for your
-> platform, install the [pinned Hugo][] first. On Windows, also ensure that Bash
-> is on your `PATH`: the npm scripts run under Bash, which ships with
+> and Hugo. On Windows, also ensure that Bash is on your `PATH`: the npm scripts
+> run under Bash, which ships with
 > [Git for Windows](https://gitforwindows.org/).
 
 ## Install Hugo
@@ -149,7 +148,6 @@ site
 [hvm]: https://github.com/jmooring/hvm
 [node-lts]: https://nodejs.org/en/about/releases/
 [npm scripts]: https://docs.npmjs.com/cli/v11/using-npm/scripts
-[Pinned Hugo]: /project/build/hugo/
 [nvm]: https://github.com/nvm-sh/nvm/blob/master/README.md#installing-and-updating
 [postcss]: https://www.npmjs.com/package/postcss
 [rtl]: /docs/language/#right-to-left-languages

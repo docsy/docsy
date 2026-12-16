@@ -46,7 +46,7 @@ const declarations = {
 const readJSON = (relPath) =>
   JSON.parse(fs.readFileSync(path.join(repoRoot, relPath), 'utf8'));
 
-const pin = () => extract('.hvm', /^v(\d+\.\d+\.\d+)/, 'the Hugo pin');
+const getConfigHugoVers = () => readJSON('package.json').config.hugo;
 
 function assertInSync(entries, what) {
   const values = Object.entries(entries).map(([file, get]) => {
@@ -100,7 +100,7 @@ test('docsy.dev module Hugo minimum aliases the params anchor', () => {
 
 test('Hugo minimum is at most the officially supported version', () => {
   const minimum = declarations['theme/hugo.yaml']();
-  const supported = pin();
+  const supported = getConfigHugoVers();
   const toParts = (v) => v.split('.').map(Number);
   const cmp = toParts(minimum)
     .map((n, i) => n - toParts(supported)[i])
@@ -134,7 +134,7 @@ const scriptPin = (get) => () => {
 // Post version params, each mapped to its live declaration.
 const liveVersions = {
   hugoMinVers: declarations['theme/hugo.yaml'],
-  hugoSupportedVers: pin,
+  hugoSupportedVers: getConfigHugoVers,
   sassEmbeddedVers: () =>
     readJSON('package.json').devDependencies['sass-embedded'],
   katexVers: scriptPin((p) => p.katex?.version),

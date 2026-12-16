@@ -319,6 +319,5 @@ language site only. Taxonomy config parameters can be adjusted per language.
   https://gohugo.io/configuration/introduction/#configuration-file
 [enabled by default]:
   https://gohugo.io/content-management/taxonomies/#default-destinations
-[multilingual sites]:
-  https://gohugo.io/configuration/params/#multilingual-projects
+[multilingual sites]: /docs/language/
 [taxonomies]: https://gohugo.io/content-management/taxonomies/

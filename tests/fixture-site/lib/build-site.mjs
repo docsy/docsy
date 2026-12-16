@@ -22,7 +22,20 @@ export const repoRoot = path.resolve(
   '../../..',
 );
 const FIXTURE_SITE_TMP = path.join(repoRoot, 'tmp', 'fixture-site');
-export const hugoCli = path.join(repoRoot, 'hugo', 'run-pinned.mjs');
+
+// Runs the repo's `hugo` script on the site in the folder `source`. npm runs a
+// script in its package's own folder, so Hugo's --source flag names the site.
+export const npmRunHugo = (source, args, env) =>
+  spawnSync(
+    'npm',
+    ['run', '--silent', 'hugo', '--', '--source', source, ...args],
+    {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      env,
+      shell: process.platform === 'win32',
+    },
+  );
 
 // Fixture sites pin their own config; inherited HUGO_* env (HUGO_THEME
 // from worktree checkouts, HUGO_PARAMS_* from a maintainer shell or a
@@ -76,13 +89,7 @@ export function buildSite(
     path.join(repoRoot, 'node_modules'),
     path.join(site, 'node_modules'),
   );
-  // Run the pinned Hugo through Node: no registry fallback or
-  // platform-specific npm shim.
-  const r = spawnSync(process.execPath, [hugoCli, ...args], {
-    cwd: site,
-    encoding: 'utf8',
-    env: { ...hugoEnv(), ...env },
-  });
+  const r = npmRunHugo(site, args, { ...hugoEnv(), ...env });
   return {
     ...r,
     site,
