@@ -8,10 +8,9 @@
 //
 // Boundary: the audit runs inside the npm toolchain it audits (npm-run
 // PATH, script-shell, node itself), so a malicious package already in the
-// lock could subvert this very run. That adversary passed a bump review to
-// get there, and cooldown if it came from the registry: bump vetting and
-// review are the boundary, and these checks are tamper-evident drift
-// detection, not a sandbox.
+// lock could subvert this very run. That adversary passed cooldown and a
+// bump review to get there: bump vetting and review are the boundary, and
+// these checks are tamper-evident drift detection, not a sandbox.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -44,9 +43,7 @@ const workspaceDirs = new Set(rootManifest.workspaces ?? []);
 
 // Git deps allowed to bypass the npm registry: lock key -> reviewed
 // owner/repo.
-const gitDependencyRepos = {
-  'node_modules/@docsy/hugo-gh-installer': 'docsy/hugo-gh-installer',
-};
+const gitDependencyRepos = {};
 
 // Known-poisoned package@version pairs from the 2026-08 npm-worm campaign
 // (Datadog Security Labs). A denylist only ever samples: the structural
@@ -278,7 +275,7 @@ test('locks and manifests: install scripts stay inventoried and denied', () => {
 // A git-spec denylist would miss npm's other non-registry forms (owner/repo
 // shorthand, URLs, aliases): require the registry semver shape instead, so
 // unknown bypass classes fail closed.
-test('manifests: every dependency spec is a registry semver range, or names a reviewed git repo', () => {
+test('manifests: every dependency spec is a registry semver range', () => {
   let specs = 0;
   for (const relPath of [
     'package.json',
@@ -291,15 +288,6 @@ test('manifests: every dependency spec is a registry semver range, or names a re
       ...Object.entries(devDependencies),
     ]) {
       specs += 1;
-      const gitRepo = gitDependencyRepos[`node_modules/${name}`];
-      if (gitRepo) {
-        assert.match(
-          spec,
-          new RegExp(`^github:${gitRepo}#`),
-          `${relPath} ${name} names its reviewed repo`,
-        );
-        continue;
-      }
       assert.match(
         spec,
         /^[~^]?\d/,
