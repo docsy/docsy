@@ -8,9 +8,9 @@
 //
 // Boundary: the audit runs inside the npm toolchain it audits (npm-run
 // PATH, script-shell, node itself), so a malicious package already in the
-// lock could subvert this very run. That adversary passed cooldown and a
-// bump review to get there: bump vetting and review are the boundary, and
-// these checks are tamper-evident drift detection, not a sandbox.
+// lock could subvert this very run. That adversary passed a bump review to
+// get there: bump vetting and review are the boundary, and these checks are
+// tamper-evident drift detection, not a sandbox.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
