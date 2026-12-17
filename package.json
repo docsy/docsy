@@ -105,7 +105,7 @@
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0",
     "prettier": "3.10.2",
-    "puppeteer": "25.19.0",
+    "puppeteer": "26.1.0",
     "sass-embedded": "1.109.0",
     "yaml": "2.9.1"
   },
