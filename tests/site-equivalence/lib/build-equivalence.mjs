@@ -56,6 +56,8 @@ function inventory(dir) {
         .digest('hex'),
     );
   }
+  // Two sites that failed to publish would otherwise compare as identical.
+  assert.ok(hashes.has('index.html'), `${dir} has an index.html`);
   return hashes;
 }
 
@@ -96,12 +98,19 @@ function build(theme, chrome, dest, clock) {
     ),
     `build into ${dest} mounts the theme ${theme}`,
   );
-  const { stdout, stderr } = hugo(
+  const { status, stdout, stderr } = hugo(
     'build:production',
     ...['--destination', dest],
     ...['--clock', clock],
   );
-  writeFileSync(`${dest}.log`, stdout + stderr);
+  const log = stdout + stderr;
+  writeFileSync(`${dest}.log`, log);
+  assert.equal(status, 0, `${dest}.log: build exits with 0`);
+  assert.doesNotMatch(
+    log,
+    /^(WARN|ERROR)/m,
+    `${dest}.log: build is free of WARN and ERROR`,
+  );
 }
 
 // Builds docsy.dev under the `base` and `head` themes into `out`, and returns
