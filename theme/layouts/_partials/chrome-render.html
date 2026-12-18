@@ -14,7 +14,7 @@ Navbar/footer donor: https://www.docsy.dev/project/design/root-page/
 {{ $render := true -}}
 {{ if eq ($p.Param "td.chrome") "shared" -}}
   {{ if eq .region "sidebar" -}}
-    {{ $navRoot := cond (and (ne $p.Params.toc_root true) (eq $p.Site.Home.Type "docs")) $p.Site.Home $p.FirstSection -}}
+    {{ $navRoot := (partial "sidebar-args.html" $p).navRoot -}}
     {{ $render = and $navRoot (eq $p.RelPermalink $navRoot.RelPermalink) -}}
   {{ else -}}
     {{/* The current render is tested by elimination over the alternatives, not

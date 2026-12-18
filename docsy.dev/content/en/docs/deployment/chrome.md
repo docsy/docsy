@@ -45,9 +45,10 @@ pages' chrome. The donors:
 
 - **Navbar and footer**: each language's **[root page][]** (the home page, or
   the `docs` section page on a doc-rooted site).
-- **Left-nav**: the page's first section, that is, the docs section page; on a
-  site whose home page has `type: docs` (the pre-0.15 shape), the home page,
-  unless the page sets `toc_root: true`.
+- **Left-nav**: the page's first section, that is, the docs section page. On a
+  site whose home page has `type: docs`, the home page is the donor of the pages
+  in its `docs`-typed sections and of its `docs`-typed root-level pages, unless
+  the page sets `toc_root: true`.
 
 ## What `shared` mode keeps reachable
 
