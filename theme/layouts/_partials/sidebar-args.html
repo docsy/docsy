@@ -1,10 +1,10 @@
 {{/* Resolves the sidebar root and builds the args dict consumed by
 sidebar-tree.html, so the root-resolution logic lives in one place. Returns a
 dict: context, cacheSidebar, sidebarRoot, sidebarRootID, navRoot, scoped.
-"navRoot" is the home for a page in the docs corpus, else the page's first
-section; it is shared mode's donor. "scoped" is true when sidebar_root_for
-narrows the nav from there to a subtree, "sidebarRoot", which shared mode uses
-to re-root the donor tree client-side. */ -}}
+"navRoot" is the home for a documentation page of a doc-rooted site, else the
+page's first section; it is shared mode's donor. "scoped" is true when
+sidebar_root_for narrows the nav from there to a subtree, "sidebarRoot", which
+shared mode uses to re-root the donor tree client-side. */ -}}
 {{ $sidebarCacheLimit := .Site.Params.ui.sidebar_cache_limit | default 2000 -}}
 {{ $cacheSidebar := ge (len .Site.Pages) $sidebarCacheLimit -}}
 
@@ -16,7 +16,7 @@ fetch. */ -}}
 {{ end -}}
 
 {{/* Determine sidebar root and ID (if enabled) */ -}}
-{{ $navRoot := cond (and (ne .Params.toc_root true) (partial "td/in-docs-corpus.html" .)) .Site.Home .FirstSection -}}
+{{ $navRoot := cond (and (ne .Params.toc_root true) (partial "td/in-rooted-docs.html" .)) .Site.Home .FirstSection -}}
 {{ $sidebarRoot := $navRoot -}}
 {{ $scoped := false -}}
 {{ if .Site.Params.ui.sidebar_root_enabled -}}

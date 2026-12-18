@@ -1,6 +1,6 @@
-// Tests for the left-nav root on a site whose home page is of type docs
-// (_partials/sidebar-args.html): a page of the documentation corpus
-// (_partials/td/in-docs-corpus.html) roots at the home, any other page at its
+// Tests for the left-nav root on a doc-rooted site
+// (_partials/sidebar-args.html): a documentation page
+// (_partials/td/in-rooted-docs.html) roots at the home, any other page at its
 // own top-level section, in both chrome build modes.
 
 import { test } from 'node:test';
@@ -73,7 +73,7 @@ const outputOf = (r) => (url) => r.publicFile(`${url.slice(1)}index.html`);
 // to its tree's links, both by URL and the same in each chrome mode.
 function testNavRoots(name, site, { roots, trees }) {
   for (const [mode, env] of Object.entries(modes)) {
-    test(`fixture ${name}, ${mode} mode: a corpus page roots its left nav at the home, any other at its section`, () => {
+    test(`fixture ${name}, ${mode} mode: a documentation page roots its left nav at the home, any other at its section`, () => {
       const page = outputOf(
         buildCleanSite(`nav-root-${name}-${mode}`, { ...site, env }),
       );
@@ -142,18 +142,18 @@ testNavRoots('B', fixtureB, {
   },
 });
 
-test('fixture A: corpus membership is the home, its docs-typed sections and its docs-typed root-level pages', () => {
+test('fixture A: documentation is the home, its docs-typed sections and its docs-typed root-level pages', () => {
   const r = buildCleanSite('nav-root-membership', {
     files: {
       ...fixtureA,
       'layouts/_partials/hooks/head-end.html':
-        '<meta name="in-docs-corpus" content="{{ partial "td/in-docs-corpus.html" . }}">\n',
+        '<meta name="in-rooted-docs" content="{{ partial "td/in-rooted-docs.html" . }}">\n',
     },
   });
-  const inCorpus = (rel) =>
+  const inRootedDocs = (rel) =>
     r
       .publicFile(rel)
-      .match(/<meta name="in-docs-corpus" content="(\w+)">/)?.[1];
+      .match(/<meta name="in-rooted-docs" content="(\w+)">/)?.[1];
   for (const rel of [
     'index.html',
     'get-started/index.html',
@@ -161,7 +161,7 @@ test('fixture A: corpus membership is the home, its docs-typed sections and its 
     'concepts/model/index.html',
     'faq/index.html',
   ]) {
-    assert.equal(inCorpus(rel), 'true', `${rel} is in the corpus`);
+    assert.equal(inRootedDocs(rel), 'true', `${rel} is documentation`);
   }
   for (const rel of [
     'blog/index.html',
@@ -174,7 +174,7 @@ test('fixture A: corpus membership is the home, its docs-typed sections and its 
     'tags/setup/index.html',
     '404.html',
   ]) {
-    assert.equal(inCorpus(rel), 'false', `${rel} is outside the corpus`);
+    assert.equal(inRootedDocs(rel), 'false', `${rel} is not documentation`);
   }
 });
 
@@ -182,7 +182,7 @@ test('fixture A: corpus membership is the home, its docs-typed sections and its 
 // drop the docs child and warn of a truncated entry.
 // FIXME: build with buildCleanSite once #2898 is fixed; until then each
 // childless entry logs a truncation warning of its own.
-test('corpus filter applies before sidebar_menu_truncate', () => {
+test('home tree is filtered to documentation before sidebar_menu_truncate', () => {
   const r = buildSite('nav-root-truncate', {
     files: {
       'content/_index.md': fixtureA['content/_index.md'],

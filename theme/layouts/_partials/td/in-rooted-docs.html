@@ -1,0 +1,13 @@
+{{/*
+Reports whether a page is documentation of a [doc-rooted site][]: the home page,
+its docs-typed sections with their subtrees, and its docs-typed root-level
+pages. False for every page of any other site.
+
+@context {page}
+@returns {bool}
+
+[doc-rooted site]: https://www.docsy.dev/docs/content/adding-content/#doc-rooted-sites
+*/ -}}
+
+{{ $topLevel := cond .FirstSection.IsHome . .FirstSection -}}
+{{ return and (eq .Site.Home.Type "docs") (eq $topLevel.Type "docs") -}}
