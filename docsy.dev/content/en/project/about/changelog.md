@@ -176,7 +176,8 @@ history since 0.18.1][].
 
 **Other changes**:
 
-- ...
+- Fixed a false warning that sidebar entries were truncated, with a huge count,
+  when `sidebar_menu_truncate` is set in YAML config on Hugo 0.152+ ([#2898][]).
 
 [**Experimental**](#experimental):
 
@@ -186,6 +187,7 @@ history since 0.18.1][].
 
 - ...
 
+[#2898]: https://github.com/docsy/docsy/issues/2898
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
