@@ -47,6 +47,26 @@ test('a section lists a child page with build.list: local', () => {
   );
 });
 
+// FIXME: throwaway. Shows docsy/docsy#2449 fixed; remove once the issue's
+// reporter confirms.
+test('a section made by a content adapter lists its own pages only', () => {
+  const site = buildCleanSite('section-index-content-adapter', {
+    files: {
+      'content/docs/_index.md': page('Docs'),
+      'content/docs/_content.gotmpl':
+        '{{ $.AddPage (dict "path" "a" "kind" "section" "title" "A") }}\n' +
+        '{{ $.AddPage (dict "path" "a/one" "title" "One") }}\n' +
+        '{{ $.AddPage (dict "path" "b" "kind" "section" "title" "B") }}\n' +
+        '{{ $.AddPage (dict "path" "b/two" "title" "Two") }}\n',
+    },
+  });
+  assert.deepEqual(
+    listed(site, 'docs/a/index.html'),
+    ['/docs/a/one/'],
+    'section a lists its own page alone',
+  );
+});
+
 test('a home layout that calls the partial lists top-level sections', () => {
   const site = buildCleanSite('section-index-home-layout', {
     files: {
