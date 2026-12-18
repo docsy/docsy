@@ -1,13 +1,6 @@
 <div class="section-index">
     {{ $page := .Page -}}
-    {{ $pages := (where .Site.Pages "Section" .Section).ByWeight -}}
-    {{ $pages = (where $pages "Type" "!=" "search") }}
-    {{ $pages = (where $pages ".Params.hide_summary" "!=" true) -}}
-    {{ $pages = (where $pages ".Parent" "!=" nil) -}}
-    {{ $pages = (where $pages ".Parent.File" "!=" nil) -}}
-    {{ if $page.File -}}
-        {{ $pages = (where $pages "Parent.File.UniqueID" "==" $page.File.UniqueID) -}}
-    {{ end -}}
+    {{ $pages := where $page.Pages ".Params.hide_summary" "!=" true }}
     {{ if or $page.Params.no_list (eq (len $pages) 0) -}}
     {{/* If no_list is true or we don't have subpages we don't show a list of subpages */}}
     {{ else if $page.Params.simple_list -}}
