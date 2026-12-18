@@ -17,6 +17,27 @@ import { hugoEnv, repoRoot } from '../../fixture-site/lib/build-site.mjs';
 
 const site = path.join(repoRoot, 'docsy.dev');
 
+// The only differences that two builds of one site and theme show. Sorting the
+// links within their `url` element keeps a changed language-to-URL pairing
+// visible.
+const nonFindings = [
+  [
+    // Hugo orders a page's hreflang links nondeterministically.
+    /^(en|fr)\/sitemap\.xml$/,
+    (xml) =>
+      xml.replace(/<url>.*?<\/url>/gs, (url) => {
+        const link = /<xhtml:link\b[^>]*\/>/g;
+        const sorted = url.match(link)?.sort();
+        return url.replace(link, () => sorted.shift());
+      }),
+  ],
+  [
+    // The project page's build info bakes in Hugo's clock, to the second.
+    /^(fr\/)?(_print\/)?project\/index\.(html|md)$/,
+    (page) => page.replace(/new Date\("[^"]*"\)/g, 'new Date("")'),
+  ],
+];
+
 function inventory(dir) {
   const hashes = new Map();
   for (const entry of readdirSync(dir, {
@@ -24,10 +45,14 @@ function inventory(dir) {
     withFileTypes: true,
   })) {
     if (!entry.isFile()) continue;
-    const file = path.join(entry.parentPath, entry.name);
+    const file = path.relative(dir, path.join(entry.parentPath, entry.name));
+    const data = readFileSync(path.join(dir, file));
+    const normalize = nonFindings.find(([files]) => files.test(file))?.[1];
     hashes.set(
-      path.relative(dir, file),
-      createHash('sha256').update(readFileSync(file)).digest('hex'),
+      file,
+      createHash('sha256')
+        .update(normalize ? normalize(data.toString()) : data)
+        .digest('hex'),
     );
   }
   return hashes;
