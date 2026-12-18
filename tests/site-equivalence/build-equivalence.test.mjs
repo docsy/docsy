@@ -26,6 +26,7 @@ function themeWith404(name, main) {
 function publishedSite(name, files) {
   const dir = path.join(tmp, 'sites', name);
   rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
   for (const [file, content] of Object.entries(files)) {
     mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
     writeFileSync(path.join(dir, file), content);
@@ -78,3 +79,34 @@ test('theme-only mutation: exactly the pages it touches differ', () => {
     '404 pages differ in both chrome modes, nothing else',
   );
 });
+
+// The failure goes into both themes: the two sites then match, and only a
+// gate on the builds themselves can fail the check.
+for (const [failure, template, gate] of [
+  ['exits non-zero', '{{ errorf "injected" }}', /exits with 0/],
+  ['logs a WARN', '{{ warnf "injected" }}', /free of WARN and ERROR/],
+]) {
+  test(`injected failure: a build that ${failure} fails the check`, () => {
+    const name = failure.replaceAll(' ', '-');
+    const broken = themeWith404(name, template);
+    assert.throws(
+      () =>
+        compareThemes({
+          base: broken,
+          head: broken,
+          out: path.join(tmp, name, 'out'),
+        }),
+      gate,
+    );
+  });
+}
+
+for (const [shape, files] of [
+  ['empty', {}],
+  ['homeless', { '404.html': '' }],
+]) {
+  test(`injected failure: ${shape} sites fail the comparison`, () => {
+    const site = publishedSite(shape, files);
+    assert.throws(() => differingFiles(site, site), /has an index\.html/);
+  });
+}
