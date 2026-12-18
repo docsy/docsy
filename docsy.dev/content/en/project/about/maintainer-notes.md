@@ -352,17 +352,41 @@ something to merge.
 
 From the repo root:
 
-| Script         | Role                                                                                           |
-| -------------- | ---------------------------------------------------------------------------------------------- |
-| `test:repo`    | Fast, offline repo checks. For details, see [`package.json`][package.json]                     |
-| `test:smoke`   | Builds minimal test sites from the theme package and from GitHub; see [test:smoke](#testsmoke) |
-| `test:website` | Full docsy.dev checks: format, links, hugo-build, alt-site, md-output, and favicon tests       |
+| Script                   | Role                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `test:build-equivalence` | Builds docsy.dev with two versions of the theme and compares what they publish; see [test:build-equivalence](#testbuild-equivalence) |
+| `test:repo`              | Fast, offline repo checks. For details, see [`package.json`][package.json]                                                           |
+| `test:smoke`             | Builds minimal test sites from the theme package and from GitHub; see [test:smoke](#testsmoke)                                       |
+| `test:website`           | Full docsy.dev checks: format, links, hugo-build, alt-site, md-output, and favicon tests                                             |
 
 Notes:
 
-- All but `test:smoke` run in CI.
+- All but `test:build-equivalence` and `test:smoke` run in CI.
 - To run one `test:repo` suite alone, pass its file(s) to `node --test`, e.g.
   `node --test tests/supply-chain-audit.test.mjs`.
+
+### test:build-equivalence
+
+Run `test:build-equivalence` locally on a PR that changes the theme and is meant
+to leave what an ordinary site publishes as it is. _`REF`_ is the PR's base,
+`upstream/main` for example:
+
+```sh
+npm run test:build-equivalence -- --base REF
+```
+
+- Builds docsy.dev in the production environment, in both [chrome modes][],
+  under two themes: the one at the merge base of _`REF`_ and `HEAD`, and the
+  checkout's, uncommitted changes included. The checkout's theme is built with
+  the dependencies it has installed: when its lock has changed, run
+  `npm run install:theme-deps` first.
+- Fails when any published file differs, and names the files. It ignores the two
+  differences that two builds of one theme show: the order of a sitemap's
+  `hreflang` links, and the build time on the project page.
+- Fails when a build exits non-zero, logs a `WARN` or an `ERROR`, or publishes
+  no home page.
+- Blind to site content: both builds take the checkout's site.
+- Leaves the builds and their logs under `tmp/build-equivalence/`.
 
 ### test:smoke
 
@@ -1199,6 +1223,7 @@ To test a Docsy branch or release from a consumer site, for each site:
 [branch model]: /project/build/git-repo/#branch-model
 [breaking change]: /project/about/changelog/#breaking-change
 [changelog]: /project/about/changelog/
+[chrome modes]: /docs/deployment/chrome/
 [contributing]: /docs/contributing/
 [deploy/prod]: <{{% param github_repo %}}/tree/deploy/prod>
 [doc-rooted]: <{{% param github_repo %}}/tree/doc-rooted>
