@@ -62,19 +62,20 @@ function inventory(dir) {
 }
 
 // The files that differ between two published sites, or that only one has.
-export function differingFiles(a, b) {
+function differingFiles(a, b) {
   const [inA, inB] = [a, b].map(inventory);
   return [...new Set([...inA.keys(), ...inB.keys()])]
     .filter((file) => inA.get(file) !== inB.get(file))
     .sort();
 }
 
-function build(theme, chrome, dest, clock) {
+function build(theme, chrome, dest) {
   rmSync(dest, { recursive: true, force: true });
   mkdirSync(dest, { recursive: true });
-  // The site's scripts name their own themesDir, and a `wt` shell exports
-  // HUGO_THEME: bind the theme last on the command line and in a clean
-  // environment, then check what Hugo resolved.
+  // The theme is bound in an environment cleared of HUGO_*, since a `wt` shell
+  // exports HUGO_THEME, and by a `--themesDir` that goes last, after the one
+  // the site's build script names. The assertion covers the first binding
+  // only: `hugo config mounts` runs without the build script's flags.
   const hugo = (script, ...args) =>
     spawnSync(
       'npm',
@@ -96,12 +97,11 @@ function build(theme, chrome, dest, clock) {
     hugo('hugo', 'config', 'mounts').stdout.includes(
       `"dir": ${JSON.stringify(theme + path.sep)}`,
     ),
-    `build into ${dest} mounts the theme ${theme}`,
+    `${dest}: Hugo mounts the theme ${theme}`,
   );
   const { status, stdout, stderr } = hugo(
     'build:production',
     ...['--destination', dest],
-    ...['--clock', clock],
   );
   const log = stdout + stderr;
   writeFileSync(`${dest}.log`, log);
@@ -116,14 +116,11 @@ function build(theme, chrome, dest, clock) {
 // Builds docsy.dev under the `base` and `head` themes into `out`, and returns
 // the differing files per chrome mode.
 export function compareThemes({ base, head, out }) {
-  // One clock for every build, set on the minute: Hugo's clock ticks from it,
-  // and the project page prints it to the minute.
-  const clock = new Date().toISOString().slice(0, 17) + '00Z';
   const differing = {};
   for (const chrome of ['full', 'shared']) {
     const sites = Object.entries({ base, head }).map(([side, theme]) => {
       const dest = path.join(out, chrome, side);
-      build(theme, chrome, dest, clock);
+      build(theme, chrome, dest);
       return dest;
     });
     differing[chrome] = differingFiles(...sites);

@@ -386,9 +386,6 @@ npm run test:build-equivalence -- --base REF
 - Blind to site content: both builds take the checkout's site.
 - Leaves the builds and their logs under `tmp/build-equivalence/`.
 
-After changing the check, run its own tests, `test:build-equivalence:proofs`:
-they show that it reports a theme-only change and fails on a failed build.
-
 ### test:smoke
 
 Run `test:smoke` locally for `main` or PR-branch validation. Its GitHub-sourced
