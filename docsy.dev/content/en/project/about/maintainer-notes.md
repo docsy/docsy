@@ -377,7 +377,9 @@ npm run test:build-equivalence -- --base REF
 
 - Builds docsy.dev in the production environment, in both [chrome modes][],
   under two themes: the one at the merge base of _`REF`_ and `HEAD`, and the
-  checkout's, uncommitted changes included.
+  checkout's, uncommitted changes included. The checkout's theme is built with
+  the dependencies it has installed: when its lock has changed, run
+  `npm run install:theme-deps` first.
 - Fails when any published file differs, and names the files. It ignores the two
   differences that two builds of one theme show: the order of a sitemap's
   `hreflang` links, and the build time on the project page.
