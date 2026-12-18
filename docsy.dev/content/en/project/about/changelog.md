@@ -176,7 +176,10 @@ history since 0.18.1][].
 
 **Other changes**:
 
-- ...
+- Changed the [section index][ug-section-index] to list exactly a page's direct
+  children. It now also lists `build.list: local` and `type: search` pages, and
+  a home's top-level sections; a section without `_index.md` lists its own
+  children. Set `hide_summary` to leave a page out ([#2969][]).
 
 [**Experimental**](#experimental):
 
@@ -186,9 +189,11 @@ history since 0.18.1][].
 
 - ...
 
+[#2969]: https://github.com/docsy/docsy/pull/2969
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
+[ug-section-index]: /docs/content/adding-content/#docs-section-landing-pages
 
 ## v0.18.1 {#v0.18.1}
 
