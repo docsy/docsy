@@ -74,6 +74,7 @@
     "set:version:example:git-info": "npm run set:version:example -- --version \"$(scripts/get-build-id.sh)\"",
     "set:version:example": "cd ../docsy-example && node ../docsy/scripts/set-package-version/index.mjs",
     "set:version": "npm run -s _spv --",
+    "test:build-equivalence": "node tests/site-equivalence/build-equivalence.mjs",
     "test:build-equivalence:proofs": "node --test 'tests/site-equivalence/*.test.mjs'",
     "test:full": "npm run _test:full:pre && npm run check && npm run test:website && npm run _test:full:common",
     "test:lychee": "node --test 'tests/lychee/**/*.test.mjs'",
