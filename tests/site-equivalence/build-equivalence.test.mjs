@@ -4,7 +4,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { repoRoot } from '../fixture-site/lib/build-site.mjs';
 import { compareThemes, differingFiles } from './lib/build-equivalence.mjs';
@@ -15,14 +15,7 @@ const tmp = path.join(repoRoot, 'tmp/build-equivalence-proofs');
 function themeWith404(name, main) {
   const copy = path.join(tmp, name, 'theme');
   rmSync(copy, { recursive: true, force: true });
-  cpSync(theme, copy, {
-    recursive: true,
-    filter: (src) => path.basename(src) !== 'node_modules',
-  });
-  symlinkSync(
-    path.join(theme, 'node_modules'),
-    path.join(copy, 'node_modules'),
-  );
+  cpSync(theme, copy, { recursive: true });
   writeFileSync(
     path.join(copy, 'layouts/404.html'),
     `{{ define "main" }}${main}{{ end }}\n`,

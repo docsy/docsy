@@ -3,6 +3,7 @@
 // compared by content hash. One site against two themes, so it is blind to
 // site content by design.
 
+import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
@@ -66,43 +67,57 @@ export function differingFiles(a, b) {
     .sort();
 }
 
-function build(chrome, dest, clock) {
+function build(theme, chrome, dest, clock) {
   rmSync(dest, { recursive: true, force: true });
   mkdirSync(dest, { recursive: true });
-  const { stdout, stderr } = spawnSync(
-    'npm',
-    [
-      'run',
-      '--silent',
-      'build:production',
-      '--',
-      ...['--themesDir', repoRoot],
-      ...['--destination', dest],
-      ...['--clock', clock],
-    ],
-    {
-      cwd: site,
-      encoding: 'utf8',
-      env: { ...hugoEnv(), HUGO_THEME: 'theme', HUGO_PARAMS_TD_CHROME: chrome },
-    },
+  // The site's scripts name their own themesDir, and a `wt` shell exports
+  // HUGO_THEME: bind the theme last on the command line and in a clean
+  // environment, then check what Hugo resolved.
+  const hugo = (script, ...args) =>
+    spawnSync(
+      'npm',
+      [
+        ...['run', '--silent', script, '--', ...args],
+        ...['--themesDir', path.dirname(theme)],
+      ],
+      {
+        cwd: site,
+        encoding: 'utf8',
+        env: {
+          ...hugoEnv(),
+          HUGO_THEME: path.basename(theme),
+          HUGO_PARAMS_TD_CHROME: chrome,
+        },
+      },
+    );
+  assert.ok(
+    hugo('hugo', 'config', 'mounts').stdout.includes(
+      `"dir": ${JSON.stringify(theme + path.sep)}`,
+    ),
+    `build into ${dest} mounts the theme ${theme}`,
+  );
+  const { stdout, stderr } = hugo(
+    'build:production',
+    ...['--destination', dest],
+    ...['--clock', clock],
   );
   writeFileSync(`${dest}.log`, stdout + stderr);
 }
 
 // Builds docsy.dev under the `base` and `head` themes into `out`, and returns
 // the differing files per chrome mode.
-export function compareThemes({ out }) {
+export function compareThemes({ base, head, out }) {
   // One clock for every build, set on the minute: Hugo's clock ticks from it,
   // and the project page prints it to the minute.
   const clock = new Date().toISOString().slice(0, 17) + '00Z';
   const differing = {};
   for (const chrome of ['full', 'shared']) {
-    const [base, head] = ['base', 'head'].map((side) => {
+    const sites = Object.entries({ base, head }).map(([side, theme]) => {
       const dest = path.join(out, chrome, side);
-      build(chrome, dest, clock);
+      build(theme, chrome, dest, clock);
       return dest;
     });
-    differing[chrome] = differingFiles(base, head);
+    differing[chrome] = differingFiles(...sites);
   }
   return differing;
 }
