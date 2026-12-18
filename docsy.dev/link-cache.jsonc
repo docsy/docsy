@@ -1609,6 +1609,11 @@
     "when": "2026-12-04T15:29:42Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/issues/2449": {
+    "result": 200,
+    "when": "2026-12-18T20:28:10Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/issues/2501": {
     "result": 200,
     "when": "2026-12-03T02:39:16Z",
@@ -1752,6 +1757,11 @@
   "https://github.com/docsy/docsy/issues/2911": {
     "result": 200,
     "when": "2026-12-07T04:27:01Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/issues/2926": {
+    "result": 200,
+    "when": "2026-12-18T20:28:10Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/331": {
