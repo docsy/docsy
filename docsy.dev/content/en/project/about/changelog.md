@@ -183,7 +183,10 @@ history since 0.18.1][].
 
 [**Experimental**](#experimental):
 
-- ...
+- Changed the left nav of a site whose home page has `type: docs`: a
+  documentation page roots at the home page, whose tree lists `docs`-typed
+  sections and root-level pages only; any other page keeps the left nav of its
+  own section ([#2970][]).
 
 **For maintainers**:
 
@@ -191,6 +194,7 @@ history since 0.18.1][].
 
 [#2449]: https://github.com/docsy/docsy/issues/2449
 [#2926]: https://github.com/docsy/docsy/issues/2926
+[#2970]: https://github.com/docsy/docsy/pull/2970
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
