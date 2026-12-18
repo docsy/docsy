@@ -17,10 +17,11 @@ const repoRoot = path.resolve(
 );
 
 // Directories deliberately outside test:repo, each owned by its own suite
-// script: tests/lychee/ needs lychee on PATH; tests/visual/ needs an
-// installed browser.
+// script: tests/lychee/ needs lychee on PATH; tests/site-equivalence/ builds
+// docsy.dev several times; tests/visual/ needs an installed browser.
 const ownSuites = {
   'tests/lychee/': 'test:lychee',
+  'tests/site-equivalence/': 'test:build-equivalence:proofs',
   'tests/visual/': 'test:visual',
 };
 
