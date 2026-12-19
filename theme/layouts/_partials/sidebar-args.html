@@ -1,10 +1,17 @@
-{{/* Resolves the sidebar root and builds the args dict consumed by
-sidebar-tree.html, so the root-resolution logic lives in one place. Returns a
-dict: context, cacheSidebar, sidebarRoot, sidebarRootID, navRoot, scoped.
-"navRoot" is the home for a documentation page of a doc-rooted site, else the
-page's first section; it is shared mode's donor. "scoped" is true when
-sidebar_root_for narrows the nav from there to a subtree, "sidebarRoot", which
-shared mode uses to re-root the donor tree client-side. */ -}}
+{{/* Resolves the sidebar root and builds the args dict.
+
+@returns {dict} A dict with the following keys:
+
+- context: current context
+- cacheSidebar {bool}: whether to cache the sidebar
+- sidebarRoot {Page}: the sidebar root, which shared mode uses to re-root the
+  donor tree client-side.
+- sidebarRootID {string}: the sidebar root's ID
+- navRoot {Page}: the shared mode's donor.
+- scoped {bool}: true when `sidebar_root_for` narrows the nav from there to a subtree
+
+*/ -}}
+
 {{ $sidebarCacheLimit := .Site.Params.ui.sidebar_cache_limit | default 2000 -}}
 {{ $cacheSidebar := ge (len .Site.Pages) $sidebarCacheLimit -}}
 
