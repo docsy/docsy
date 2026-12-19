@@ -1,7 +1,8 @@
 {{/*
 Reports whether a page is documentation of a [doc-rooted site][]: the home page,
 its docs-typed sections with their subtrees, and its docs-typed root-level
-pages. False for every page of any other site.
+pages, less those that set `toc_root: true`. False for every page of any other
+site.
 
 @context {page}
 @returns {bool}
@@ -10,4 +11,4 @@ pages. False for every page of any other site.
 */ -}}
 
 {{ $topLevel := cond .FirstSection.IsHome . .FirstSection -}}
-{{ return and (eq .Site.Home.Type "docs") (eq $topLevel.Type "docs") -}}
+{{ return and (eq .Site.Home.Type "docs") (eq $topLevel.Type "docs") (ne $topLevel.Params.toc_root true) -}}

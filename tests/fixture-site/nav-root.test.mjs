@@ -241,7 +241,7 @@ for (const [mode, env] of Object.entries(modes)) {
     }
   });
 
-  // A section cascades toc_root to its pages.
+  // The section page alone sets toc_root: it need not cascade the key.
   test(`${mode} mode: a toc_root section is its own root and leaves the home's tree`, () => {
     const page = outputOf(
       buildCleanSite(`nav-root-toc-root-${mode}`, {
@@ -249,19 +249,13 @@ for (const [mode, env] of Object.entries(modes)) {
           ...fixtureA,
           'content/reference/_index.md': frontMatter({
             title: 'Reference',
-            cascade: '{ type: docs, params: { toc_root: true } }',
+            toc_root: true,
+            cascade: '{ type: docs }',
           }),
           'content/reference/api.md': frontMatter({ title: 'API' }),
-          'layouts/_partials/hooks/head-end.html':
-            '<meta name="toc-root" content="{{ .Params.toc_root }}">\n',
         },
         env,
       }),
-    );
-    assert.match(
-      page('/reference/api/'),
-      /<meta name="toc-root" content="true">/,
-      'section cascade sets toc_root on its page',
     );
     for (const url of ['/reference/', '/reference/api/']) {
       assert.equal(navRoot(page(url)), '/reference/', `${url} roots there`);

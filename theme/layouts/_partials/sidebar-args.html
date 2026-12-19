@@ -23,7 +23,7 @@ fetch. */ -}}
 {{ end -}}
 
 {{/* Determine sidebar root and ID (if enabled) */ -}}
-{{ $navRoot := cond (and (ne .Params.toc_root true) (partial "td/in-rooted-docs.html" .)) .Site.Home .FirstSection -}}
+{{ $navRoot := cond (partial "td/in-rooted-docs.html" .) .Site.Home .FirstSection -}}
 {{ $sidebarRoot := $navRoot -}}
 {{ $scoped := false -}}
 {{ if .Site.Params.ui.sidebar_root_enabled -}}
