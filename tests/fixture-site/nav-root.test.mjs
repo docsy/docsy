@@ -233,7 +233,7 @@ for (const [mode, env] of Object.entries(modes)) {
     }
   });
 
-  // toc_root in its documented shape: a section cascades the key to its pages.
+  // A section cascades toc_root to its pages.
   test(`${mode} mode: a toc_root section is its own root and leaves the home's tree`, () => {
     const page = outputOf(
       buildCleanSite(`nav-root-toc-root-${mode}`, {

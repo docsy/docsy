@@ -203,8 +203,8 @@ test('shared mode on a home-as-docs site keeps chrome on the home landing only',
     'home left-nav carries the full tree (links to the deep page)',
   );
 
-  // The home is the left-nav donor for every section (the Home.Type branch), so
-  // a section page carries a placeholder too.
+  // The home is the left-nav donor for every section, so a section page carries
+  // a placeholder too.
   for (const rel of ['guide/index.html', 'guide/page-a/index.html']) {
     const h = r.publicFile(rel);
     assert.ok(!has.navbar(h), `navbar absent on ${rel}`);
