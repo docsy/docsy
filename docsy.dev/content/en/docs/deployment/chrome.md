@@ -43,6 +43,9 @@ other pages carry a placeholder that the browser fills from the donor page.
 Clients without JavaScript (some search crawlers included) see only the donor
 pages' chrome. The donors:
 
+> FIXME: neither of the donor definitions below is correct as stated, and won't
+> be until the doc updates for doc-rooted sites v2 are completed.
+
 - **Navbar and footer**: each language's **[root page][]** (the home page, or
   the `docs` section page on a doc-rooted site).
 - **Left-nav**: the page's first section, that is, the docs section page; on a

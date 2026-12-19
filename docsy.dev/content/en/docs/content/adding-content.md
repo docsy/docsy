@@ -137,6 +137,9 @@ about how to add content and use each of Docsy's templates.
 
 {{%_param BADGE EXPERIMENTAL info %}}
 
+> FIXME: this section describes doc-rooted sites v1 (the `permalinks`
+> convention), not yet v2 ([#2971][]): a site whose home page has `type: docs`.
+
 A **doc-rooted** Hugo [project][] follows a Docsy _convention_ that publishes
 each site's top-level `docs` section at the [site root][]: documentation URLs
 lose their `/docs/` prefix, and the project needs no hand-built home page.
@@ -972,6 +975,7 @@ sitemap:
 To learn more about configuring sitemaps, see [Sitemap Templates][].
 
 <!-- prettier-ignore-start -->
+[#2971]: https://github.com/docsy/docsy/issues/2971
 [alerts]: https://gohugo.io/render-hooks/blockquotes/#basic-alert-syntax
 [attributes]: https://gohugo.io/content-management/markdown-attributes/
 [commonmark]: https://spec.commonmark.org/
