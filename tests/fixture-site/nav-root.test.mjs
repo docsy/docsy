@@ -1,8 +1,6 @@
-// Tests for the left-nav root on a docs-homed site
-// (_partials/sidebar-args.html): a documentation page
-// (_partials/td/is-in-home-sidebar-tree-of-docs-homed-site.html) roots at the
-// home, any other page at its own top-level section, in both chrome build
-// modes.
+// Tests for the left-nav root on a docs-homed site, in both chrome build modes:
+// _partials/sidebar-args.html and
+// _partials/td/is-in-home-sidebar-tree-of-docs-homed-site.html.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

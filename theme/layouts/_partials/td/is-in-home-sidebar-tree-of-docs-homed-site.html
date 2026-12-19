@@ -1,8 +1,9 @@
 {{/*
-Reports whether a page is in the home page's sidebar tree on a docs-homed site,
-a site whose home page has type `docs`: the home page, its root-level pages and
-sections of type `docs` that do not set `toc_root: true`, and the descendants of
-those sections. False for every page of any other site.
+A page below the root level follows its top-level section, whatever its own type
+or `toc_root`.
+
+FIXME: link the user guide's section on docs-homed sites, which will describe
+this rule; the section is added in a follow-up.
 
 @context {page}
 @returns {bool}
