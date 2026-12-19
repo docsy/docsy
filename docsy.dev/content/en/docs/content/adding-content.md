@@ -137,8 +137,8 @@ about how to add content and use each of Docsy's templates.
 
 {{%_param BADGE EXPERIMENTAL info %}}
 
-> FIXME: this section describes doc-rooted sites v1 (the `permalinks`
-> convention), not yet v2 ([#2971][]): a site whose home page has `type: docs`.
+> FIXME: this section describes doc-rooted sites v1, the `permalinks`
+> convention. On a v2 site ([#2971][]), the home page has `type: docs`.
 
 A **doc-rooted** Hugo [project][] follows a Docsy _convention_ that publishes
 each site's top-level `docs` section at the [site root][]: documentation URLs

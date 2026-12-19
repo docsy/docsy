@@ -24,10 +24,10 @@ const fixtureA = {
     tags: '[setup]',
   }),
   'content/concepts/_index.md': docsSection('Concepts', 2),
-  'content/concepts/model.md': frontMatter({ title: 'Model' }),
+  'content/concepts/model.md': frontMatter({ title: 'Model', type: 'blog' }),
   'content/faq.md': frontMatter({ title: 'FAQ', weight: 3, type: 'docs' }),
   'content/blog/_index.md': frontMatter({ title: 'Blog', weight: 4 }),
-  'content/blog/post.md': frontMatter({ title: 'Post' }),
+  'content/blog/post.md': frontMatter({ title: 'Post', type: 'docs' }),
   'content/showcase/_index.md': frontMatter({ title: 'Showcase', weight: 5 }),
   'content/showcase/site.md': frontMatter({ title: 'Site' }),
   'content/search.md': frontMatter({ title: 'Search', layout: 'search' }),
@@ -78,7 +78,15 @@ function testNavRoots(name, site, { roots, trees }) {
         buildCleanSite(`nav-root-${name}-${mode}`, { ...site, env }),
       );
       for (const [url, root] of Object.entries(roots)) {
-        assert.equal(navRoot(page(url)), root, `${url} roots at ${root}`);
+        const h = page(url);
+        assert.equal(navRoot(h), root, `${url} roots at ${root}`);
+        if (mode === 'shared') {
+          assert.equal(
+            !navDonor(h),
+            url === root,
+            `only a root keeps its own left nav (${url})`,
+          );
+        }
       }
       for (const [root, links] of Object.entries(trees)) {
         assert.deepEqual(
