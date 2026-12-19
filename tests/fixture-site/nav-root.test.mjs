@@ -272,4 +272,27 @@ for (const [mode, env] of Object.entries(modes)) {
       'home tree leaves the toc_root section out',
     );
   });
+
+  test(`${mode} mode: a toc_root: false section of another type joins the home's tree`, () => {
+    const page = outputOf(
+      buildCleanSite(`nav-root-toc-root-false-${mode}`, {
+        files: {
+          ...fixtureA,
+          'content/blog/_index.md': frontMatter({
+            title: 'Blog',
+            weight: 4,
+            toc_root: false,
+          }),
+        },
+        env,
+      }),
+    );
+    for (const url of ['/blog/', '/blog/post/']) {
+      assert.equal(navRoot(page(url)), '/', `${url} roots at the home`);
+    }
+    assert.ok(
+      navLinks(page('/')).includes('/blog/post/'),
+      'home tree lists the section and its pages',
+    );
+  });
 }
