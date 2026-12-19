@@ -1,4 +1,4 @@
-// Tests for the left-nav root on a doc-rooted site
+// Tests for the left-nav root on a docs-homed site
 // (_partials/sidebar-args.html): a documentation page
 // (_partials/td/in-rooted-docs.html) roots at the home, any other page at its
 // own top-level section, in both chrome build modes.
@@ -13,9 +13,9 @@ const modes = { full: {}, shared: { HUGO_PARAMS_TD_CHROME: 'shared' } };
 const docsSection = (title, weight, fields = {}) =>
   frontMatter({ title, weight, cascade: '{ type: docs }', ...fields });
 
-// Fixture A, the plain doc-rooted site: a docs-typed home, sections that declare
-// themselves documentation, a documentation page at the root, and content that
-// is not documentation.
+// Fixture A, the plain docs-homed site: sections that declare themselves
+// documentation, a documentation page at the root, and content that is not
+// documentation.
 const fixtureA = {
   'content/_index.md': frontMatter({ title: 'Home', type: 'docs' }),
   'content/get-started/_index.md': docsSection('Get started', 1),

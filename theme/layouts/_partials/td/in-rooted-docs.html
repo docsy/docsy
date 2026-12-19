@@ -1,13 +1,11 @@
 {{/*
-Reports whether a page is documentation of a [doc-rooted site][]: the home page,
-its docs-typed sections with their subtrees, and its docs-typed root-level
-pages, less those that set `toc_root: true`. False for every page of any other
-site.
+Reports whether a page is in the home page's sidebar tree on a docs-homed site,
+a site whose home page has type `docs`: the home page, its root-level pages and
+sections of type `docs` that do not set `toc_root: true`, and the descendants of
+those sections. False for every page of any other site.
 
 @context {page}
 @returns {bool}
-
-[doc-rooted site]: https://www.docsy.dev/docs/content/adding-content/#doc-rooted-sites
 */ -}}
 
 {{ $topLevel := cond .FirstSection.IsHome . .FirstSection -}}
