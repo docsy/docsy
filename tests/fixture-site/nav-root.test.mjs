@@ -1,7 +1,8 @@
 // Tests for the left-nav root on a docs-homed site
 // (_partials/sidebar-args.html): a documentation page
-// (_partials/td/in-rooted-docs.html) roots at the home, any other page at its
-// own top-level section, in both chrome build modes.
+// (_partials/td/is-in-home-sidebar-tree-of-docs-homed-site.html) roots at the
+// home, any other page at its own top-level section, in both chrome build
+// modes.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -155,13 +156,13 @@ test('fixture A: documentation is the home, its docs-typed sections and its docs
     files: {
       ...fixtureA,
       'layouts/_partials/hooks/head-end.html':
-        '<meta name="in-rooted-docs" content="{{ partial "td/in-rooted-docs.html" . }}">\n',
+        '<meta name="in-home-sidebar-tree" content="{{ partial "td/is-in-home-sidebar-tree-of-docs-homed-site.html" . }}">\n',
     },
   });
-  const inRootedDocs = (rel) =>
+  const inHomeSidebarTree = (rel) =>
     r
       .publicFile(rel)
-      .match(/<meta name="in-rooted-docs" content="(\w+)">/)?.[1];
+      .match(/<meta name="in-home-sidebar-tree" content="(\w+)">/)?.[1];
   for (const rel of [
     'index.html',
     'get-started/index.html',
@@ -169,7 +170,7 @@ test('fixture A: documentation is the home, its docs-typed sections and its docs
     'concepts/model/index.html',
     'faq/index.html',
   ]) {
-    assert.equal(inRootedDocs(rel), 'true', `${rel} is documentation`);
+    assert.equal(inHomeSidebarTree(rel), 'true', `${rel} is documentation`);
   }
   for (const rel of [
     'blog/index.html',
@@ -182,7 +183,11 @@ test('fixture A: documentation is the home, its docs-typed sections and its docs
     'tags/setup/index.html',
     '404.html',
   ]) {
-    assert.equal(inRootedDocs(rel), 'false', `${rel} is not documentation`);
+    assert.equal(
+      inHomeSidebarTree(rel),
+      'false',
+      `${rel} is not documentation`,
+    );
   }
 });
 
