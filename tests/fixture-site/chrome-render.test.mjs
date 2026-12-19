@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSite } from './lib/build-site.mjs';
-import { chrome } from './lib/fixtures.mjs';
+import { chrome, navLinks } from './lib/fixtures.mjs';
 
 const files = {
   'content/_index.md': '---\ntitle: Home\n---\nHome body\n',
@@ -16,12 +16,6 @@ const files = {
 };
 
 const has = { ...chrome, sidebar: (h) => /id="td-section-nav"/.test(h) };
-
-// Internal hrefs in the left-nav, for subtree-coverage checks.
-const navLinks = (h) => {
-  const m = h.match(/<nav class="td-sidebar-nav[\s\S]*?<\/nav>/);
-  return m ? [...m[0].matchAll(/href="([^"]+)"/g)].map((x) => x[1]) : [];
-};
 
 test('full mode (default) keeps all chrome on every page', () => {
   const r = buildSite('ccr-off', { files });
@@ -184,14 +178,15 @@ test('shared mode keeps the sidebar on every language docs section page', () => 
   }
 });
 
-// Home-as-docs site: the home page itself typed `docs`, the pre-0.15 docs-only
-// shape, still served by chrome-render.html's `Home.Type "docs"` sidebar branch.
-// The current doc-rooted recipe is tested in `chrome-doc-rooted`.
+// Home-as-docs site: the home page typed `docs`, and every page and section
+// through its cascade. The cascade is targeted, so that taxonomies and the 404
+// page keep their own types. The doc-rooted recipe is tested in
+// `chrome-doc-rooted`, the left-nav root in `nav-root`.
 test('shared mode on a home-as-docs site keeps chrome on the home landing only', () => {
   const r = buildSite('ccr-home-as-docs', {
     files: {
       'content/_index.md':
-        '---\ntitle: Home\ntype: docs\ncascade: { type: docs }\n---\nDocs landing\n',
+        "---\ntitle: Home\ntype: docs\ncascade: { type: docs, target: { kind: '{page,section}' } }\n---\nDocs landing\n",
       'content/guide/_index.md': '---\ntitle: Guide\n---\nGuide\n',
       'content/guide/page-a.md': '---\ntitle: Page A\n---\nDeep page\n',
     },
@@ -208,8 +203,8 @@ test('shared mode on a home-as-docs site keeps chrome on the home landing only',
     'home left-nav carries the full tree (links to the deep page)',
   );
 
-  // The home is the left-nav donor for every section (the Home.Type branch), so
-  // a section page carries a placeholder too.
+  // The home is the left-nav donor for every section, so a section page carries
+  // a placeholder too.
   for (const rel of ['guide/index.html', 'guide/page-a/index.html']) {
     const h = r.publicFile(rel);
     assert.ok(!has.navbar(h), `navbar absent on ${rel}`);

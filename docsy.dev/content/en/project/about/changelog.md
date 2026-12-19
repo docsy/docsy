@@ -183,7 +183,8 @@ history since 0.18.1][].
 
 [**Experimental**](#experimental):
 
-- ...
+- **[Doc-rooted sites][ug-doc-rooted-sites]**: rooted the left nav of
+  documentation pages at the home page, listing documentation only ([#2971][]).
 
 **For maintainers**:
 
@@ -191,9 +192,11 @@ history since 0.18.1][].
 
 [#2449]: https://github.com/docsy/docsy/issues/2449
 [#2926]: https://github.com/docsy/docsy/issues/2926
+[#2971]: https://github.com/docsy/docsy/issues/2971
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
+[ug-doc-rooted-sites]: /docs/content/adding-content/#doc-rooted-sites
 [ug-section-index]: /docs/content/adding-content/#docs-section-landing-pages
 
 ## v0.18.1 {#v0.18.1}
