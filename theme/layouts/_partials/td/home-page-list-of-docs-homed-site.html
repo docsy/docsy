@@ -1,0 +1,10 @@
+{{/*
+FIXME: link the user guide's section on docs-homed sites, which will describe
+this rule; the section is added in a follow-up.
+
+@context {page} The home page of a docs-homed site.
+@returns {pages} In no particular order.
+*/ -}}
+
+{{ $docs := where (where .Pages "Type" "docs") "Params.toc_root" "ne" true -}}
+{{ return union $docs (where .Pages "Params.toc_root" false) -}}

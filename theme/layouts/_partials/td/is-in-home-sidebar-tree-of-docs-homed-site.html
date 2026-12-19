@@ -2,13 +2,10 @@
 A page below the root level follows its top-level section, whatever its own type
 or `toc_root`.
 
-FIXME: link the user guide's section on docs-homed sites, which will describe
-this rule; the section is added in a follow-up.
-
 @context {page}
 @returns {bool}
 */ -}}
 
 {{ $topLevel := cond .FirstSection.IsHome . .FirstSection -}}
-{{ $listed := cond (isset $topLevel.Params "toc_root") (not $topLevel.Params.toc_root) (eq $topLevel.Type "docs") -}}
-{{ return and (eq .Site.Home.Type "docs") $listed -}}
+{{ $home := .Site.Home -}}
+{{ return and (eq $home.Type "docs") (or .IsHome (in (partialCached "td/home-page-list-of-docs-homed-site.html" $home) $topLevel)) -}}
