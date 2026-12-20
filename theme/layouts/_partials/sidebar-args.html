@@ -2,13 +2,14 @@
 
 @returns {dict} A dict with the following keys:
 
-- context: current context
+- context: the page
 - cacheSidebar {bool}: whether to cache the sidebar
-- sidebarRoot {Page}: the sidebar root, which shared mode uses to re-root the
-  donor tree client-side.
-- sidebarRootID {string}: the sidebar root's ID
-- navRoot {Page}: the shared mode's donor.
-- scoped {bool}: true when `sidebar_root_for` narrows the nav from there to a subtree
+- navRoot {Page}: where the left nav starts unless `sidebar_root_for` narrows
+  it; also shared mode's donor
+- sidebarRoot {Page}: `navRoot`, or the section that `sidebar_root_for` narrows
+  it to
+- sidebarRootID {string}: `sidebarRoot`'s `RelPermalink`
+- scoped {bool}: true when `sidebar_root_for` narrows `navRoot`
 
 */ -}}
 

@@ -178,15 +178,13 @@ test('shared mode keeps the sidebar on every language docs section page', () => 
   }
 });
 
-// Docs-homed site whose home cascades its type to every page and section. The
-// cascade is targeted, so that taxonomies and the 404 page keep their own
-// types. The doc-rooted recipe is tested in `chrome-doc-rooted`, the left-nav
-// root in `nav-root`.
+// Docs-homed site whose home page cascades its type. The doc-rooted recipe is
+// tested in `chrome-doc-rooted`, the left-nav root in `nav-root`.
 test('shared mode on a docs-homed site keeps chrome on the home landing only', () => {
   const r = buildSite('ccr-home-as-docs', {
     files: {
       'content/_index.md':
-        "---\ntitle: Home\ntype: docs\ncascade: { type: docs, target: { kind: '{page,section}' } }\n---\nDocs landing\n",
+        '---\ntitle: Home\ntype: docs\ncascade: { type: docs }\n---\nDocs landing\n',
       'content/guide/_index.md': '---\ntitle: Guide\n---\nGuide\n',
       'content/guide/page-a.md': '---\ntitle: Page A\n---\nDeep page\n',
     },
