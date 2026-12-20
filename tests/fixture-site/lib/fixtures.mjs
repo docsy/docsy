@@ -37,7 +37,7 @@ export const llmsOutputs = `outputs:
 export const describedbyLinks = (html) =>
   html.split('</head>')[0].match(/<link rel="describedby" [^>]*>/g) ?? [];
 
-// Hrefs in the left-nav, in document order.
+// Hrefs in the sidebar, in document order.
 export const navLinks = (h) => {
   const m = h.match(/<nav class="td-sidebar-nav[\s\S]*?<\/nav>/);
   return m ? [...m[0].matchAll(/href="([^"]+)"/g)].map((x) => x[1]) : [];

@@ -1,5 +1,5 @@
-// Where the left nav starts on a docs-homed site, and what the home page's tree
-// lists, in both chrome build modes.
+// The root of each page's sidebar tree on a docs-homed site, and what the home
+// page's tree lists, in both chrome build modes.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,9 +11,8 @@ const modes = { full: {}, shared: { HUGO_PARAMS_TD_CHROME: 'shared' } };
 const docsSection = (title, weight, fields = {}) =>
   frontMatter({ title, weight, cascade: '{ type: docs }', ...fields });
 
-// Fixture A, the plain docs-homed site: sections that declare themselves
-// documentation, a documentation page at the root, and content that is not
-// documentation.
+// Fixture A, the plain docs-homed site: `docs` sections, a top-level `docs`
+// page, and content of other types.
 const fixtureA = {
   'content/_index.md': frontMatter({ title: 'Home', type: 'docs' }),
   'content/get-started/_index.md': docsSection('Get started', 1),
@@ -30,7 +29,7 @@ const fixtureA = {
 };
 
 // Fixture B, the mixed bilingual site: its `fr` side has no index files, so a
-// config cascade declares the documentation for both languages.
+// config cascade sets the `docs` type for both languages.
 const fixtureB = {
   files: {
     'content/_index.md': frontMatter({ title: 'Home' }),
@@ -58,28 +57,32 @@ cascade:
 
 const navDonor = (h) => h.match(/data-nav-donor="([^"]+)"/)?.[1];
 
-// The page a left nav is rooted at: the root of the page's own tree, or in
-// shared mode the donor that a page without a tree takes its left nav from.
+// The root of a page's sidebar tree: the first link of the page's own tree, or
+// in shared mode the donor that a page without a tree takes its sidebar from.
 const navRoot = (h) => navDonor(h) ?? navLinks(h)[0];
 
 const outputOf = (r) => (url) => r.publicFile(`${url.slice(1)}index.html`);
 
-// `roots` maps a page to the page its left nav is rooted at, and `trees` a root
-// to its tree's links, both by URL and the same in each chrome mode.
+// `roots` maps a page to the root of its sidebar tree, and `trees` a root to
+// its tree's links, both by URL and the same in each chrome mode.
 function testNavRoots(name, site, { roots, trees }) {
   for (const [mode, env] of Object.entries(modes)) {
-    test(`fixture ${name}, ${mode} mode: a documentation page roots its left nav at the home, any other at its section`, () => {
+    test(`fixture ${name}, ${mode} mode: the sidebar of a page of the home page's tree is rooted at the home page, of any other at its top-level section`, () => {
       const page = outputOf(
         buildCleanSite(`nav-root-${name}-${mode}`, { ...site, env }),
       );
       for (const [url, root] of Object.entries(roots)) {
         const h = page(url);
-        assert.equal(navRoot(h), root, `${url} roots at ${root}`);
+        assert.equal(
+          navRoot(h),
+          root,
+          `sidebar of ${url} is rooted at ${root}`,
+        );
         if (mode === 'shared') {
           assert.equal(
             !navDonor(h),
             url === root,
-            `only a root keeps its own left nav (${url})`,
+            `only a root keeps its own sidebar (${url})`,
           );
         }
       }
@@ -149,7 +152,7 @@ testNavRoots('B', fixtureB, {
 // drop the docs child and warn of a truncated entry.
 // FIXME: build with buildCleanSite once #2898 is fixed; until then each
 // childless entry logs a truncation warning of its own.
-test('home tree is filtered to documentation before sidebar_menu_truncate', () => {
+test('home tree is narrowed to its page list before sidebar_menu_truncate', () => {
   const r = buildSite('nav-root-truncate', {
     files: {
       'content/_index.md': fixtureA['content/_index.md'],
@@ -162,7 +165,7 @@ test('home tree is filtered to documentation before sidebar_menu_truncate', () =
   assert.deepEqual(
     navLinks(r.publicFile('index.html')),
     ['/', '/guide/'],
-    'home tree holds its one documentation child',
+    'home tree holds its one docs child',
   );
   assert.doesNotMatch(
     r.stdout + r.stderr,
@@ -210,7 +213,7 @@ for (const [mode, env] of Object.entries(modes)) {
     const scoped = page('/concepts/model/');
     if (mode === 'full') {
       const rootId = (h) => h.match(/data-sidebar-root-id="([^"]+)"/)?.[1];
-      assert.equal(rootId(unscoped), '/', 'top-level section roots at home');
+      assert.equal(rootId(unscoped), '/', 'home is the unscoped root');
       assert.equal(rootId(scoped), '/concepts/', 'scoped section is the root');
     } else {
       const navRootHint = (h) => h.match(/data-nav-root="([^"]+)"/)?.[1];
@@ -238,7 +241,11 @@ for (const [mode, env] of Object.entries(modes)) {
       }),
     );
     for (const url of ['/reference/', '/reference/api/']) {
-      assert.equal(navRoot(page(url)), '/reference/', `${url} roots there`);
+      assert.equal(
+        navRoot(page(url)),
+        '/reference/',
+        `sidebar of ${url} is rooted there`,
+      );
     }
     const homeTree = navLinks(page('/'));
     assert.ok(homeTree.includes('/get-started/'), 'home tree has its sections');
@@ -263,7 +270,11 @@ for (const [mode, env] of Object.entries(modes)) {
       }),
     );
     for (const url of ['/blog/', '/blog/post/']) {
-      assert.equal(navRoot(page(url)), '/', `${url} roots at the home`);
+      assert.equal(
+        navRoot(page(url)),
+        '/',
+        `sidebar of ${url} is rooted at the home page`,
+      );
     }
     assert.ok(
       navLinks(page('/')).includes('/blog/post/'),

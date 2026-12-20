@@ -178,7 +178,7 @@ test('shared mode keeps the sidebar on every language docs section page', () => 
   }
 });
 
-test('shared mode on a docs-homed site keeps chrome on the home landing only', () => {
+test('shared mode on a docs-homed site keeps chrome on the home page only', () => {
   const r = buildSite('ccr-home-as-docs', {
     files: {
       'content/_index.md':
@@ -199,8 +199,8 @@ test('shared mode on a docs-homed site keeps chrome on the home landing only', (
     'home left-nav carries the full tree (links to the deep page)',
   );
 
-  // The home is the left-nav donor for every section, so a section page carries
-  // a placeholder too.
+  // The home page is the sidebar's donor for every section, so a section page
+  // carries a placeholder too.
   for (const rel of ['guide/index.html', 'guide/page-a/index.html']) {
     const h = r.publicFile(rel);
     assert.ok(!has.navbar(h), `navbar absent on ${rel}`);
