@@ -23,7 +23,8 @@ fetch. */ -}}
 {{ end -}}
 
 {{/* Determine sidebar root and ID (if enabled) */ -}}
-{{ $navRoot := cond (partial "td/is-in-home-sidebar-tree-of-docs-homed-site.html" .) .Site.Home .FirstSection -}}
+{{ $home := .Site.Home -}}
+{{ $navRoot := cond (and (eq $home.Type "docs") (in (partialCached "td/home-page-list-of-docs-homed-site.html" $home) .FirstSection)) $home .FirstSection -}}
 {{ $sidebarRoot := $navRoot -}}
 {{ $scoped := false -}}
 {{ if .Site.Params.ui.sidebar_root_enabled -}}

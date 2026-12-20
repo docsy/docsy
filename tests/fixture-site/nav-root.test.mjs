@@ -1,6 +1,6 @@
 // Tests for the left-nav root on a docs-homed site, in both chrome build modes:
 // _partials/sidebar-args.html and
-// _partials/td/is-in-home-sidebar-tree-of-docs-homed-site.html.
+// _partials/td/home-page-list-of-docs-homed-site.html.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,10 +18,7 @@ const docsSection = (title, weight, fields = {}) =>
 const fixtureA = {
   'content/_index.md': frontMatter({ title: 'Home', type: 'docs' }),
   'content/get-started/_index.md': docsSection('Get started', 1),
-  'content/get-started/install.md': frontMatter({
-    title: 'Install',
-    tags: '[setup]',
-  }),
+  'content/get-started/install.md': frontMatter({ title: 'Install' }),
   'content/concepts/_index.md': docsSection('Concepts', 2),
   'content/concepts/model.md': frontMatter({ title: 'Model', type: 'blog' }),
   'content/faq.md': frontMatter({ title: 'FAQ', weight: 3, type: 'docs' }),
@@ -147,46 +144,6 @@ testNavRoots('B', fixtureB, {
     ],
     '/fr/blog/': ['/fr/blog/', '/fr/blog/post/'],
   },
-});
-
-test('fixture A: documentation is the home, its docs-typed sections and its docs-typed root-level pages', () => {
-  const r = buildCleanSite('nav-root-membership', {
-    files: {
-      ...fixtureA,
-      'layouts/_partials/hooks/head-end.html':
-        '<meta name="in-home-sidebar-tree" content="{{ partial "td/is-in-home-sidebar-tree-of-docs-homed-site.html" . }}">\n',
-    },
-  });
-  const inHomeSidebarTree = (rel) =>
-    r
-      .publicFile(rel)
-      .match(/<meta name="in-home-sidebar-tree" content="(\w+)">/)?.[1];
-  for (const rel of [
-    'index.html',
-    'get-started/index.html',
-    'get-started/install/index.html',
-    'concepts/model/index.html',
-    'faq/index.html',
-  ]) {
-    assert.equal(inHomeSidebarTree(rel), 'true', `${rel} is documentation`);
-  }
-  for (const rel of [
-    'blog/index.html',
-    'blog/post/index.html',
-    'showcase/index.html',
-    'showcase/site/index.html',
-    'search/index.html',
-    'about/index.html',
-    'tags/index.html',
-    'tags/setup/index.html',
-    '404.html',
-  ]) {
-    assert.equal(
-      inHomeSidebarTree(rel),
-      'false',
-      `${rel} is not documentation`,
-    );
-  }
 });
 
 // The non-docs child sorts first: a filter that ran after truncation would
