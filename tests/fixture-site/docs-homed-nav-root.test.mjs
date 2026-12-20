@@ -171,6 +171,27 @@ test('home tree is filtered to documentation before sidebar_menu_truncate', () =
   );
 });
 
+// The weights run against the page list's own order, and one entry is hidden.
+test('home tree orders its entries by weight and leaves toc_hide ones out', () => {
+  const r = buildCleanSite('nav-root-order', {
+    files: {
+      'content/_index.md': fixtureA['content/_index.md'],
+      'content/alpha/_index.md': docsSection('Alpha', 3),
+      'content/beta/_index.md': frontMatter({
+        title: 'Beta',
+        weight: 1,
+        toc_root: false,
+      }),
+      'content/gamma/_index.md': docsSection('Gamma', 2, { toc_hide: true }),
+    },
+  });
+  assert.deepEqual(
+    navLinks(r.publicFile('index.html')),
+    ['/', '/beta/', '/alpha/'],
+    'home tree lists its entries by weight, without the hidden one',
+  );
+});
+
 for (const [mode, env] of Object.entries(modes)) {
   test(`${mode} mode: sidebar_root_for narrows the root from the home`, () => {
     const page = outputOf(
