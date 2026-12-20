@@ -178,8 +178,6 @@ test('shared mode keeps the sidebar on every language docs section page', () => 
   }
 });
 
-// Docs-homed site whose home page cascades its type. The doc-rooted recipe is
-// tested in `chrome-doc-rooted`, the left-nav root in `nav-root`.
 test('shared mode on a docs-homed site keeps chrome on the home landing only', () => {
   const r = buildSite('ccr-home-as-docs', {
     files: {

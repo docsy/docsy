@@ -1,6 +1,5 @@
-// Tests for the left-nav root on a docs-homed site, in both chrome build modes:
-// _partials/sidebar-args.html and
-// _partials/td/home-page-list-of-docs-homed-site.html.
+// Where the left nav starts on a docs-homed site, and what the home page's tree
+// lists, in both chrome build modes.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
