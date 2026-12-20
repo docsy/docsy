@@ -183,8 +183,9 @@ history since 0.18.1][].
 
 [**Experimental**](#experimental):
 
-- **[Doc-rooted sites][ug-doc-rooted-sites]**: rooted the left nav of
-  documentation pages at the home page, listing documentation only ([#2971][]).
+- **[Doc-rooted sites][ug-doc-rooted-sites]**: fixed the left nav of
+  documentation pages, which starts at the home page again, as before 0.13.0,
+  and now lists documentation only ([#2971][]).
 
 **For maintainers**:
 
