@@ -80,9 +80,11 @@
         true false
   -}}
   {{ $mid := printf "m-%s" ($s.RelPermalink | anchorize) -}}
-  {{ $entries := union $s.Pages $s.Sections -}}
+  {{ $entries := slice -}}
   {{ if and $s.IsHome (eq $s.Type "docs") -}}
     {{ $entries = partialCached "td/home-page-list-of-docs-homed-site.html" $s -}}
+  {{ else -}}
+    {{ $entries = union $s.Pages $s.Sections -}}
   {{ end -}}
   {{ $pages_tmp := where $entries.ByWeight ".Params.toc_hide" "!=" true -}}
   {{ $pages := $pages_tmp | first $sidebarMenuTruncate -}}
