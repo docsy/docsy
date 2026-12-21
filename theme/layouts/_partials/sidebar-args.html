@@ -1,8 +1,18 @@
-{{/* Resolves the sidebar root and builds the args dict consumed by
-sidebar-tree.html, so the root-resolution logic lives in one place. Returns a
-dict: context, cacheSidebar, sidebarRoot, sidebarRootID, navRoot, scoped.
-"scoped" is true when sidebar_root_for narrows the nav to a subtree, which shared mode
-uses to re-root the donor tree client-side. */ -}}
+{{/* Resolves the sidebar root and builds the args dict.
+
+@returns {dict} A dict with the following keys:
+
+- context: the page
+- cacheSidebar {bool}: whether to cache the sidebar
+- navRoot {Page}: the root of the sidebar tree unless `sidebar_root_for` narrows
+  it; also shared mode's donor
+- sidebarRoot {Page}: `navRoot`, or the section that `sidebar_root_for` narrows
+  it to
+- sidebarRootID {string}: `sidebarRoot`'s `RelPermalink`
+- scoped {bool}: true when `sidebar_root_for` narrows `navRoot`
+
+*/ -}}
+
 {{ $sidebarCacheLimit := .Site.Params.ui.sidebar_cache_limit | default 2000 -}}
 {{ $cacheSidebar := ge (len .Site.Pages) $sidebarCacheLimit -}}
 
@@ -13,10 +23,17 @@ fetch. */ -}}
   {{ $cacheSidebar = true -}}
 {{ end -}}
 
-{{/* Determine sidebar root and ID (if enabled) */ -}}
-{{ $sidebarRoot := .FirstSection -}}
+{{ $navRoot :=
+  cond
+    (and
+      (eq .Site.Home.Type "docs")
+      (not .FirstSection.Params.toc_hide)
+    )
+    .Site.Home
+    .FirstSection
+  -}}
+{{ $sidebarRoot := $navRoot -}}
 {{ $scoped := false -}}
-{{ $navRoot := cond (and (ne .Params.toc_root true) (eq .Site.Home.Type "docs")) .Site.Home .FirstSection -}}
 {{ if .Site.Params.ui.sidebar_root_enabled -}}
   {{ if and .IsSection (eq .Params.sidebar_root_for "self") -}}
     {{ $sidebarRoot = . -}}

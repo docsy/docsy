@@ -183,7 +183,7 @@ history since 0.18.1][].
 
 [**Experimental**](#experimental):
 
-- ...
+- FIXME: entry for the sidebar of docs-homed sites ([#2971][]).
 
 **For maintainers**:
 
@@ -191,6 +191,7 @@ history since 0.18.1][].
 
 [#2449]: https://github.com/docsy/docsy/issues/2449
 [#2926]: https://github.com/docsy/docsy/issues/2926
+[#2971]: https://github.com/docsy/docsy/issues/2971
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main

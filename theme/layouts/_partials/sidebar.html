@@ -6,8 +6,8 @@
 
 */ -}}
 
-{{ if partial "chrome-render.html" (dict "page" . "region" "sidebar") -}}
 {{ $args := partial "sidebar-args.html" . -}}
+{{ if partial "chrome-render.html" (dict "page" . "region" "sidebar" "navRoot" $args.navRoot) -}}
 {{ $cacheSidebar := $args.cacheSidebar -}}
 {{ if $cacheSidebar -}}
   {{/* The cached menu ships hidden with no per-page active state baked in;
@@ -22,7 +22,6 @@
   left-nav, and injects it (assets/js/chrome-nav.js). A scoped page
   (sidebar_root_for) also names its subtree via data-nav-root so the client can
   re-root the donor tree. */ -}}
-  {{ $args := partial "sidebar-args.html" . -}}
   <div class="td-sidebar-chrome-placeholder" data-nav-donor="{{ $args.navRoot.RelPermalink }}"
     {{- if $args.scoped }} data-nav-root="{{ $args.sidebarRoot.RelPermalink }}"{{ end -}}
   ></div>
