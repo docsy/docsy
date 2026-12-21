@@ -137,7 +137,7 @@ about how to add content and use each of Docsy's templates.
 
 {{%_param BADGE EXPERIMENTAL info %}}
 
-A **docs-homed site** is a site whose [home page][] is a `docs` page, that is, a
+A **docs-homed site** is a site whose home page is a `docs` page, that is, a
 page of [content type][] `docs`. Its documentation starts at the [site root][]:
 the home page is the documentation's first page, and documentation URLs have no
 `/docs/` prefix.
@@ -964,7 +964,6 @@ To learn more about configuring sitemaps, see [Sitemap Templates][].
 [formats]: https://gohugo.io/content-management/formats/
 [GFM]: https://github.github.com/gfm/
 [Goldmark]: https://github.com/yuin/goldmark
-[home page]: https://gohugo.io/quick-reference/glossary/#home-page
 [Look and Feel]: /docs/content/lookandfeel/
 [render hooks]: https://gohugo.io/render-hooks/introduction/
 [Section as sidebar root]: /docs/content/navigation/#sidebar-root
