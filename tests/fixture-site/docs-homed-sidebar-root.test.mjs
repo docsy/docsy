@@ -91,7 +91,6 @@ for (const [mode, env] of Object.entries(modes)) {
     }
   });
 
-  // Shared mode's donor stays the home page, which names the narrowed root.
   test(`${mode} mode: sidebar_root_for narrows the root from the home page`, () => {
     const page = pageOf(
       buildCleanSite(`docs-homed-sidebar-root-narrowed-${mode}`, {
@@ -117,7 +116,7 @@ for (const [mode, env] of Object.entries(modes)) {
       const navRoot = attr('data-nav-root');
       assert.equal(navDonor(narrowed), '/', 'home page is the donor');
       assert.equal(navRoot(narrowed), '/concepts/', 'section is named as root');
-      assert.equal(navRoot(other), undefined, 'no root named elsewhere');
+      assert.equal(navRoot(other), undefined, 'other page omits the root hint');
     }
   });
 }
