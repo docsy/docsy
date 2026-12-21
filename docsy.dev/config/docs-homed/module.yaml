@@ -1,0 +1,36 @@
+# The _default mounts, restated (a `mounts` list replaces, it does not merge)
+# with the docs section mounted at the content root, for both languages: its
+# index page becomes the home page, in place of each language's landing page.
+mounts:
+  - source: content/en/docs
+    target: content
+    sites: &sites { matrix: { languages: [en, fr] } }
+  - source: content/en
+    target: content
+    files: ['! /docs/**', '! /_index.md']
+    sites: *sites
+  - source: ../AGENTS.md
+    target: content/project/repo/AGENTS.md
+    sites: *sites
+  - source: ../README.md
+    target: content/project/repo/README.md
+    sites: *sites
+  - source: ../CHANGELOG.md
+    target: content/project/repo/CHANGELOG.md
+    sites: *sites
+  - source: ../CONTRIBUTING.md
+    target: content/project/repo/CONTRIBUTING.md
+    sites: *sites
+  - source: ../package.json
+    target: data/package.json
+    sites: *sites
+  # cSpell:ignore quang nguyen vinh therato
+  - source: &bg-img content/en/background-pexels-quang-nguyen-vinh-222549-2131841.jpg
+    target: content/tests/blocks-cover/height-auto/background.jpg
+    sites: *sites
+  - source: content/en/about/background-pexels-therato-3472764.jpg
+    target: content/tests/blocks-cover/height-full/background.jpg
+    sites: *sites
+  - source: *bg-img
+    target: content/tests/blocks-cover/height-min/background.jpg
+    sites: *sites

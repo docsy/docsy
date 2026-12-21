@@ -1,0 +1,15 @@
+# docsy.dev as a docs-homed site: the docs section is mounted at the content
+# root (module.yaml), and the home page has `type: docs`.
+#
+# A cascade target matches page by page (a glob, with no descent).
+cascade:
+  - target:
+      path: '/{,get-started,content,deployment,update,best-practices,contributing,language}{,/**}'
+    type: docs
+  # The top-level pages that are not documentation: each keeps its own sidebar.
+  - target: { path: '/{about,blog,community,examples,project,search,tests}' }
+    params: { toc_hide: true }
+
+# What the docs section page carries in the ordinary build.
+outputs:
+  home: [HTML, RSS, print, markdown, LLMS]
