@@ -183,9 +183,10 @@ history since 0.18.1][].
 
 [**Experimental**](#experimental):
 
-- **[Doc-rooted sites][ug-doc-rooted-sites]**: on a site whose home page has
-  `type: docs`, the sidebar of documentation pages is rooted at the home page in
-  both chrome modes and lists documentation only ([#2971][]).
+- FIXME: rewrite this entry from the guide and the release post. **[Doc-rooted
+  sites][ug-doc-rooted-sites]**: on a site whose home page has `type: docs`, the
+  sidebar of documentation pages is rooted at the home page in both chrome modes
+  and lists documentation only ([#2971][]).
 
 **For maintainers**:
 
