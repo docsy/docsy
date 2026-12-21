@@ -11,8 +11,7 @@ const modes = { full: {}, shared: { HUGO_PARAMS_TD_CHROME: 'shared' } };
 const docs = { cascade: '{ type: docs }' };
 
 // `docs` sections and a top-level `docs` page; a section of another type that
-// the home page's tree shows, and one that it hides. `toc_root` is no longer
-// read.
+// the home page's tree shows, and one that it hides.
 const files = {
   'content/_index.md': frontMatter({ title: 'Home', type: 'docs' }),
   'content/get-started/_index.md': frontMatter({
@@ -20,11 +19,7 @@ const files = {
     ...docs,
   }),
   'content/get-started/install.md': frontMatter({ title: 'Install' }),
-  'content/concepts/_index.md': frontMatter({
-    title: 'Concepts',
-    toc_root: true,
-    ...docs,
-  }),
+  'content/concepts/_index.md': frontMatter({ title: 'Concepts', ...docs }),
   'content/concepts/model.md': frontMatter({ title: 'Model' }),
   'content/faq.md': frontMatter({ title: 'FAQ', type: 'docs' }),
   'content/news/_index.md': frontMatter({
