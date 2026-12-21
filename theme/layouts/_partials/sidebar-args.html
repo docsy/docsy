@@ -23,9 +23,15 @@ fetch. */ -}}
   {{ $cacheSidebar = true -}}
 {{ end -}}
 
-{{/* Determine sidebar root and ID (if enabled). On a docs-homed site the home
-page is the root, unless its tree hides the page's top-level section. */ -}}
-{{ $navRoot := cond (and (eq .Site.Home.Type "docs") (ne .FirstSection.Params.toc_hide true)) .Site.Home .FirstSection -}}
+{{ $navRoot :=
+  cond
+    (and
+      (eq .Site.Home.Type "docs")
+      (not .FirstSection.Params.toc_hide)
+    )
+    .Site.Home
+    .FirstSection
+  -}}
 {{ $sidebarRoot := $navRoot -}}
 {{ $scoped := false -}}
 {{ if .Site.Params.ui.sidebar_root_enabled -}}
