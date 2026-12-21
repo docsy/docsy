@@ -56,12 +56,15 @@ const trees = {
   '/blog/': ['/blog/', '/blog/post/'],
 };
 
-const navDonor = (h) => h.match(/data-nav-donor="([^"]+)"/)?.[1];
+const attr = (name) => (h) => h.match(new RegExp(`${name}="([^"]+)"`))?.[1];
+const navDonor = attr('data-nav-donor');
+const pageOf = (r) => (url) => r.publicFile(`${url.slice(1)}index.html`);
 
 for (const [mode, env] of Object.entries(modes)) {
   test(`${mode} mode: the home page of a docs-homed site is the root of a page's sidebar tree, unless its tree hides the page's top-level section`, () => {
-    const r = buildCleanSite(`docs-homed-sidebar-root-${mode}`, { files, env });
-    const page = (url) => r.publicFile(`${url.slice(1)}index.html`);
+    const page = pageOf(
+      buildCleanSite(`docs-homed-sidebar-root-${mode}`, { files, env }),
+    );
 
     for (const [url, root] of Object.entries(roots)) {
       const h = page(url);
@@ -85,6 +88,36 @@ for (const [mode, env] of Object.entries(modes)) {
         [...links].sort(),
         `tree of ${root} holds its pages`,
       );
+    }
+  });
+
+  // Shared mode's donor stays the home page, which names the narrowed root.
+  test(`${mode} mode: sidebar_root_for narrows the root from the home page`, () => {
+    const page = pageOf(
+      buildCleanSite(`docs-homed-sidebar-root-narrowed-${mode}`, {
+        files: {
+          ...files,
+          'content/concepts/_index.md': frontMatter({
+            title: 'Concepts',
+            sidebar_root_for: 'self',
+            ...docs,
+          }),
+        },
+        extraConfig: 'params:\n  ui:\n    sidebar_root_enabled: true\n',
+        env,
+      }),
+    );
+    const narrowed = page('/concepts/model/');
+    const other = page('/get-started/install/');
+    if (mode === 'full') {
+      const rootId = attr('data-sidebar-root-id');
+      assert.equal(rootId(narrowed), '/concepts/', 'section is the root');
+      assert.equal(rootId(other), '/', 'home page is the root elsewhere');
+    } else {
+      const navRoot = attr('data-nav-root');
+      assert.equal(navDonor(narrowed), '/', 'home page is the donor');
+      assert.equal(navRoot(narrowed), '/concepts/', 'section is named as root');
+      assert.equal(navRoot(other), undefined, 'no root named elsewhere');
     }
   });
 }
