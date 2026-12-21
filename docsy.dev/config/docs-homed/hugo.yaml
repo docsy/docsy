@@ -1,6 +1,10 @@
 # docsy.dev as a docs-homed site: the docs section is mounted at the content
-# root (module.yaml), and the home page has `type: docs`.
-#
+# root, and the home page has `type: docs`. Each key replaces _default's.
+
+# What the docs section page carries in the ordinary build.
+outputs:
+  home: [HTML, RSS, print, markdown, LLMS]
+
 # A cascade target matches page by page (a glob, with no descent).
 cascade:
   - target:
@@ -10,6 +14,46 @@ cascade:
   - target: { path: '/{about,blog,community,examples,project,search,tests}' }
     params: { toc_hide: true }
 
-# What the docs section page carries in the ordinary build.
-outputs:
-  home: [HTML, RSS, print, markdown, LLMS]
+module:
+  mounts:
+    # The docs section at the content root: its index page is each language's
+    # home page, in place of the landing pages.
+    - source: content/en/docs
+      target: content
+      sites: &sites { matrix: { languages: [en, fr] } }
+    - source: content/en
+      target: content
+      files: ['! /docs/**', '! /_index.md']
+      sites: *sites
+    - source: ../AGENTS.md
+      target: content/project/repo/AGENTS.md
+      sites: *sites
+    - source: ../README.md
+      target: content/project/repo/README.md
+      sites: *sites
+    - source: ../CHANGELOG.md
+      target: content/project/repo/CHANGELOG.md
+      sites: *sites
+    - source: ../CONTRIBUTING.md
+      target: content/project/repo/CONTRIBUTING.md
+      sites: *sites
+    # Root package config, for docs that cite its pins (sass-embedded-version)
+    - source: ../package.json
+      target: data/package.json
+      sites: *sites
+    # cSpell:ignore quang nguyen vinh therato
+    - source: &bg-img content/en/background-pexels-quang-nguyen-vinh-222549-2131841.jpg
+      target: content/tests/blocks-cover/height-auto/background.jpg
+      sites: *sites
+    - source: content/en/about/background-pexels-therato-3472764.jpg
+      target: content/tests/blocks-cover/height-full/background.jpg
+      sites: *sites
+    - source: *bg-img
+      target: content/tests/blocks-cover/height-min/background.jpg
+      sites: *sites
+    # A layout scoped to a page under docs/content/ follows the page: with
+    # `type: docs`, Hugo looks the page up under layouts/docs/.
+    - source: layouts
+      target: layouts
+    - source: layouts/docs/content
+      target: layouts/docs
