@@ -60,6 +60,13 @@ const PINS = [
     urlForm: '%s',
   },
   {
+    pin: pluginEntry('predictygraph'),
+    // Like markmap: the pin feeds the vendor fetch in the companion partial.
+    template: 'theme/layouts/_partials/scripts/plugins/predictygraph.html',
+    cdnPackage: 'predictygraph',
+    urlForm: '%s',
+  },
+  {
     pin: siteParam('redoc'),
     template: 'theme/layouts/_shortcodes/redoc.html',
     cdnPackage: 'redoc',

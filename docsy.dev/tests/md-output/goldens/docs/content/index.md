@@ -14,7 +14,7 @@ Section pages:
 - [AI-agent support](/docs/content/agent-support/): Help AI agents discover and use your content with Markdown versions of your pages and an llms.txt per site.
 - [Analytics, User Feedback, and SEO](/docs/content/feedback/): Add Google Analytics tracking to your site, collect user feedback and learn about the page description meta tag.
 - [Configuration](/docs/content/configuration/): The rules behind every Docsy setting, from how theme defaults merge with yours to case-insensitive keys, boolean values, environment overrides, and build warnings
-- [Diagrams and Formulae](/docs/content/diagrams-and-formulae/): Write Mermaid, PlantUML, and MarkMap diagrams as code blocks, typeset KaTeX formulae, make Diagrams.net images editable in place, and configure their renderers.
+- [Diagrams and Formulae](/docs/content/diagrams-and-formulae/): Write Mermaid, PlantUML, MarkMap, and predictygraph diagrams as code blocks, typeset KaTeX formulae, make Diagrams.net images editable in place, and configure their renderers.
 - [Logos and Images](/docs/content/iconsimages/): Add and customize logos, icons, and images in your project.
 - [Look and Feel](/docs/content/lookandfeel/): Customize colors, fonts, code highlighting, and more for your site.
 - [Navigation and Menus](/docs/content/navigation/): Customize site navigation for your Docsy site.

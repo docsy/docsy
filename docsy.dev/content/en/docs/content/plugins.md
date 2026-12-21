@@ -11,12 +11,13 @@ own entry under `params.docsy.plugins`. You can also
 
 ## Configure Docsy's plugins
 
-| Plugin            | What it does (Default / Loads on)                                                                  | Learn more                   |
-| ----------------- | -------------------------------------------------------------------------------------------------- | ---------------------------- |
-| `click-to-copy`   | Adds a copy button to code blocks (On, but off under Prism, which has its own / Every page)        | [Copy to clipboard][]        |
-| `tabpane-persist` | Remembers the selected tab across pages (On / Every page ([why](#page-flags-in-included-content))) | [`tabpane`][]                |
-| `markmap`         | Renders `markmap` code blocks as mind maps (Off / Pages with a `markmap` code block)               | [Activate MarkMap support][] |
-| `mermaid`         | Renders `mermaid` code blocks as diagrams (On / Pages with a `mermaid` code block)                 | [Diagrams with Mermaid][]    |
+| Plugin            | What it does (Default / Loads on)                                                                  | Learn more                      |
+| ----------------- | -------------------------------------------------------------------------------------------------- | ------------------------------- |
+| `click-to-copy`   | Adds a copy button to code blocks (On, but off under Prism, which has its own / Every page)        | [Copy to clipboard][]           |
+| `tabpane-persist` | Remembers the selected tab across pages (On / Every page ([why](#page-flags-in-included-content))) | [`tabpane`][]                   |
+| `markmap`         | Renders `markmap` code blocks as mind maps (Off / Pages with a `markmap` code block)               | [Activate MarkMap support][]    |
+| `mermaid`         | Renders `mermaid` code blocks as diagrams (On / Pages with a `mermaid` code block)                 | [Diagrams with Mermaid][]       |
+| `predictygraph`   | Renders `pdg` code blocks as diagrams (Off / Pages with a `pdg` code block)                        | [Diagrams with predictygraph][] |
 
 To turn a plugin off, set its `enable` field to `false`:
 
@@ -266,6 +267,7 @@ MarkMap doesn't render][].
 [mermaid-settings]: /docs/content/diagrams-and-formulae/#mermaid-settings
 [mermaid-version]: /docs/content/diagrams-and-formulae/#mermaid-version
 [Diagrams with Mermaid]: /docs/content/diagrams-and-formulae/#diagrams-with-mermaid
+[Diagrams with predictygraph]: /docs/content/diagrams-and-formulae/#diagrams-with-predictygraph
 [impl-shim]: /project/implementation/script-loading/#shims
 [theme-shims]: https://github.com/docsy/docsy/tree/main/theme/layouts/_partials/scripts/plugins
 [theme-defaults]: https://github.com/docsy/docsy/blob/main/theme/hugo.yaml

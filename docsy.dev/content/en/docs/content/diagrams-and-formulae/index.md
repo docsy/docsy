@@ -1,10 +1,10 @@
 ---
 title: Diagrams and Formulae
 description:
-  Write Mermaid, PlantUML, and MarkMap diagrams as code blocks, typeset KaTeX
-  formulae, make Diagrams.net images editable in place, and configure their
-  renderers.
-cSpell:ignore: gatsby goldmark linenos markmap mhchem plantuml
+  Write Mermaid, PlantUML, MarkMap, and predictygraph diagrams as code blocks,
+  typeset KaTeX formulae, make Diagrams.net images editable in place, and
+  configure their renderers.
+cSpell:ignore: gatsby goldmark linenos markmap mhchem plantuml predictygraph
 ---
 
 ## Pinned script-dependency versions {#script-dep-versions}
@@ -744,6 +744,132 @@ authoring (experimental)][plugin authoring]:
 [markmap-autoloader]: https://www.npmjs.com/package/markmap-autoloader
 [page-flags]: /docs/content/plugins/#page-flags-in-included-content
 [head-end]: /docs/content/lookandfeel/#add-code-to-head-or-before-body-end
+
+## Diagrams with predictygraph
+
+[predictygraph](https://predictygraph.github.io/) draws architecture and flow
+diagrams from text. Each group lays out its own contents, so changing one part
+of a diagram doesn't move the rest, and styling is plain CSS with bundled
+themes. For example:
+
+<!-- markdownlint-disable code-fence-style -->
+<!-- prettier-ignore -->
+~~~~markdown
+```pdg
+graph dir=LR route=ortho
+
+group site "Your Docsy site" {
+  md "Markdown" sub="pdg code block"
+  hook "Render hook" sub="flags the page"
+}
+group browser "Browser" {
+  lib "predictygraph" .accent
+  svg "SVG diagram" shape=round
+}
+
+md -> hook
+hook -> lib "on load"
+lib -> svg
+```
+~~~~
+
+<!-- markdownlint-restore -->
+
+With predictygraph enabled, Docsy renders it as:
+
+```pdg
+graph dir=LR route=ortho
+
+group site "Your Docsy site" {
+  md "Markdown" sub="pdg code block"
+  hook "Render hook" sub="flags the page"
+}
+group browser "Browser" {
+  lib "predictygraph" .accent
+  svg "SVG diagram" shape=round
+}
+
+md -> hook
+hook -> lib "on load"
+lib -> svg
+```
+
+### Activate predictygraph support
+
+To enable predictygraph, turn on its plugin in
+`hugo.toml`/`hugo.yaml`/`hugo.json`:
+
+<!-- markdownlint-disable no-shortcut-ref-link -->
+<!-- prettier-ignore-start -->
+{{< tabpane >}}
+{{< tab header="Configuration file:" disabled=true />}}
+{{< tab header="hugo.toml" lang="toml" >}}
+[params.docsy.plugins.predictygraph]
+enable = true
+{{< /tab >}}
+{{< tab header="hugo.yaml" lang="yaml" >}}
+params:
+  docsy:
+    plugins:
+      predictygraph:
+        enable: true
+{{< /tab >}}
+{{< tab header="hugo.json" lang="json" >}}
+{
+  "params": {
+    "docsy": {
+      "plugins": { "predictygraph": { "enable": true } }
+    }
+  }
+}
+{{< /tab >}}
+{{< /tabpane >}}
+<!-- prettier-ignore-end -->
+<!-- markdownlint-enable no-shortcut-ref-link -->
+
+Docsy renders `pdg` fences through its own code-block render hook,
+`layouts/_markup/render-codeblock-pdg.html`, which keeps Hugo's default
+code-block markup, so the source shows until the script draws the diagram. The
+scripts load only on pages that contain a `pdg` code block; the paths listed in
+[When a MarkMap doesn't render](#when-a-markmap-doesnt-render) miss the gate the
+same way, and the flag to set is `hasPredictygraph`.
+
+### predictygraph settings
+
+Set `options` on the entry to a JSON object string; Docsy passes it to
+predictygraph's `initialize`. The most useful fields are `theme` and
+`darkTheme`: diagrams with a `darkTheme` redraw when the reader switches Docsy's
+light/dark mode.
+
+```yaml
+params:
+  docsy:
+    plugins:
+      predictygraph:
+        enable: true
+        options: '{"theme": "github-light", "darkTheme": "catppuccin-mocha"}'
+```
+
+A diagram can also pick its own theme in its header line, for example
+`graph theme=nord`.
+
+### predictygraph version
+
+At build time, Docsy fetches the [pinned version](#script-dep-versions),
+currently {{% param docsy.plugins.predictygraph.version %}}, of the
+[predictygraph][predictygraph-npm] package's browser build and serves it from
+your site with subresource integrity. The library has no runtime dependencies
+and makes no network requests of its own.
+
+- To use a different version, set `version` on the entry:
+  `predictygraph: { enable: true, version: "X.Y.Z" }`.
+- Sites that restrict Hugo's remote fetches (`security.http`) must allow
+  `cdn.jsdelivr.net`.
+- To build without network access, override the plugin's companion partial,
+  `layouts/_partials/scripts/plugins/predictygraph.html`, to serve a copy you
+  host.
+
+[predictygraph-npm]: https://www.npmjs.com/package/predictygraph
 
 ## Diagrams with Diagrams.net
 
