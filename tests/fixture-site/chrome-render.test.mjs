@@ -178,10 +178,7 @@ test('shared mode keeps the sidebar on every language docs section page', () => 
   }
 });
 
-// Home-as-docs site: the home page itself typed `docs`, the pre-0.15 docs-only
-// shape, still served by chrome-render.html's `Home.Type "docs"` sidebar branch.
-// The current doc-rooted recipe is tested in `chrome-doc-rooted`.
-test('shared mode on a home-as-docs site keeps chrome on the home landing only', () => {
+test('shared mode on a docs-homed site keeps chrome on the home page only', () => {
   const r = buildSite('ccr-home-as-docs', {
     files: {
       'content/_index.md':
@@ -202,8 +199,8 @@ test('shared mode on a home-as-docs site keeps chrome on the home landing only',
     'home left-nav carries the full tree (links to the deep page)',
   );
 
-  // The home is the left-nav donor for every section (the Home.Type branch), so
-  // a section page carries a placeholder too.
+  // The home page is the sidebar's donor for every section, so a section page
+  // carries a placeholder too.
   for (const rel of ['guide/index.html', 'guide/page-a/index.html']) {
     const h = r.publicFile(rel);
     assert.ok(!has.navbar(h), `navbar absent on ${rel}`);
