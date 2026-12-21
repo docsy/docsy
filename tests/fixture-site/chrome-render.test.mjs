@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSite } from './lib/build-site.mjs';
-import { chrome } from './lib/fixtures.mjs';
+import { chrome, navLinks } from './lib/fixtures.mjs';
 
 const files = {
   'content/_index.md': '---\ntitle: Home\n---\nHome body\n',
@@ -16,12 +16,6 @@ const files = {
 };
 
 const has = { ...chrome, sidebar: (h) => /id="td-section-nav"/.test(h) };
-
-// Internal hrefs in the left-nav, for subtree-coverage checks.
-const navLinks = (h) => {
-  const m = h.match(/<nav class="td-sidebar-nav[\s\S]*?<\/nav>/);
-  return m ? [...m[0].matchAll(/href="([^"]+)"/g)].map((x) => x[1]) : [];
-};
 
 test('full mode (default) keeps all chrome on every page', () => {
   const r = buildSite('ccr-off', { files });
