@@ -4,7 +4,7 @@ this rule; the section is added in a follow-up.
 
 @context {page} The home page of a docs-homed site.
 @returns {pages} The home page's page list: the top-level pages that its
-  sidebar tree lists, in no particular order.
+  sidebar tree is built from, in no particular order.
 */ -}}
 
 {{ range where .RegularPages "Params.toc_root" true -}}
