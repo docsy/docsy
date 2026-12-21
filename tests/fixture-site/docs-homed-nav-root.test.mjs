@@ -175,12 +175,13 @@ test('home tree is narrowed to its page list before sidebar_menu_truncate', () =
 });
 
 // The weights run against the page list's own order, and one entry is hidden.
+// Beta is a regular page that `toc_root: false` alone lists.
 test('home tree orders its entries by weight and leaves toc_hide ones out', () => {
   const r = buildCleanSite('nav-root-order', {
     files: {
       'content/_index.md': fixtureA['content/_index.md'],
       'content/alpha/_index.md': docsSection('Alpha', 3),
-      'content/beta/_index.md': frontMatter({
+      'content/beta.md': frontMatter({
         title: 'Beta',
         weight: 1,
         toc_root: false,
@@ -282,3 +283,22 @@ for (const [mode, env] of Object.entries(modes)) {
     );
   });
 }
+
+test('toc_root: true on a top-level regular page fails the build', () => {
+  const r = buildSite('nav-root-toc-root-page', {
+    files: {
+      'content/_index.md': fixtureA['content/_index.md'],
+      'content/faq.md': frontMatter({
+        title: 'FAQ',
+        type: 'docs',
+        toc_root: true,
+      }),
+    },
+  });
+  assert.notEqual(r.status, 0, 'hugo build fails');
+  assert.match(
+    r.stdout + r.stderr,
+    /\/faq: toc_root: true is for a section/,
+    'error names the page and the key',
+  );
+});
