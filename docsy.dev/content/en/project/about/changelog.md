@@ -183,18 +183,22 @@ history since 0.18.1][].
 
 [**Experimental**](#experimental):
 
-- FIXME: entry for the sidebar of docs-homed sites ([#2971][]).
+- **[Docs-homed sites][ug-docs-homed]**: added their sidebar, rooted at the home
+  page unless a top-level section sets `toc_hide` ([#2971][]). The `toc_root`
+  parameter, unsupported since 0.15.0, has no defined effect ([#2410][]).
 
 **For maintainers**:
 
 - ...
 
+[#2410]: https://github.com/docsy/docsy/issues/2410
 [#2449]: https://github.com/docsy/docsy/issues/2449
 [#2926]: https://github.com/docsy/docsy/issues/2926
 [#2971]: https://github.com/docsy/docsy/issues/2971
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
+[ug-docs-homed]: /docs/content/adding-content/#docs-homed-sites
 [ug-section-index]: /docs/content/adding-content/#docs-section-landing-pages
 
 ## v0.18.1 {#v0.18.1}
@@ -381,7 +385,7 @@ full list of changes, see the [0.18.0][] release page or the [git history since
 [project-branch-model]: /project/build/git-repo/#branch-model
 [project-script-loading]: /project/design/script-loading/
 [ug-discovery]: /docs/content/agent-support/#discovery
-[ug-doc-rooted]: /docs/content/adding-content/#agent-support
+[ug-doc-rooted]: /docs/content/agent-support/#llms-txt
 [ug-algolia]: /docs/content/search/#customizing-algolia-templates
 [ug-plugins]: /docs/content/plugins/
 [ug-plugin-authoring]: /docs/content/plugins/#add-a-custom-script

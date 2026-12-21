@@ -133,75 +133,54 @@ You can find out much more about how Hugo page layouts work in
 [Hugo Templates](https://gohugo.io/templates/). The rest of this page tells you
 about how to add content and use each of Docsy's templates.
 
-## Doc-rooted project <a id="alternative-site-structure"></a> {#doc-rooted-sites}
+## Docs-homed sites <a id="doc-rooted-sites"></a> <a id="alternative-site-structure"></a>
 
 {{%_param BADGE EXPERIMENTAL info %}}
 
-> FIXME: this section describes doc-rooted sites v1, the `permalinks`
-> convention. On a v2 site ([#2971][]), the home page has `type: docs`.
+A **docs-homed site** is a site whose [home page][] is a `docs` page, that is, a
+page of [content type][] `docs`. Its documentation starts at the [site root][]:
+the home page is the documentation's first page, and documentation URLs have no
+`/docs/` prefix.
 
-A **doc-rooted** Hugo [project][] follows a Docsy _convention_ that publishes
-each site's top-level `docs` section at the [site root][]: documentation URLs
-lose their `/docs/` prefix, and the project needs no hand-built home page.
+### Set up
 
-### How it works
+Put your documentation at the content root rather than in a `docs` directory.
+Hugo then no longer gives it the `docs` type
+([Content sections and templates](#content-sections-and-templates)), so declare
+the type in the front matter of:
 
-Hugo gives each page:
+- The home page, `content/_index.md`, one per language: `type: docs`
+- Each top-level section of documentation, such as
+  `content/get-started/_index.md`: `cascade: { type: docs }`, which covers the
+  section page and the pages under it
+- Each top-level regular page of documentation, such as `content/faq.md`:
+  `type: docs`
 
-- A [logical path][] (its place in the site's [logical tree][]), the terms in
-  which `GetPage` and `.Site.Home` work.
-- A [permalink][], where the page is published.
+Declare the type section by section rather than in a `cascade` from the home
+page, which would also reach the 404 page, taxonomy pages, and the site's other
+sections.
 
-The convention leaves the `docs` section at logical path `/docs` and moves its
-permalinks to the site root.
+### Sidebar {#docs-homed-sidebar}
 
-Two key terms:
+On a docs-homed site, a page's [sidebar][] tree is rooted at the home page,
+unless the page is in a top-level section that sets `toc_hide`: that section
+then keeps its own sidebar tree, for itself and its pages. The rule is the same
+in both [chrome build modes][].
 
-- **Home page**: Hugo's name for the root of a site's [logical tree][]. It's the
-  only page of kind `home` in the tree.
-- **Root page**: the page published at the site root, which is normally the home
-  page; on a doc-rooted site, it is the `docs` [section page][].
-
-`.Site.Home` still returns the home page, so the theme selects the root page
-itself ([root page design][]).
-
-### Create a doc-rooted project
-
-Redefine the `docs` section [permalinks][] in your [project configuration][]:
-
-```yaml
-permalinks:
-  page:
-    docs: /:sections[1:]/:slug/
-  section:
-    docs: /:sections[1:]
-```
-
-Then stop the home page from rendering, since the `docs` section page now
-publishes at its URL. Add this front matter to each home page file (one per
-language):
+The home page's sidebar tree holds every top-level page and section, whatever
+its type: set [`toc_hide`][] on those to leave out. For example, to give a blog
+its own sidebar tree:
 
 ```yaml
-build: { render: link }
+# content/blog/_index.md
+toc_hide: true
 ```
 
-Nothing moves on disk: the page files stay in the `docs` section directory. For
-a doc-rooted variant of this site, see the [Doc-rooted example][]. A project set
-up before 0.15.0 with a `cascade` of `type: docs` must migrate to this
-configuration; for the steps, see the [0.15.0 release
-post][docs-only-migration].
+Set the parameter in the section's own front matter, not in a `cascade`:
+cascaded to the section's pages, it hides each of them from the sidebar.
 
-### Add agent support {#agent-support}
-
-To publish [`llms.txt`][], add `LLMS` to the `docs` section page's `outputs`
-(one section page per language). A page's `outputs` [replace those configured
-for its kind][outputs-replace], so list the section formats too, for example
-`[HTML, RSS, print, markdown, LLMS]`.
-
-### Check for path conflicts
-
-Pages outside `docs` can collide with docs pages. Build with
-`--printPathWarnings` to have Hugo report duplicate output paths.
+For a narrower sidebar within a section that stays in the home page's tree, see
+[Section as sidebar root][].
 
 ## Page front matter
 
@@ -975,31 +954,23 @@ sitemap:
 To learn more about configuring sitemaps, see [Sitemap Templates][].
 
 <!-- prettier-ignore-start -->
-[#2971]: https://github.com/docsy/docsy/issues/2971
 [alerts]: https://gohugo.io/render-hooks/blockquotes/#basic-alert-syntax
 [attributes]: https://gohugo.io/content-management/markdown-attributes/
+[chrome build modes]: /docs/deployment/chrome/
 [commonmark]: https://spec.commonmark.org/
 [content type]: https://gohugo.io/quick-reference/glossary/#content-type
-[Doc-rooted example]: https://doc-rooted--docsydocs.netlify.app
-[docs-only-migration]: /blog/2026/0.15.0/#doc-rooted-sites-actions
 [Emojis]: https://gohugo.io/quick-reference/emojis/
 [extensions]: https://gohugo.io/configuration/markup/#extensions
 [formats]: https://gohugo.io/content-management/formats/
 [GFM]: https://github.github.com/gfm/
 [Goldmark]: https://github.com/yuin/goldmark
-[`llms.txt`]: /docs/content/agent-support/#llms-txt
-[logical path]: https://gohugo.io/quick-reference/glossary/#logical-path
-[logical tree]: https://gohugo.io/quick-reference/glossary/#logical-tree
+[home page]: https://gohugo.io/quick-reference/glossary/#home-page
 [Look and Feel]: /docs/content/lookandfeel/
-[outputs-replace]: /docs/content/agent-support/#opt-out
-[permalink]: https://gohugo.io/quick-reference/glossary/#permalink
-[permalinks]: https://gohugo.io/configuration/permalinks/
-[project]: https://gohugo.io/quick-reference/glossary/#project
-[project configuration]: https://gohugo.io/configuration/introduction/
 [render hooks]: https://gohugo.io/render-hooks/introduction/
-[root page design]: /project/design/root-page/
-[section page]: https://gohugo.io/quick-reference/glossary/#section-page
+[Section as sidebar root]: /docs/content/navigation/#sidebar-root
 [shortcodes]: https://gohugo.io/content-management/shortcodes/
+[sidebar]: /docs/content/navigation/#side-nav
 [site root]: https://gohugo.io/quick-reference/glossary/#site-root
 [Sitemap Templates]: https://gohugo.io/templates/sitemap-template/
+[`toc_hide`]: /docs/content/navigation/#side-nav
 <!-- prettier-ignore-end -->

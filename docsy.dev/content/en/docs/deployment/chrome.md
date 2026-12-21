@@ -43,14 +43,9 @@ other pages carry a placeholder that the browser fills from the donor page.
 Clients without JavaScript (some search crawlers included) see only the donor
 pages' chrome. The donors:
 
-> FIXME: neither of the donor definitions below is correct as stated, and won't
-> be until the doc updates for doc-rooted sites v2 are completed.
-
-- **Navbar and footer**: each language's **[root page][]** (the home page, or
-  the `docs` section page on a doc-rooted site).
-- **Left-nav**: the page's first section, that is, the docs section page; on a
-  site whose home page has `type: docs` (the pre-0.15 shape), the home page,
-  unless its left-nav hides the page's top-level section (`toc_hide`).
+- **Navbar and footer**: each language's home page.
+- **Left-nav**: the root of the page's sidebar tree: its top-level section page,
+  or as set for a [docs-homed site][docs-homed].
 
 ## What `shared` mode keeps reachable
 
@@ -60,12 +55,12 @@ The donor pages are chosen to keep chrome links reachable without JavaScript:
   language. The exceptions are the navbar's optional selectors:
   - A [version menu][version-menu] with `version_menu_pagelinks` renders
     per-page links, which the browser restores but a link checker reaches only
-    on the root page.
+    on the home page.
   - The language selector links each page's own translation, which the
     destination language's left-nav already covers; only a full build reaches a
     translation hidden from the left-nav (`toc_hide`). For the restored
     selector, see the [known differences][].
-- **Left-nav** (computed per page): the docs section page carries the full docs
+- **Left-nav** (computed per page): its donor page carries the whole sidebar
   tree. `shared` mode currently targets the **docs** section; other sections
   (such as blog) aren't a validated target yet, so keep `full` for them.
 
@@ -80,19 +75,12 @@ The donor pages are chosen to keep chrome links reachable without JavaScript:
 The restore aims to match a full build, with these exceptions:
 
 - The navbar's language selector is restored by swapping the language prefix of
-  the current page's path ([#2689][]), so:
-  - A page with no translation in a language gets a live link where a full build
-    disables the item.
-  - On a [doc-rooted site][doc-rooted], title-based slugs usually differ across
-    languages, so the restored link misses.
+  the current page's path ([#2689][]), so a page with no translation in a
+  language gets a live link where a full build disables the item.
 - The restored navbar marks one entry active, the longest match for the current
   path, where a full build marks every entry whose page contains it ([#2689][]):
-  - With nested menu entries, a parent entry loses its active state on pages
-    under a child entry; on a [doc-rooted site][doc-rooted], the docs entry
-    under any docs subsection with its own entry.
-  - On a doc-rooted site, the docs entry is active on non-docs pages that no
-    other entry covers, such as taxonomy and 404 pages (its URL, the language
-    root, prefixes every path), where a full build marks none.
+  with nested menu entries, a parent entry loses its active state on pages under
+  a child entry.
 - A [scoped sidebar][sidebar-root] (`sidebar_root_for`) restores the right links
   and active state, but its re-rooted subtree differs structurally from a full
   build (an extra wrapper element, renumbered `ul` levels), which can show as
@@ -151,22 +139,20 @@ Two limits of the per-page setting:
 - It doesn't make the page complete without JavaScript on a large site: above
   [`sidebar_cache_limit`][sidebar-cache], the left-nav is the cached site-wide
   one, shipped hidden and revealed by script, on `full` pages too.
-- Below `sidebar_cache_limit`, setting it on a left-nav donor page (a `docs`
-  section page) leaves that page's own active state in the nav that other pages
-  restore from it: the restored nav then marks both the donor and the current
-  page active.
+- Below `sidebar_cache_limit`, setting it on a left-nav donor page leaves that
+  page's own active state in the nav that other pages restore from it: the
+  restored nav then marks both the donor and the current page active.
 
 <!-- prettier-ignore-start -->
 [#2689]: https://github.com/docsy/docsy/issues/2689
 [app-shell]: https://developer.chrome.com/blog/app-shell
 [chrome]: https://www.nngroup.com/articles/browser-and-gui-chrome/
-[doc-rooted]: /docs/content/adding-content/#doc-rooted-sites
+[docs-homed]: /docs/content/adding-content/#docs-homed-sidebar
 [donor page]: #donor-pages
 [experimental]: /project/about/changelog/#experimental
 [hugo-env-config]: https://gohugo.io/configuration/introduction/#environment-variables
 [known differences]: #known-differences-from-a-full-build
 [mpa]: https://web.dev/learn/pwa/architecture/
-[root page]: /docs/content/adding-content/#how-it-works
 [sidebar-cache]: /docs/content/navigation/#side-nav-options
 [sidebar-root]: /docs/content/navigation/#sidebar-root
 [version-menu]: /docs/content/versioning/#adding-a-version-drop-down-menu

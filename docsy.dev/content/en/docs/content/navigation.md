@@ -300,7 +300,10 @@ description: >
 {{% /tab %}} {{< /tabpane >}}
 
 To hide a page or section from the left navigation menu, set `toc_hide: true` in
-the front matter.
+the front matter. For its effect on a top-level section of a docs-homed site,
+see [Sidebar][docs-homed-sidebar].
+
+[docs-homed-sidebar]: /docs/content/adding-content/#docs-homed-sidebar
 
 To hide a page from the section summary on a
 [docs section landing page](/docs/content/adding-content/#docs-section-landing-pages),

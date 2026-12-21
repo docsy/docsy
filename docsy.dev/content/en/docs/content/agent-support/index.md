@@ -145,11 +145,6 @@ outputs:
   section: [HTML, RSS, print, markdown]
 ```
 
-> [!IMPORTANT]
->
-> For a [doc-rooted site][], see the [doc-rooted `llms.txt`
-> setup][doc-rooted-agent-support] instead.
-
 For this site's `llms.txt`, see
 [`{{% _root-llms-txt-path %}}`](<{{% _root-llms-txt-path %}}>).
 
@@ -161,7 +156,7 @@ Agents find your Markdown content through:
   Markdown version of the page.
 - **`describedby` link**: when the site publishes `llms.txt`, page heads include
   a `rel="describedby"` link to it, as the [llms.txt proposal][llmstxt.org] (v2)
-  recommends; its `href` is the root page's `llms.txt` permalink, the same on
+  recommends; its `href` is the home page's `llms.txt` permalink, the same on
   every page. Projects that override the theme's `head.html` partial need to add
   the link themselves.
 - **In-body directive**: when the site publishes `llms.txt`, each page body
@@ -178,14 +173,8 @@ Docsy's templates for the two outputs are:
 - [`layouts/all.llms.txt`][] ([`llms.txt`](#llms-txt))
 
 Both follow Hugo's [template lookup rules][lookup], so your project's `layouts/`
-overrides them. For `llms.txt`, override `all.llms.txt`, or add a template named
-for the site root page's kind:
-
-- [`home`][home-tmp-type] for regular sites: `layouts/home.llms.txt` (or
-  `index.llms.txt`)
-- [`section`][section-tmp-type] for doc-rooted sites: `layouts/section.llms.txt`
-  for every section, or `layouts/TYPE/section.llms.txt` for sections of one
-  [type][] (`docs`, unless the page sets `type`)
+overrides them. For `llms.txt`, override `all.llms.txt`, or add a
+[`home`][home-tmp-type] template: `layouts/home.llms.txt` (or `index.llms.txt`).
 
 ## Server-side support
 
@@ -227,8 +216,6 @@ For details on how these checks are configured, see
 
 <!-- prettier-ignore-start -->
 [afdocs]: https://afdocs.dev/
-[doc-rooted site]: /docs/content/adding-content/#doc-rooted-sites
-[doc-rooted-agent-support]: /docs/content/adding-content/#agent-support
 [experimental]: /project/about/changelog/#experimental
 [home-tmp-type]: https://gohugo.io/templates/types/#home
 [`layouts/all.llms.txt`]: https://github.com/docsy/docsy/blob/main/theme/layouts/all.llms.txt
@@ -241,9 +228,7 @@ For details on how these checks are configured, see
 [output formats]: https://gohugo.io/configuration/output-formats/
 [outputs]: https://gohugo.io/configuration/outputs/
 [project]: https://gohugo.io/quick-reference/glossary/#project
-[section-tmp-type]: https://gohugo.io/templates/types/#section
 [shortcode-md-variants]: /docs/content/shortcodes/#markdown-output-variants
 [site]: https://gohugo.io/quick-reference/glossary/#site
 [site root]: https://gohugo.io/quick-reference/glossary/#site-root
-[type]: https://gohugo.io/content-management/front-matter/#type
 <!-- prettier-ignore-end -->
