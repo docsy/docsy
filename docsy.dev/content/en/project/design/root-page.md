@@ -7,10 +7,10 @@ description: >-
 
 ## Selection rule
 
-[`_partials/td/root-page.html`][partial] returns a site's [root page][]: it
-takes a `Site` and returns the page at logical path `/docs` when the URL of its
-`html` output format equals the home page's, otherwise the home. Consumers share
-the result through `partialCached`, which caches per site.
+[`_partials/td/root-page.html`][partial] returns a site's root page: it takes a
+`Site` and returns the page at logical path `/docs` when the URL of its `html`
+output format equals the home page's, otherwise the home. Consumers share the
+result through `partialCached`, which caches per site.
 
 ## Consumers
 
@@ -87,7 +87,7 @@ The design leaves these unresolved:
   home, so `llms.txt` discovery follows the home, while the chrome's self-test
   makes that section the donor; Hugo need not warn (a link-only home leaves no
   duplicate output).
-- Two pages publishing the same root URL: a [path conflict][] of the site's own.
+- Two pages publishing the same root URL: a path conflict of the site's own.
 - A doc-rooted language without a `/docs` section: it has no root page, so
   `llms.txt` lists the language at an unpublished URL, and the site root that
   shared chrome names as donor serves nothing.
@@ -118,10 +118,8 @@ The design leaves these unresolved:
 [#2875]: https://github.com/docsy/docsy/issues/2875
 [chrome build mode]: /docs/deployment/chrome/
 [Discovery]: /docs/content/agent-support/#discovery
-[doc-rooted site]: /docs/content/adding-content/#doc-rooted-sites
+[doc-rooted site]: /blog/2026/0.15.0/#doc-rooted-sites
 [donor page]: /docs/deployment/chrome/#donor-pages
 [outputs]: https://gohugo.io/configuration/outputs/
-[path conflict]: /docs/content/adding-content/#check-for-path-conflicts
 [partial]: https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/root-page.html
-[root page]: /docs/content/adding-content/#how-it-works
 <!-- prettier-ignore-end -->

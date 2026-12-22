@@ -248,59 +248,28 @@ You can find a complete list of icons to use in the
 [FontAwesome documentation](https://fontawesome.com/icons?d=gallery&p=2). Docsy
 includes the free FontAwesome icons by default.
 
-## Side navigation {#side-nav}
+## Sidebar navigation <a id="side-nav"></a> {#sidebar}
 
-A side nav[^formerly_section_menu] for section navigation is shown in the left
+A sidebar[^formerly_section_menu] for section navigation is shown in the left
 panel of the `docs` and `blog` pages. It is automatically built from the
-`content` tree. Like the navbar, it is ordered by page or section index `weight`
-(or by page creation `date` if `weight` is not set), with the page or index's
-`Title`, or `linkTitle` if different, as its link title in the menu. If a
-section subfolder has pages other than `_index.md` or `_index.html`, those pages
-will appear as a submenu, again ordered by `weight`. For example, here's the
-metadata for this page showing its `weight` and `title`:
+`content` tree.
+
+By default, a page's sidebar shows the tree of the page's top-level section. On
+a [docs-homed site][], it shows the tree of the whole site from the home page
+down, except on the pages of a top-level section
+[hidden from the sidebar](#hide-sidebar-entries), which keeps a sidebar of its
+own.
+
+Entries follow Hugo's [default sort order][]: by page `weight`, then by `date`,
+newest first. An entry's text is the page's `linkTitle`, or its `title` when it
+has none. A section's pages appear as a submenu under its entry.
 
 [^formerly_section_menu]: Formerly named the "section menu".
 
-{{< tabpane text=true >}} {{< tab header="Front matter:" disabled=true />}}
-{{% tab header="toml" lang="toml" %}}
+### Hide entries from the sidebar {#hide-sidebar-entries}
 
-```toml
-title = "Navigation and Search"
-linkTitle = "Navigation and Search"
-date = 2017-01-05T00:00:00.000Z
-weight = 3
-description = '''
-Customize site navigation and search for your Docsy site.
-'''
-```
-
-{{% /tab %}} {{% tab header="yaml" lang="yaml" %}}
-
-```yaml
-title: 'Navigation and Search'
-linkTitle: 'Navigation and Search'
-date: 2017-01-05
-weight: 3
-description: >
-  Customize site navigation and search for your Docsy site.
-```
-
-{{% /tab %}} {{% tab header="json" lang="json" %}}
-
-```json
-{
-  "title": "Navigation and Search",
-  "linkTitle": "Navigation and Search",
-  "date": "2017-01-05T00:00:00.000Z",
-  "weight": 3,
-  "description": "Customize site navigation and search for your Docsy site.\n"
-}
-```
-
-{{% /tab %}} {{< /tabpane >}}
-
-To hide a page or section from the left navigation menu, set `toc_hide: true` in
-the front matter.
+To hide a page or section from the sidebar, set `toc_hide: true` in the front
+matter.
 
 To hide a page from the section summary on a
 [docs section landing page](/docs/content/adding-content/#docs-section-landing-pages),
@@ -346,12 +315,11 @@ description: >
 
 {{% /tab %}} {{< /tabpane >}}
 
-### Side-nav options
+### Sidebar options <a id="side-nav-options"></a>
 
-By default, the side nav shows the current section fully expanded all the way
-down. This may make the left nav too long and difficult to scan for bigger
-sites. Try setting site parameter `ui.sidebar_menu_compact = true` in
-`hugo.toml`.
+By default, the sidebar shows the current section fully expanded all the way
+down. This may make the sidebar too long and difficult to scan for bigger sites.
+Try setting site parameter `ui.sidebar_menu_compact = true` in `hugo.toml`.
 
 With the compact menu (`.ui.sidebar_menu_compact = true`), only the current
 page's ancestors, siblings and direct descendants are shown. You can use the
@@ -820,18 +788,18 @@ For details, see [scroll styles][].
 [^might-not-scroll]:
     If the target is already visible, the page might not scroll.
 
-[configuration file]:
-  https://gohugo.io/configuration/introduction/#configuration-file
+<!-- prettier-ignore-start -->
+[configuration file]: https://gohugo.io/configuration/introduction/#configuration-file
+[default sort order]: https://gohugo.io/quick-reference/glossary/#default-sort-order
+[docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [fragment]: https://gohugo.io/quick-reference/glossary/#fragment
-[heading IDs are auto-generated]:
-  https://gohugo.io/configuration/markup/#parserautoheadingid
+[heading IDs are auto-generated]: https://gohugo.io/configuration/markup/#parserautoheadingid
 [hook]: https://gohugo.io/templates/render-hooks/
-[layouts/_partials/td/render-heading.html]:
-  https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/render-heading.html
+[layouts/_partials/td/render-heading.html]: https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/render-heading.html
 [Markdown attributes]: https://gohugo.io/content-management/markdown-attributes/
 [menu]: https://gohugo.io/content-management/menus/
 [menus]: https://gohugo.io/content-management/menus/
 [Multi-language support]: /docs/language/
-[scroll styles]:
-  https://github.com/docsy/docsy/blob/main/theme/assets/scss/td/_scroll.scss
+[scroll styles]: https://github.com/docsy/docsy/blob/main/theme/assets/scss/td/_scroll.scss
 [shared-chrome]: /docs/deployment/chrome/
+<!-- prettier-ignore-end -->
