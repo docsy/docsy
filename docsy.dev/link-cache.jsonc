@@ -3758,12 +3758,17 @@
   },
   "https://gohugo.io/configuration/module/#default-mounts": {
     "result": "error",
-    "when": "2026-12-21T04:24:46Z",
+    "when": "2026-12-21T23:29:01Z",
     "via": "lychee",
   },
   "https://gohugo.io/configuration/module/#files": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/configuration/module/#mounts-1": {
+    "result": 200,
+    "when": "2026-12-22T00:20:24Z",
     "via": "lychee",
   },
   "https://gohugo.io/configuration/module/#settings": {

@@ -223,7 +223,7 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [0.18]: <{{% param docsyReleaseVers %}}/>
 [0.18-upgrade]: <{{% param docsyReleaseVers %}}/#upgrade>
 [check]: /docs/update/#check
-[default-mounts]: https://gohugo.io/configuration/module/#default-mounts
+[default-mounts]: https://gohugo.io/configuration/module/#mounts-1
 [every action]: #upgrade-summary
 [hugo-0.165.0]: https://github.com/gohugoio/hugo/releases/tag/v0.165.0
 [hugo-0.166.0]: https://github.com/gohugoio/hugo/releases/tag/v0.166.0
