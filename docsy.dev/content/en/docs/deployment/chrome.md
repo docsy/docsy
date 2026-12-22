@@ -43,8 +43,8 @@ other pages carry a placeholder that the browser fills from the donor page.
 Clients without JavaScript (some search crawlers included) see only the donor
 pages' chrome. The donors:
 
-- **Navbar and footer**: each language's home page, including its `/page/N/`
-  pages if it's paginated.
+- **Navbar and footer**: each language's home page.
+  - If the home page is paginated, its `/page/N/` pages keep theirs too.
 - **Left-nav**: the root of the page's [sidebar tree][sidebar-tree].
 
 ## What `shared` mode keeps reachable
