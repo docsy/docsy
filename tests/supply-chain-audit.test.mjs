@@ -670,8 +670,9 @@ test('workflows: installs are locked and credential-isolated, action pins full-v
     [
       'command = "npm run _netlify:prepare && npm run -C docsy.dev build:preview"',
       'command = "npm run _netlify:prepare && npm run -C docsy.dev build:production"',
+      'command = "npm run _netlify:prepare && npm run docs-homed -- -C docsy.dev build:preview"',
     ].sort(),
-    'Netlify build commands are the two reviewed chains',
+    'Netlify build commands are the reviewed chains',
   );
 
   let runSteps = 0;
