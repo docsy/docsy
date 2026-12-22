@@ -3371,6 +3371,11 @@
     "when": "2026-12-07T04:27:02Z",
     "via": "lychee",
   },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.169.0": {
+    "result": 200,
+    "when": "2026-12-22T23:50:04Z",
+    "via": "lychee",
+  },
   "https://github.com/gohugoio/hugoThemesSiteBuilder#theme-configuration": {
     "result": 200,
     "when": "2026-12-14T04:31:40Z",
