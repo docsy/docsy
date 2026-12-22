@@ -18,7 +18,8 @@ Guide: https://www.docsy.dev/docs/deployment/chrome/
   {{ else -}}
     {{/* The current render is tested by elimination over the alternatives, not
       with _partials/outputformat.html, which misreports pages that have an LLMS
-      output. */ -}}
+      output. If a site marks HTML as `notAlternative`, every render of the home
+      page passes. */ -}}
     {{ $html := $p.OutputFormats.Get "html" -}}
     {{ $isHtmlRender := and $html (not ($p.AlternativeOutputFormats.Get "html")) -}}
     {{ $render = and $isHtmlRender $p.IsHome -}}
