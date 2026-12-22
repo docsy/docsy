@@ -32,10 +32,13 @@ const mergeBase = execFileSync('git', ['merge-base', base, 'HEAD'], {
 console.log(`Base theme: ${mergeBase}, the merge base of ${base} and HEAD`);
 // The theme mounts Bootstrap and Font Awesome from its own node_modules, so
 // the merge base's theme gets its own install, by its own script.
-execSync(
-  `git archive ${mergeBase} theme package.json .npmrc | tar -x -C ${JSON.stringify(mergeBaseTree)}`,
+const tar = `${mergeBaseTree}.tar`;
+execFileSync(
+  'git',
+  ['archive', '-o', tar, mergeBase, 'theme', 'package.json', '.npmrc'],
   { cwd: repoRoot },
 );
+execFileSync('tar', ['-xf', tar, '-C', mergeBaseTree]);
 execSync('npm run --silent install:theme-deps', {
   cwd: mergeBaseTree,
   stdio: 'inherit',
