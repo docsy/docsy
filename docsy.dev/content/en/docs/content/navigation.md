@@ -299,11 +299,11 @@ description: >
 
 {{% /tab %}} {{< /tabpane >}}
 
-### Hiding entries from the sidebar {#hide-sidebar-entries}
+### Hide entries from the sidebar {#hide-sidebar-entries}
 
 To hide a page or section from the sidebar, set `toc_hide: true` in the front
-matter. For its effect on a top-level section of a docs-homed site, see [Sidebar
-customization][docs-homed-sidebar].
+matter. For its effect on a top-level section of a docs-homed site, see
+[Customize the sidebar][docs-homed-sidebar].
 
 To hide a page from the section summary on a
 [docs section landing page](/docs/content/adding-content/#docs-section-landing-pages),

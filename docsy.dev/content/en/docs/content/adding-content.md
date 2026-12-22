@@ -778,7 +778,7 @@ follows:
 > page, which would also reach the 404 page, taxonomy pages, and the site's
 > other sections.
 
-### Adding a blog and other top-level sections {#adding-blog-and-more}
+### Add a blog and other top-level sections {#adding-blog-and-more}
 
 Sometimes docs-only sites grow to include a blog, community page, even other
 documentation sections such as an API reference.
@@ -788,15 +788,15 @@ documentation sections such as an API reference.
 site. For another documentation section, declare its type as in the last row of
 [the table above](#docs-content-type).
 
-### Sidebar customization {#docs-homed-sidebar}
+### Customize the sidebar {#docs-homed-sidebar}
 
 By default, every top-level page and section appears in the home page's sidebar,
 which is what you want for a docs-only site.
 
 For a docs-homed site with other sections, you may want to customize the sidebar
 to include only the main documentation, and hide other top-level sections. Do
-this as you would for a standard Docsy site. For details, see [Hiding entries
-from the sidebar][hide-sidebar-entries].
+this as you would for a standard Docsy site. For details, see [Hide entries from
+the sidebar][hide-sidebar-entries].
 
 > [!CAUTION]
 >
