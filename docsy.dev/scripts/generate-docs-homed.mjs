@@ -90,7 +90,9 @@ function dropDocsPrefix(text) {
 }
 
 function writeConfig() {
-  // The mount of content/fr, a landing page alone, is left without a folder.
+  // The original mount of content/fr holds only the French landing page, which
+  // isn't generated. Hugo skips a mount without a folder, and the French site
+  // gets its home page from the content/en mount, as it does its other pages.
   const config = dropDocsPrefix(
     readFileSync('config/_default/hugo.yaml', 'utf8'),
   ).replace(/(source: .*)content\//g, `$1${out}/content/`);
