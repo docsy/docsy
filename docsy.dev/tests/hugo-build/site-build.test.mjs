@@ -10,7 +10,7 @@ const tmpDir = join(siteDir, 'tmp');
 
 // Build the real site to a throwaway destination under the gitignored `tmp/` so
 // this probe build never clobbers the published `public/` that `test:base`
-// produces and other tests (e.g. published-head) read.
+// produces and other tests read.
 function buildSite() {
   mkdirSync(tmpDir, { recursive: true });
   const destDir = mkdtempSync(join(tmpDir, 'site-build-'));

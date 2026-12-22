@@ -82,7 +82,7 @@ function dropDocsPrefixFromLinks() {
   }
 }
 
-// Skips `aliases`, which name old URLs.
+// Doesn't match an alias, `[/docs/PAGE]`: it names an old URL.
 function dropDocsPrefix(text) {
   return text.replace(/(?<=[\s("])\/docs(?![\w-])\/?/g, '/');
 }
