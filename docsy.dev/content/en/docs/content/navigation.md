@@ -260,52 +260,11 @@ down, except on the pages of a top-level section
 [hidden from the sidebar](#hide-sidebar-entries), which keeps a sidebar of its
 own.
 
-Like the navbar, the sidebar is ordered by page or section index `weight` (or by
-page creation `date` if `weight` is not set), with the page or index's `Title`,
-or `linkTitle` if different, as its link title in the menu. If a section
-subfolder has pages other than `_index.md` or `_index.html`, those pages will
-appear as a submenu, again ordered by `weight`. For example, here's the metadata
-for this page showing its `weight` and `title`:
+Entries follow Hugo's [default sort order][]: by page `weight`, then by `date`,
+newest first. An entry's text is the page's `linkTitle`, or its `title` when it
+has none. A section's pages appear as a submenu under its entry.
 
 [^formerly_section_menu]: Formerly named the "section menu".
-
-{{< tabpane text=true >}} {{< tab header="Front matter:" disabled=true />}}
-{{% tab header="toml" lang="toml" %}}
-
-```toml
-title = "Navigation and Search"
-linkTitle = "Navigation and Search"
-date = 2017-01-05T00:00:00.000Z
-weight = 3
-description = '''
-Customize site navigation and search for your Docsy site.
-'''
-```
-
-{{% /tab %}} {{% tab header="yaml" lang="yaml" %}}
-
-```yaml
-title: 'Navigation and Search'
-linkTitle: 'Navigation and Search'
-date: 2017-01-05
-weight: 3
-description: >
-  Customize site navigation and search for your Docsy site.
-```
-
-{{% /tab %}} {{% tab header="json" lang="json" %}}
-
-```json
-{
-  "title": "Navigation and Search",
-  "linkTitle": "Navigation and Search",
-  "date": "2017-01-05T00:00:00.000Z",
-  "weight": 3,
-  "description": "Customize site navigation and search for your Docsy site.\n"
-}
-```
-
-{{% /tab %}} {{< /tabpane >}}
 
 ### Hide entries from the sidebar {#hide-sidebar-entries}
 
@@ -831,6 +790,7 @@ For details, see [scroll styles][].
 
 <!-- prettier-ignore-start -->
 [configuration file]: https://gohugo.io/configuration/introduction/#configuration-file
+[default sort order]: https://gohugo.io/quick-reference/glossary/#default-sort-order
 [docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [fragment]: https://gohugo.io/quick-reference/glossary/#fragment
 [heading IDs are auto-generated]: https://gohugo.io/configuration/markup/#parserautoheadingid
