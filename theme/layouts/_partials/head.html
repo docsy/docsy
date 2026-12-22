@@ -41,7 +41,7 @@
 {{/* llms.txt spec v2 discovery link. The alternates loop above can't supply
   it: it lists this page's own formats, and LLMS is `notAlternative` (llms.txt
   describes the site; it isn't a version of this page). */ -}}
-{{ with (partialCached "td/root-page.html" site).OutputFormats.Get "LLMS" -}}
+{{ with site.Home.OutputFormats.Get "LLMS" -}}
 <link rel="describedby" href="{{ .Permalink | safeURL }}">
 {{ end -}}
 

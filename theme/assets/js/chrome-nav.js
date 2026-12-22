@@ -349,7 +349,7 @@
   }
 
   // Fetch a donor page (cached across the session) and hand its parsed Document
-  // to `callback`. Used to restore the navbar and footer from the root page.
+  // to `callback`. Used to restore the navbar and footer from the home page.
   function withDonorDoc(url, callback) {
     const cached = readCache('doc:' + url);
     if (cached) {

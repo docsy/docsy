@@ -17,7 +17,7 @@ Template design:
 {{ $needSeparator = true -}}
 {{ end -}}
 
-{{ with (partialCached "td/root-page.html" site).OutputFormats.Get "LLMS" }}
+{{ with site.Home.OutputFormats.Get "LLMS" }}
 {{- if $needSeparator }}
 ---
 {{ end }}

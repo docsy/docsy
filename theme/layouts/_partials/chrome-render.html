@@ -3,7 +3,6 @@ Reports whether a chrome region renders on a page under the td.chrome build
 mode (site-wide, or per page in front matter): in shared mode, each region
 renders on its donor page only, and a page set to full keeps its own.
 Guide: https://www.docsy.dev/docs/deployment/chrome/
-Navbar/footer donor: https://www.docsy.dev/project/design/root-page/
 
 @param {page} page The page being rendered.
 @param {string} region The region: navbar, footer, or sidebar.
@@ -21,9 +20,8 @@ Navbar/footer donor: https://www.docsy.dev/project/design/root-page/
       with _partials/outputformat.html, which misreports pages that have an LLMS
       output. */ -}}
     {{ $html := $p.OutputFormats.Get "html" -}}
-    {{ $home := $p.Site.Home.OutputFormats.Get "html" -}}
     {{ $isHtmlRender := and $html (not ($p.AlternativeOutputFormats.Get "html")) -}}
-    {{ $render = and $isHtmlRender $home (eq $html.RelPermalink $home.RelPermalink) -}}
+    {{ $render = and $isHtmlRender $p.IsHome -}}
   {{ end -}}
 {{ end -}}
 {{ return $render -}}

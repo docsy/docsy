@@ -198,6 +198,6 @@ test('shared mode validates the request-path fallback when the hint is absent', 
   assert.equal(
     regionOf(atHostile, '.td-navbar', opts),
     regionOf(normalize(full.publicFile('index.html')), '.td-navbar', opts),
-    'hostile request path restores the root page navbar',
+    'hostile request path restores the home page navbar',
   );
 });

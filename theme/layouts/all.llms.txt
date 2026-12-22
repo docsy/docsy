@@ -1,12 +1,12 @@
-{{ $rootPage := partialCached "td/root-page.html" .Site -}}
-{{ $rootPageURL := $rootPage.Permalink -}}
-{{ with $rootPage.OutputFormats.Get "markdown" -}}
-  {{ $rootPageURL = .Permalink -}}
+{{ $home := .Site.Home -}}
+{{ $homeURL := $home.Permalink -}}
+{{ with $home.OutputFormats.Get "markdown" -}}
+  {{ $homeURL = .Permalink -}}
 {{ end -}}
 
 # {{ .Site.Title -}}
 
-{{ with (or $rootPage.Description .Site.Home.Description) | strings.TrimSpace }}
+{{ with $home.Description | strings.TrimSpace }}
 
 > {{ replace . "\n" "\n> " -}}
 
@@ -14,7 +14,7 @@
 
 ## Site index
 
-- [Home page]( {{- $rootPageURL -}} )
+- [Home page]( {{- $homeURL -}} )
 {{ range .Site.Menus.main -}}
   {{ $url := "" -}}
   {{ $description := "" -}}
@@ -55,16 +55,10 @@
 
   {{- "\n\n" -}}
   {{ range . -}}
-    {{/* Another site than the rendering one, so the call is keyed by it. Hugo
-      hashes a Site by its language, so two sites of one language (the site
-      matrix's version and role dimensions) would share an entry; a Hugo issue
-      for a complete key is planned. */ -}}
-    {{ $site := . -}}
-    {{ $localeRootPage := partialCached "td/root-page.html" $site $site -}}
-    {{ $url := $localeRootPage.Permalink -}}
-    {{ with $localeRootPage.OutputFormats.Get "markdown" -}}
+    {{ $url := .Home.Permalink -}}
+    {{ with .Home.OutputFormats.Get "markdown" -}}
       {{ $url = .Permalink -}}
     {{ end -}}
-    - [{{ $localeRootPage.Language.Label }}]({{ $url }}) {{- "\n" -}}
+    - [{{ .Language.Label }}]({{ $url }}) {{- "\n" -}}
   {{ end -}}
 {{ end -}}
