@@ -448,10 +448,11 @@ commit it.
 ### Docs-homed build
 
 - `test:website` also builds docsy.dev as a [docs-homed site][], from a
-  generated copy of its content.
+  generated copy of its content and `hugo.yaml`.
 - To view it: `npm run docs-homed -- serve`.
-- Its `hugo.yaml` is `_default`'s with a patch applied. When the patch stops
-  applying, update it: `docsy.dev/config/docs-homed/hugo.yaml.patch`.
+- Commit `docsy.dev/config/docs-homed/hugo.yaml.diff`, which shows how that
+  config differs from `_default`'s, when a build changes it. CI fails when it's
+  stale.
 
 ### Sass deprecation warnings
 

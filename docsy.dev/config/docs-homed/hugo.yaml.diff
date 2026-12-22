@@ -1,28 +1,22 @@
-The docs-homed site's hugo.yaml is _default's with this patch applied, by
-scripts/generate-docs-homed.mjs. Edit this file, not the generated one.
+For information: how the generated hugo.yaml differs from _default's.
+Generated too, by scripts/generate-docs-homed.mjs.
 
---- a/config/docs-homed/hugo.yaml
-+++ b/config/docs-homed/hugo.yaml
-@@ -1 +1,3 @@
-+# Generated: _default/hugo.yaml with hugo.yaml.patch applied. Don't edit.
-+
- # cSpell:ignore goldmark markmap plantuml readingtime
-@@ -105,3 +107,3 @@
+@@ params:
        - name: Contributing
 -        url: /docs/contributing/
 +        url: /contributing/
          icon: fa-solid fa-code-fork
-@@ -161,8 +163,4 @@
-   mounts:
--    # French landing page overrides home for fr
+@@ module:
+     # French landing page overrides home for fr
 -    - source: content/fr
--      target: content
--      sites: { matrix: { languages: [fr] } }
++    - source: tmp/docs-homed/content/fr
+       target: content
+@@ module:
      # English content for en and as fallback for fr (other pages)
 -    - source: content/en
 +    - source: tmp/docs-homed/content/en
        target: content
-@@ -186,6 +184,6 @@
+@@ module:
      # cSpell:ignore quang nguyen vinh therato
 -    - source: &bg-img content/en/background-pexels-quang-nguyen-vinh-222549-2131841.jpg
 +    - source: &bg-img tmp/docs-homed/content/en/background-pexels-quang-nguyen-vinh-222549-2131841.jpg
@@ -31,8 +25,7 @@ scripts/generate-docs-homed.mjs. Edit this file, not the generated one.
 -    - source: content/en/about/background-pexels-therato-3472764.jpg
 +    - source: tmp/docs-homed/content/en/about/background-pexels-therato-3472764.jpg
        target: content/tests/blocks-cover/height-full/background.jpg
-@@ -195 +193,4 @@
+@@ module:
        sites: *sites
-+    # Layouts scoped to a docs page's path follow the page
 +    - { source: layouts, target: layouts }
 +    - { source: layouts/docs/content, target: layouts/docs }
