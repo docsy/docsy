@@ -756,7 +756,7 @@ A docs-homed site places documentation pages in the
 [`content` root directory](#content-root-directory), rather than in a `docs/`
 top-level folder.
 
-Outside a `docs/` folder, pages don't get the `docs` layout, and its sidebar,
+Outside a `docs/` folder, pages don't get the `docs` layout and its sidebar
 [by default](#content-sections-and-templates). To give them that layout, set the
 [content type][content-type] of all documentation pages and sections to `docs`
 as follows:
@@ -778,6 +778,8 @@ as follows:
 > Declare the type section by section rather than in a `cascade` from the home
 > page, which would also reach the 404 page, taxonomy pages, and the site's
 > other sections.
+
+<!-- markdownlint-enable no-blanks-blockquote -->
 
 ### Add a blog and other top-level sections {#adding-blog-and-more}
 

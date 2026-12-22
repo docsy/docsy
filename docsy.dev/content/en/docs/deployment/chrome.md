@@ -44,8 +44,7 @@ Clients without JavaScript (some search crawlers included) see only the donor
 pages' chrome. The donors:
 
 - **Navbar and footer**: each language's home page.
-- **Left-nav**: the root of the page's [sidebar tree][sidebar-tree]: its
-  top-level section page, or as set for a docs-homed site.
+- **Left-nav**: the root of the page's [sidebar tree][sidebar-tree].
 
 ## What `shared` mode keeps reachable
 
