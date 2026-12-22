@@ -133,14 +133,21 @@ You can find out much more about how Hugo page layouts work in
 [Hugo Templates](https://gohugo.io/templates/). The rest of this page tells you
 about how to add content and use each of Docsy's templates.
 
-## Docs-homed project <a id="doc-rooted-sites"></a> <a id="alternative-site-structure"></a>
+## Docs-homed site <a id="doc-rooted-sites"></a> <a id="alternative-site-structure"></a>
 
 {{%_param BADGE EXPERIMENTAL info %}}
 
-A **docs-homed** Hugo [project][] is one whose sites each have a `docs` page as
-home page, that is, a home page of [content type][] `docs`. On such a
-**docs-homed site**, the documentation starts at the [site root][]: the home
-page is its first page, and documentation URLs have no `/docs/` prefix.
+A Docsy **docs-homed** site is one whose home page has the `docs` [content
+type][]. A docs-homed Hugo [project][] is one whose sites are all docs-homed.
+
+In the [standard content setup](#content-sections-and-templates), a site's
+documentation is its top-level `docs` section, published under `/docs/`, and the
+home page is a landing page. On a docs-homed site:
+
+- The main documentation starts at the home page, which is its first page in
+  place of a landing page, so its URLs have no `/docs/` prefix.
+- Other top-level sections can be `docs` sections too, such as an API reference,
+  beside sections of other types, such as a blog.
 
 ### Set up
 
@@ -970,7 +977,6 @@ To learn more about configuring sitemaps, see [Sitemap Templates][].
 [Section as sidebar root]: /docs/content/navigation/#sidebar-root
 [shortcodes]: https://gohugo.io/content-management/shortcodes/
 [sidebar]: /docs/content/navigation/#side-nav
-[site root]: https://gohugo.io/quick-reference/glossary/#site-root
 [Sitemap Templates]: https://gohugo.io/templates/sitemap-template/
 [`toc_hide`]: /docs/content/navigation/#side-nav
 <!-- prettier-ignore-end -->
