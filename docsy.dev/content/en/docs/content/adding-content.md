@@ -133,14 +133,14 @@ You can find out much more about how Hugo page layouts work in
 [Hugo Templates](https://gohugo.io/templates/). The rest of this page tells you
 about how to add content and use each of Docsy's templates.
 
-## Docs-homed sites <a id="doc-rooted-sites"></a> <a id="alternative-site-structure"></a>
+## Docs-homed project <a id="doc-rooted-sites"></a> <a id="alternative-site-structure"></a>
 
 {{%_param BADGE EXPERIMENTAL info %}}
 
-A **docs-homed site** is a site whose home page is a `docs` page, that is, a
-page of [content type][] `docs`. Its documentation starts at the [site root][]:
-the home page is the documentation's first page, and documentation URLs have no
-`/docs/` prefix.
+A **docs-homed** Hugo [project][] is one whose sites each have a `docs` page as
+home page, that is, a home page of [content type][] `docs`. On such a
+**docs-homed site**, the documentation starts at the [site root][]: the home
+page is its first page, and documentation URLs have no `/docs/` prefix.
 
 ### Set up
 
@@ -965,6 +965,7 @@ To learn more about configuring sitemaps, see [Sitemap Templates][].
 [GFM]: https://github.github.com/gfm/
 [Goldmark]: https://github.com/yuin/goldmark
 [Look and Feel]: /docs/content/lookandfeel/
+[project]: https://gohugo.io/quick-reference/glossary/#project
 [render hooks]: https://gohugo.io/render-hooks/introduction/
 [Section as sidebar root]: /docs/content/navigation/#sidebar-root
 [shortcodes]: https://gohugo.io/content-management/shortcodes/
