@@ -1,5 +1,11 @@
 // docsy.dev as a docs-homed site (scripts/generate-docs-homed.mjs), built in
 // both chrome modes.
+//
+// TODO: test these once their behavior on a docs-homed site is settled:
+//
+// - The home page's listings: section index, print, and Markdown
+// - The documentation index of llms.txt
+// - The navbar's active entry
 
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
