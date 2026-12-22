@@ -76,4 +76,24 @@ for (const mode of ['full', 'shared']) {
       assert.equal(sidebarRoot(blog), blog, `sidebar root of ${blog}`);
     }
   });
+
+  test(`${mode} mode: pages have their title and content`, () => {
+    for (const [url, title, headingId] of [
+      ['/', 'Welcome to Docsy', 'what-is-docsy'],
+      ['/content/adding-content/', 'Adding Content', 'docs-homed-site'],
+    ]) {
+      const h = page(url);
+      assert.ok(h.includes(`<h1>${title}</h1>`), `title of ${url}`);
+      assert.ok(h.includes(`<h2 id="${headingId}"`), `section of ${url}`);
+    }
+  });
+
+  test(`${mode} mode: inline formulas are typeset`, () => {
+    // Unlike a `math` code block, an inline formula needs the page's own layout.
+    assert.match(
+      page('/content/diagrams-and-formulae/'),
+      /<annotation encoding="application\/x-tex">a \\ne 0<\/annotation>/,
+      'inline formula is typeset',
+    );
+  });
 }
