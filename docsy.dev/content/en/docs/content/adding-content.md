@@ -784,11 +784,6 @@ Add another documentation section as described in
 
 ### Customizing the home page's sidebar {#docs-homed-sidebar}
 
-On a docs-homed site, a page's sidebar tree is rooted at the home page, unless
-the page is in a top-level section that sets `toc_hide`: that section then keeps
-its own sidebar tree, for itself and its pages. The rule is the same in both
-[chrome build modes][].
-
 Some authors prefer that the home page's sidebar tree only includes the site's
 main documentation, and nothing else. To hide any top-level section from the
 home page's sidebar, set `toc_hide: true` in the section's front matter as
@@ -809,6 +804,11 @@ only, just like for standard Docsy sites.
 
 Set the parameter in the section's own front matter, not in a `cascade`:
 cascaded to the section's pages, it hides each of them from the sidebar.
+
+On a docs-homed site, a page's sidebar tree is rooted at the home page, unless
+the page is in a top-level section that sets `toc_hide`: that section then keeps
+its own sidebar tree, for itself and its pages. The rule is the same in both
+[chrome build modes][].
 
 ## Adding static content
 
