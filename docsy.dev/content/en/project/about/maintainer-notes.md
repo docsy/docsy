@@ -450,9 +450,8 @@ commit it.
 - `test:website` also builds docsy.dev as a [docs-homed site][], from a
   generated copy of its content.
 - To view it: `npm run docs-homed -- serve`.
-- After a change to `docsy.dev/config/_default/hugo.yaml`: rerun the test or the
-  command above, and commit the regenerated
-  `docsy.dev/config/docs-homed/hugo.yaml`. No check fails when it's stale.
+- Its `hugo.yaml` is `_default`'s with a patch applied. When the patch stops
+  applying, update it: `docsy.dev/config/docs-homed/hugo.yaml.patch`.
 
 ### Sass deprecation warnings
 

@@ -5,10 +5,8 @@
 //     page in every language.
 //   - Adds the guide's front matter to each top-level page.
 //   - Drops the /docs prefix from links.
-// - Config, in config/docs-homed/hugo.yaml, from _default's:
-//   - Points the content mounts to the generated content, which is how Hugo
-//     finds it.
-//   - Drops the /docs prefix from links.
+// - Config, in config/docs-homed/hugo.yaml: _default's, with the patch beside it
+//   applied, which mounts the generated content.
 //
 // `npm run docs-homed -- SCRIPT`, from the repo root, runs this script, then the
 // site script SCRIPT (`build`, `serve`) with TD_BUILD_CTX=docs-homed, so that
@@ -16,11 +14,11 @@
 //
 // Guide: content/en/docs/content/adding-content.md § Docs-homed site
 
+import { execFileSync } from 'node:child_process';
 import {
   cpSync,
   existsSync,
   globSync,
-  mkdirSync,
   readdirSync,
   readFileSync,
   rmSync,
@@ -90,23 +88,9 @@ function dropDocsPrefix(text) {
 }
 
 function writeConfig() {
-  // The original mount of content/fr holds only the French landing page, which
-  // isn't generated. Hugo skips a mount without a folder, and the French site
-  // gets its home page from the content/en mount, as it does its other pages.
-  const config = dropDocsPrefix(
-    readFileSync('config/_default/hugo.yaml', 'utf8'),
-  ).replace(/(source: .*)content\//g, `$1${out}/content/`);
-  // Layouts scoped to a docs page's path follow the page.
-  const layoutMounts = `    - { source: layouts, target: layouts }
-    - { source: layouts/docs/content, target: layouts/docs }
-`;
-  mkdirSync('config/docs-homed', { recursive: true });
-  writeFileSync(
-    'config/docs-homed/hugo.yaml',
-    `# Generated from _default's by scripts/generate-docs-homed.mjs: don't edit.
-
-${config}${layoutMounts}`,
-  );
+  const config = 'config/docs-homed/hugo.yaml';
+  cpSync('config/_default/hugo.yaml', config);
+  execFileSync('git', ['apply', `${config}.patch`], { stdio: 'inherit' });
 }
 
 function edit(file, fn) {
