@@ -186,6 +186,9 @@ history since 0.18.1][].
 - **[Docs-homed sites][ug-docs-homed]**: added their sidebar, rooted at the home
   page unless a top-level section sets `toc_hide` ([#2971][]). The `toc_root`
   parameter, unsupported since 0.15.0, has no defined effect ([#2410][]).
+- **Doc-rooted sites**: removed support for the [`permalinks`
+  setup][0.15.0-blog-doc-rooted] of 0.15 through 0.18, replaced by [docs-homed
+  sites][ug-docs-homed].
 
 **For maintainers**:
 
@@ -262,7 +265,8 @@ history since 0.18.0][].
 [0.18-blog]: /blog/2026/0.18.1/
 [git history since 0.18.0]: https://github.com/docsy/docsy/compare/v0.18.0...v0.18.1
 [patch on `release`]: /project/build/git-repo/#patch-on-release
-[project-root-page-cases]: /project/design/root-page/#covered-cases
+[project-root-page-cases]:
+  https://github.com/docsy/docsy/blob/v0.18.1/docsy.dev/content/en/project/design/root-page.md#covered-cases
 [ug-chrome]: /docs/deployment/chrome/
 [ug-chrome-per-page]: /docs/deployment/chrome/#setting-the-build-mode
 [ug-donor-page]: /docs/deployment/chrome/#donor-pages

@@ -99,6 +99,19 @@ for (const mode of ['full', 'shared']) {
     }
   });
 
+  test(`${mode} mode: view-source links name the source files, not the generated copies`, () => {
+    for (const [url, file] of [
+      ['/', 'docs/_index.md'],
+      ['/content/adding-content/', 'docs/content/adding-content.md'],
+      ['/project/about/changelog/', 'project/about/changelog.md'],
+    ]) {
+      assert.ok(
+        page(url).includes(`/tree/main/docsy.dev/content/en/${file}" `),
+        `${url} links ${file}`,
+      );
+    }
+  });
+
   test(`${mode} mode: inline formulas are typeset`, () => {
     // Unlike a `math` code block, an inline formula needs the page's own layout.
     assert.match(
