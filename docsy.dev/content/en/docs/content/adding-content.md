@@ -60,7 +60,10 @@ Most Docsy sites place their documentation pages in a `content` top-level
 section folder named `docs/`, blog pages under `blog/`, and community pages
 under `community/`. By default, Hugo assumes the content type of a page is the
 name of the top-level section folder it's in, and applies the appropriate
-template to it.
+template to it. For example, this page is in the `docs` subdirectory of the
+site's content root directory `content/en/`, so Hugo automatically applies the
+`docs` template. You can override this by explicitly specifying a template or
+[content type][content-type] for a particular page.
 
 You can organize your content in other ways, for example, see
 [docs-homed sites](#docs-homed-site), which covers the special case of docs-only
@@ -70,14 +73,6 @@ Docsy also provides a [base template][baseof.html] with the site header and
 footer, but no left nav, that you can use for any other section. In this site
 and our example site it's used for the site [home page](/) and the
 [About](/about/) page.
-
-Each top-level **section** in your site corresponds to a **directory** in your
-site content root. Hugo automatically applies the appropriate **template** for
-that section, depending on which folder the content is in. For example, this
-page is in the `docs` subdirectory of the site's content root directory
-`content/en/`, so Hugo automatically applies the `docs` template. You can
-override this by explicitly specifying a template or [content
-type][content-type] for a particular page.
 
 If you've copied the example site, you already have appropriately named
 top-level section directories for using Docsy's templates, each with an index
@@ -763,24 +758,30 @@ A docs-homed site places documentation pages in the
 top-level folder.
 
 To ensure proper page layout, set the [content type][content-type] of all
-documentation sections and pages to `docs` according to the following table
+documentation sections and pages to `docs` according to the following table,
+where _`SECTION`_ and _`PAGE`_ stand for a section's and a page's name:
 
-| Page                            | Front matter              |
-| ------------------------------- | ------------------------- |
-| Homepage                        | `type: docs`              |
-| Top-level documentation section | `cascade: { type: docs }` |
-| Top-level documentation page    | `type: docs`              |
+| Page                            | File                              | Front matter              |
+| ------------------------------- | --------------------------------- | ------------------------- |
+| Home page, one per language     | `content/_index.md`               | `type: docs`              |
+| Top-level documentation section | `content/`_`SECTION`_`/_index.md` | `cascade: { type: docs }` |
+| Top-level documentation page    | `content/`_`PAGE`_`.md`           | `type: docs`              |
+
+Declare the type section by section rather than in a `cascade` from the home
+page, which would also reach the 404 page, taxonomy pages, and the site's other
+sections.
 
 ### Adding a blog and other top-level sections {#adding-blog-and-more}
 
 Sometimes docs-homed sites grow to include a blog, community page, even other
 documentation sections such as an API reference.
 
-[Add a blog or community page](#content-sections-and-templates) as you would for
-an ordinary Docsy site.
+[Add a blog](#adding-docs-and-blog-posts) or
+[community page](#adding-a-community-page) as you would for an ordinary Docsy
+site.
 
-Add a non-main documentation section as described in the previous setup section
-too.
+Add another documentation section as described in
+[Docs-homed site setup](#setup).
 
 ### Customizing the home page's sidebar {#docs-homed-sidebar}
 
@@ -806,6 +807,9 @@ toc_hide: true
 
 When viewing blog section pages, the sidebar in that section will be for blog
 posts only, just like for regular Docsy sites.
+
+Set the parameter in the section's own front matter, not in a `cascade`:
+cascaded to the section's pages, it hides each of them from the sidebar.
 
 ## Adding static content
 
