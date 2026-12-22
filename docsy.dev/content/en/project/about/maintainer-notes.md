@@ -981,20 +981,20 @@ If not adjust accordingly.
     For patch releases, the release-prep PR should already target `release`, so
     there is no separate `main` to `release` fast-forward.
 
-23. Update the [doc-rooted][] branch from [deploy/prod][]:
+23. Update the [docs-homed][] branch from [deploy/prod][]:
 
     ```sh
-    git checkout doc-rooted
+    git checkout docs-homed
     git merge --ff-only deploy/prod
-    npm run doc-rooted -- build
+    npm run docs-homed -- build
     # Optionally take a look at the preview
-    npm run doc-rooted -- serve
+    npm run docs-homed -- serve
     curl http://localhost:1313/index.md
-    git push-all-remotes doc-rooted
+    git push-all-remotes docs-homed
     ```
 
     If the fast-forward merge fails, stop and reconcile the branch history. Once
-    pushed, wait for the Netlify deploy and check the doc-rooted preview.
+    pushed, wait for the Netlify deploy and check the docs-homed preview.
 
 24. Close the release's milestone, once every item it gathers is closed or moved
     to the next release's milestone (create it if missing).
@@ -1235,7 +1235,7 @@ To test a Docsy branch or release from a consumer site, for each site:
 [chrome modes]: /docs/deployment/chrome/
 [contributing]: /docs/contributing/
 [deploy/prod]: <{{% param github_repo %}}/tree/deploy/prod>
-[doc-rooted]: <{{% param github_repo %}}/tree/doc-rooted>
+[docs-homed]: <{{% param github_repo %}}/tree/docs-homed>
 [docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [docsy-example]: <{{% param github_repo %}}-example>
 [docsy-starter]: https://github.com/chalin/docsy-starter

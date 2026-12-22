@@ -52,7 +52,6 @@
     "check:links": "npm run -C docsy.dev check:links --",
     "check:markdown": "npm run _check:markdown -- '**/*.md'",
     "check": "npm run check:format && npm run check:markdown",
-    "doc-rooted": "TD_BUILD_CTX=doc-rooted npm run",
     "docs-homed": "node docsy.dev/scripts/generate-docs-homed.mjs && TD_BUILD_CTX=docs-homed npm run",
     "fix-and-test": "echo 'RUNNING most FIXES AND TESTS...'; npm run fix-for-test && npm run test:website && npm run test:repo",
     "fix-for-test": "npm run fix:format && npm run fix:markdown && npm run -C docsy.dev fix",

@@ -6,11 +6,13 @@
 //   - Copies docs/ to the content root, its index page replacing the landing
 //     page in every language.
 //   - Adds the guide's front matter to each top-level page.
+//   - Points the repository links of the docs pages to their source files.
 //   - Drops the /docs prefix from links.
 // - Config, in config/docs-homed/hugo.yaml, from _default's:
 //   - Points the content mounts to the generated content, which is how Hugo
 //     finds it.
 //   - Drops the /docs prefix from links.
+//   - Points the repository links of the other pages to their source files.
 //   - Mounts the formulas page's layout where Hugo looks for it.
 //   - Writes what differs to hugo.yaml.diff, for information.
 //
@@ -68,11 +70,14 @@ function addFrontMatterToTopLevelPages() {
 }
 
 function docsFrontMatter(page) {
+  const source = `path_base_for_github_subdir: { from: ${outContent}, to: ${docs} }`;
   if (page === '_index.md') {
     // The formats of a section, and the ordinary home page's LLMS.
-    return 'type: docs\noutputs: [HTML, RSS, print, markdown, LLMS]';
+    return `type: docs\noutputs: [HTML, RSS, print, markdown, LLMS]\n${source}`;
   }
-  return page.endsWith('/_index.md') ? 'cascade: { type: docs }' : 'type: docs';
+  return page.endsWith('/_index.md')
+    ? `cascade: { type: docs, ${source} }`
+    : `type: docs\n${source}`;
 }
 
 // The files of dir's regular pages and section pages, relative to dir.
@@ -108,7 +113,12 @@ function writeConfig() {
   const layoutMounts = `    - { source: layouts, target: layouts }
     - { source: layouts/docs/content, target: layouts/docs }
 `;
-  writeFileSync(to, config.replace('  mounts:\n', `$&${layoutMounts}`));
+  writeFileSync(
+    to,
+    config
+      .replace('  mounts:\n', `$&${layoutMounts}`)
+      .replace(/^params:\n/m, `$&  path_base_for_github_subdir: ${out}/\n`),
+  );
   writeDiff(from, to);
 }
 

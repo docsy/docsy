@@ -20,8 +20,8 @@ NPM_FLAGS = "--dry-run --ignore-scripts"
 [context.production]
 command = "npm run _netlify:prepare && npm run -C docsy.dev build:production"
 
-[context.doc-rooted.environment]
-TD_BUILD_CTX = "doc-rooted"
+[context.docs-homed]
+command = "npm run _netlify:prepare && npm run docs-homed -- -C docsy.dev build:preview"
 
 # Preserve links from the /docs/adding-content/ → /docs/content/ slug swap.
 [[redirects]]

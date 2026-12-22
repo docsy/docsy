@@ -632,7 +632,7 @@ This code translates to the right aligned tabbed pane below, showing a
 {{< comment >}}
 
 Note: we use a Markdown call to the German-flag tab below so that the image link
-resolves correctly under doc-rooted builds. I'll keep the HTML call of the tab
+resolves correctly under docs-homed builds. I'll keep the HTML call of the tab
 in the go-html-template block above for illustrative purposes.
 
 {{< /comment >}}

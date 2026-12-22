@@ -1,6 +1,10 @@
 For information: how the generated hugo.yaml differs from _default's.
 Generated too, by scripts/generate-docs-homed.mjs.
 
+@@ markup:
+ params:
++  path_base_for_github_subdir: tmp/docs-homed/
+   hugoMinVersion: &hugoMinVersion 0.160.1
 @@ params:
        - name: Contributing
 -        url: /docs/contributing/
