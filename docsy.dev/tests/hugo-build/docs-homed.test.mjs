@@ -63,7 +63,7 @@ for (const mode of ['full', 'shared']) {
     }
   });
 
-  test(`${mode} mode: docs pages share the home page's sidebar, and the blog has its own`, () => {
+  test(`${mode} mode: docs pages share the home page's sidebar, and project pages have their own`, () => {
     const sidebarRoot = (url) => {
       const h = page(url);
       return h.match(/data-nav-donor="([^"]+)"/)?.[1] ?? navLinks(h)[0];
@@ -78,8 +78,13 @@ for (const mode of ['full', 'shared']) {
         const url = `${home}${name}/`;
         assert.equal(sidebarRoot(url), home, `sidebar root of ${url}`);
       }
-      const blog = `${home}blog/`;
-      assert.equal(sidebarRoot(blog), blog, `sidebar root of ${blog}`);
+      // A nested section's page: its top-level section's toc_hide decides.
+      const url = `${home}project/about/changelog/`;
+      assert.equal(
+        sidebarRoot(url),
+        `${home}project/`,
+        `sidebar root of ${url}`,
+      );
     }
   });
 

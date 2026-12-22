@@ -7,6 +7,9 @@ Generated too, by scripts/generate-docs-homed.mjs.
 +        url: /contributing/
          icon: fa-solid fa-code-fork
 @@ module:
+   mounts:
++    - { source: layouts, target: layouts }
++    - { source: layouts/docs/content, target: layouts/docs }
      # French landing page overrides home for fr
 -    - source: content/fr
 +    - source: tmp/docs-homed/content/fr
@@ -25,7 +28,3 @@ Generated too, by scripts/generate-docs-homed.mjs.
 -    - source: content/en/about/background-pexels-therato-3472764.jpg
 +    - source: tmp/docs-homed/content/en/about/background-pexels-therato-3472764.jpg
        target: content/tests/blocks-cover/height-full/background.jpg
-@@ module:
-       sites: *sites
-+    - { source: layouts, target: layouts }
-+    - { source: layouts/docs/content, target: layouts/docs }

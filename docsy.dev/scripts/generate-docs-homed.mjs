@@ -1,4 +1,6 @@
-// Generates docsy.dev as if it had been written as a docs-homed site:
+// Generates docsy.dev as if it had been written as a docs-homed site. A copy,
+// rather than mounts and link hooks over content/, so that a failing test of its
+// build points at the theme or the content.
 //
 // - Content, in tmp/docs-homed/content:
 //   - Copies docs/ to the content root, its index page replacing the landing
@@ -9,6 +11,7 @@
 //   - Points the content mounts to the generated content, which is how Hugo
 //     finds it.
 //   - Drops the /docs prefix from links.
+//   - Mounts the formulas page's layout where Hugo looks for it.
 //   - Writes what differs to hugo.yaml.diff, for information.
 //
 // `npm run docs-homed -- SCRIPT`, from the repo root, runs this script, then the
@@ -100,17 +103,19 @@ function writeConfig() {
     /(source: .*)content\//g,
     `$1${out}/content/`,
   );
-  // Layouts scoped to a docs page's path follow the page.
+  // The formulas page moves to content/, but its layout goes to layouts/docs/:
+  // Hugo looks it up with the page's type, `docs`, in place of its section.
   const layoutMounts = `    - { source: layouts, target: layouts }
     - { source: layouts/docs/content, target: layouts/docs }
 `;
-  writeFileSync(to, config + layoutMounts);
+  writeFileSync(to, config.replace('  mounts:\n', `$&${layoutMounts}`));
   writeDiff(from, to);
 }
 
 // Drops the line numbers, so that the diff changes only when a difference does.
 function writeDiff(from, to) {
-  const args = ['diff', '--no-index', '--unified=1', from, to];
+  const opts = ['--no-index', '--no-ext-diff', '--no-color', '--unified=1'];
+  const args = ['diff', ...opts, from, to];
   const diff = spawnSync('git', args, { encoding: 'utf8' }).stdout;
   const hunks = diff.slice(diff.indexOf('\n@@')).replace(/^@@ .*? @@/gm, '@@');
   writeFileSync(
