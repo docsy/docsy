@@ -767,6 +767,8 @@ Declare the type section by section rather than in a `cascade` from the home
 page, which would also reach the 404 page, taxonomy pages, and the site's other
 sections.
 
+A site set up this way is a docs-homed site, whether or not it stays docs-only.
+
 ### Adding a blog and other top-level sections {#adding-blog-and-more}
 
 Sometimes docs-only sites grow to include a blog, community page, even other
@@ -780,6 +782,9 @@ Add another documentation section as described in
 [Docs-only site setup](#docs-homed-setup).
 
 ### Customizing the home page's sidebar {#docs-homed-sidebar}
+
+By default, every top-level section you add appears in the home page's sidebar,
+and its pages show that same sidebar.
 
 Some authors prefer that the home page's sidebar tree only includes the site's
 main documentation, and nothing else. To hide any top-level section from the
@@ -801,11 +806,6 @@ only, just like for standard Docsy sites.
 
 Set the parameter in the section's own front matter, not in a `cascade`:
 cascaded to the section's pages, it hides each of them from the sidebar.
-
-On a docs-homed site, a page's sidebar tree is rooted at the home page, unless
-the page is in a top-level section that sets `toc_hide`: that section then keeps
-its own sidebar tree, for itself and its pages. The rule is the same in both
-[chrome build modes][].
 
 ## Adding static content
 
@@ -983,7 +983,6 @@ To learn more about configuring sitemaps, see [Sitemap Templates][].
 [alerts]: https://gohugo.io/render-hooks/blockquotes/#basic-alert-syntax
 [attributes]: https://gohugo.io/content-management/markdown-attributes/
 [baseof.html]: https://github.com/docsy/docsy/blob/main/theme/layouts/baseof.html
-[chrome build modes]: /docs/deployment/chrome/
 [commonmark]: https://spec.commonmark.org/
 [content-type]: https://gohugo.io/quick-reference/glossary/#content-type
 [Emojis]: https://gohugo.io/quick-reference/emojis/
