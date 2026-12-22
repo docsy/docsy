@@ -21,7 +21,7 @@ exclude = [
   '[?&]link-check=no',                                # opt-out query param
   '/index\.xml$',                                     # rel=alternate RSS links
   '^https?://[^/]+/(categories|tags)/',              # Docsy-generated taxonomy
-  '^https?://localhost\b',
+  '^https?://localhost(:1313/?$|/|$)',              # test build's own URLs, and the guide's link to a served site
   '^https://github\.com/docsy/docsy/commit/',        # per-page provenance links (htmltest: data-proofer-ignore)
   '^https://github\.com/docsy/docsy/releases/v[\d.]+-dev',  # non-existent -dev versions
   '^https://deploy-preview-\d+--docsydocs\.netlify\.app',    # previews not yet served
