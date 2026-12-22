@@ -44,8 +44,8 @@ Clients without JavaScript (some search crawlers included) see only the donor
 pages' chrome. The donors:
 
 - **Navbar and footer**: each language's home page.
-- **Left-nav**: the root of the page's sidebar tree: its top-level section page,
-  or as set for a [docs-homed site][docs-homed].
+- **Left-nav**: the root of the page's [sidebar tree][sidebar-tree]: its
+  top-level section page, or as set for a docs-homed site.
 
 ## What `shared` mode keeps reachable
 
@@ -147,7 +147,6 @@ Two limits of the per-page setting:
 [#2689]: https://github.com/docsy/docsy/issues/2689
 [app-shell]: https://developer.chrome.com/blog/app-shell
 [chrome]: https://www.nngroup.com/articles/browser-and-gui-chrome/
-[docs-homed]: /docs/content/adding-content/#docs-homed-sidebar
 [donor page]: #donor-pages
 [experimental]: /project/about/changelog/#experimental
 [hugo-env-config]: https://gohugo.io/configuration/introduction/#environment-variables
@@ -155,5 +154,6 @@ Two limits of the per-page setting:
 [mpa]: https://web.dev/learn/pwa/architecture/
 [sidebar-cache]: /docs/content/navigation/#side-nav-options
 [sidebar-root]: /docs/content/navigation/#sidebar-root
+[sidebar-tree]: /docs/content/navigation/#sidebar
 [version-menu]: /docs/content/versioning/#adding-a-version-drop-down-menu
 <!-- prettier-ignore-end -->

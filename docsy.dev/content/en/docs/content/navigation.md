@@ -252,12 +252,20 @@ includes the free FontAwesome icons by default.
 
 A sidebar[^formerly_section_menu] for section navigation is shown in the left
 panel of the `docs` and `blog` pages. It is automatically built from the
-`content` tree. Like the navbar, it is ordered by page or section index `weight`
-(or by page creation `date` if `weight` is not set), with the page or index's
-`Title`, or `linkTitle` if different, as its link title in the menu. If a
-section subfolder has pages other than `_index.md` or `_index.html`, those pages
-will appear as a submenu, again ordered by `weight`. For example, here's the
-metadata for this page showing its `weight` and `title`:
+`content` tree.
+
+By default, a page's sidebar shows the tree of the page's top-level section. On
+a [docs-homed site][], it shows the tree of the whole site from the home page
+down, except on the pages of a top-level section
+[hidden from the sidebar](#hide-sidebar-entries), which keeps a sidebar of its
+own.
+
+Like the navbar, the sidebar is ordered by page or section index `weight` (or by
+page creation `date` if `weight` is not set), with the page or index's `Title`,
+or `linkTitle` if different, as its link title in the menu. If a section
+subfolder has pages other than `_index.md` or `_index.html`, those pages will
+appear as a submenu, again ordered by `weight`. For example, here's the metadata
+for this page showing its `weight` and `title`:
 
 [^formerly_section_menu]: Formerly named the "section menu".
 
@@ -302,8 +310,7 @@ description: >
 ### Hide entries from the sidebar {#hide-sidebar-entries}
 
 To hide a page or section from the sidebar, set `toc_hide: true` in the front
-matter. For its effect on a top-level section of a docs-homed site, see
-[Customize the sidebar][docs-homed-sidebar].
+matter.
 
 To hide a page from the section summary on a
 [docs section landing page](/docs/content/adding-content/#docs-section-landing-pages),
@@ -824,7 +831,7 @@ For details, see [scroll styles][].
 
 <!-- prettier-ignore-start -->
 [configuration file]: https://gohugo.io/configuration/introduction/#configuration-file
-[docs-homed-sidebar]: /docs/content/adding-content/#docs-homed-sidebar
+[docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [fragment]: https://gohugo.io/quick-reference/glossary/#fragment
 [heading IDs are auto-generated]: https://gohugo.io/configuration/markup/#parserautoheadingid
 [hook]: https://gohugo.io/templates/render-hooks/
