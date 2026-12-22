@@ -1,13 +1,19 @@
 // Generates docsy.dev as if it had been written as a docs-homed site:
 //
-// - Copies docs/ to the content root.
-// - Adds the guide's front matter to each top-level page.
-// - Drops the /docs prefix from links.
+// - Content, in tmp/docs-homed/content:
+//   - Copies docs/ to the content root, its index page replacing the landing
+//     page in every language.
+//   - Adds the guide's front matter to each top-level page.
+//   - Drops the /docs prefix from links.
+// - Config, in config/docs-homed/hugo.yaml, from _default's:
+//   - Points the content mounts to the generated content, which is how Hugo
+//     finds it.
+//   - Drops the /docs prefix from links.
 //
-// The content goes under tmp/docs-homed. The config of the `docs-homed` build
-// environment, derived from _default's, goes in config/docs-homed.
+// `npm run docs-homed -- SCRIPT`, from the repo root, runs this script, then the
+// site script SCRIPT (`build`, `serve`) with TD_BUILD_CTX=docs-homed, so that
+// Hugo uses the generated config.
 //
-// Usage, from the repo root: npm run docs-homed -- serve
 // Guide: content/en/docs/content/adding-content.md § Docs-homed site
 
 import {
@@ -84,6 +90,7 @@ function dropDocsPrefix(text) {
 }
 
 function writeConfig() {
+  // The mount of content/fr, a landing page alone, is left without a folder.
   const config = dropDocsPrefix(
     readFileSync('config/_default/hugo.yaml', 'utf8'),
   ).replace(/(source: .*)content\//g, `$1${out}/content/`);
