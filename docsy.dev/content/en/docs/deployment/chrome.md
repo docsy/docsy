@@ -60,7 +60,7 @@ The donor pages are chosen to keep chrome links reachable without JavaScript:
     translation hidden from the left-nav (`toc_hide`). For the restored
     selector, see the [known differences][].
 - **Left-nav** (computed per page): its donor page carries the whole sidebar
-  tree. `shared` mode currently targets the **docs** section; other sections
+  tree. `shared` mode currently targets pages of type `docs`; other sections
   (such as blog) aren't a validated target yet, so keep `full` for them.
 
 ## Known differences from a full build
