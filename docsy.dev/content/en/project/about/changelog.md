@@ -188,7 +188,7 @@ history since 0.18.1][].
   parameter, unsupported since 0.15.0, has no defined effect ([#2410][]).
 - **Doc-rooted sites**: removed support for the [`permalinks`
   setup][0.15.0-blog-doc-rooted] of 0.15 through 0.18, replaced by [docs-homed
-  sites][ug-docs-homed].
+  sites][ug-docs-homed] ([#2977][]).
 
 **For maintainers**:
 
@@ -199,6 +199,7 @@ history since 0.18.1][].
 [#2926]: https://github.com/docsy/docsy/issues/2926
 [#2971]: https://github.com/docsy/docsy/issues/2971
 [#2975]: https://github.com/docsy/docsy/pull/2975
+[#2977]: https://github.com/docsy/docsy/pull/2977
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
