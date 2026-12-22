@@ -104,6 +104,7 @@ for (const mode of ['full', 'shared']) {
       ['/', 'docs/_index.md'],
       ['/content/adding-content/', 'docs/content/adding-content.md'],
       ['/project/about/changelog/', 'project/about/changelog.md'],
+      ['/project/repo/', 'project/repo/_index.md'],
     ]) {
       assert.ok(
         page(url).includes(`/tree/main/docsy.dev/content/en/${file}" `),
