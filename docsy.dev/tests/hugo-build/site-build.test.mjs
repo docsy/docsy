@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,7 +13,7 @@ const tmpDir = join(siteDir, 'tmp');
 // produces and other tests (e.g. published-head) read.
 function buildSite() {
   mkdirSync(tmpDir, { recursive: true });
-  const destDir = mkdtempSync(join(tmpDir, 'no-deprecations-'));
+  const destDir = mkdtempSync(join(tmpDir, 'site-build-'));
   try {
     // The trailing --logLevel info makes today's script chain run Hugo at
     // info (last flag wins); the Hugo-INFO-records assertion below proves the
@@ -34,14 +34,21 @@ function buildSite() {
     const deprecations = output
       .split('\n')
       .filter((line) => /deprecated/i.test(line));
-    return { res, output, deprecations };
+    const formulasPage =
+      res.status === 0 &&
+      readFileSync(
+        join(destDir, 'docs/content/diagrams-and-formulae/index.html'),
+        'utf8',
+      );
+    return { res, output, deprecations, formulasPage };
   } finally {
     rmSync(destDir, { recursive: true, force: true });
   }
 }
 
+const { res, output, deprecations, formulasPage } = buildSite();
+
 test('site build logs no deprecation notices', (t) => {
-  const { res, output, deprecations } = buildSite();
   assert.equal(res.status, 0, `site build exits 0; output:\n${output}`);
   assert.ok(
     /^INFO {2}(build|static):/m.test(output),
@@ -53,4 +60,13 @@ test('site build logs no deprecation notices', (t) => {
     'build log is free of deprecation notices',
   );
   t.diagnostic(`Scanned ${output.split('\n').length} build-log lines`);
+});
+
+test('inline formulas are typeset', () => {
+  // Unlike a `math` code block, an inline formula needs the page's own layout.
+  assert.match(
+    formulasPage,
+    /<annotation encoding="application\/x-tex">a \\ne 0<\/annotation>/,
+    'inline formula is typeset',
+  );
 });
