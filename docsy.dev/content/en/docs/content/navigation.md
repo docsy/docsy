@@ -301,7 +301,7 @@ description: >
 
 To hide a page or section from the left navigation menu, set `toc_hide: true` in
 the front matter. For its effect on a top-level section of a docs-homed site,
-see [Sidebar][docs-homed-sidebar].
+see [Customizing the home page's sidebar][docs-homed-sidebar].
 
 [docs-homed-sidebar]: /docs/content/adding-content/#docs-homed-sidebar
 
