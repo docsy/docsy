@@ -65,8 +65,8 @@ site's content root directory `content/en/`, so Hugo automatically applies the
 `docs` template. You can override this by explicitly specifying a template or
 [content type][content-type] for a particular page.
 
-You can organize your content in other ways. For example, to publish
-documentation from the site root, see [Docs-homed site](#docs-homed-site).
+You can organize your content in other ways. For the special case of docs-only
+sites, see [Docs-homed site](#docs-homed-site).
 
 Docsy also provides a [base template][baseof.html] with the site header and
 footer, but no left nav, that you can use for any other section. In this site
@@ -736,9 +736,6 @@ params:
 
 {{%_param BADGE EXPERIMENTAL info %}}
 
-A Docsy **docs-homed** site is one whose home page has the `docs` [content
-type][content-type].
-
 In the [standard `content` directory setup](#content-sections-and-templates), a
 site's _main_ documentation is fully contained in the top-level `docs` section
 and published under `/docs/`. The home page is a site landing page.
@@ -748,11 +745,11 @@ and published under `/docs/`. The home page is a site landing page.
 Some Docsy sites host only documentation -- called **docs-only sites**. For
 these, site authors often prefer publishing documentation directly from the
 site's root `/`, rather than under `/docs/`. You can achieve this through a
-Docsy docs-homed site, as described next.
+Docsy **docs-homed** site, as described next.
 
-### Docs-homed site setup {#docs-homed-setup}
+### Docs-only site setup {#docs-homed-setup}
 
-A docs-homed site places documentation pages in the
+A docs-only site places documentation pages in the
 [`content` root directory](#content-root-directory), rather than in a `docs/`
 top-level folder.
 
@@ -772,7 +769,7 @@ sections.
 
 ### Adding a blog and other top-level sections {#adding-blog-and-more}
 
-Sometimes docs-homed sites grow to include a blog, community page, even other
+Sometimes docs-only sites grow to include a blog, community page, even other
 documentation sections such as an API reference.
 
 [Add a blog](#adding-docs-and-blog-posts) or
@@ -780,7 +777,7 @@ documentation sections such as an API reference.
 site.
 
 Add another documentation section as described in
-[Docs-homed site setup](#docs-homed-setup).
+[Docs-only site setup](#docs-homed-setup).
 
 ### Customizing the home page's sidebar {#docs-homed-sidebar}
 
