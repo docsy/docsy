@@ -180,6 +180,8 @@ history since 0.18.1][].
   children, including `build.list: local` and `type: search` pages, a home's
   top-level sections, and the children of a section without `_index.md`
   ([#2926][], [#2449][]).
+- Upgraded the project's Hugo build to [0.169.0][hugo-0.169.0]; the theme's
+  minimum Hugo version stayed 0.160.1.
 
 [**Experimental**](#experimental):
 
@@ -199,6 +201,7 @@ history since 0.18.1][].
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
+[hugo-0.169.0]: https://github.com/gohugoio/hugo/releases/tag/v0.169.0
 [ug-docs-homed]: /docs/content/adding-content/#docs-homed-site
 [ug-section-index]: /docs/content/adding-content/#docs-section-landing-pages
 
