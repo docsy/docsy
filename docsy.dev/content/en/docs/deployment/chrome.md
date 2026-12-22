@@ -44,8 +44,10 @@ Clients without JavaScript (some search crawlers included) see only the donor
 pages' chrome. The donors:
 
 - **Navbar and footer**: each language's home page.
-  - If the home page is paginated, its `/page/N/` pages keep theirs too.
 - **Left-nav**: the root of the page's [sidebar tree][sidebar-tree].
+
+If a site's home page is a paginated blog (`type: blog`), its `/page/N/` pages
+aren't donors, but they still render their own navbar and footer.
 
 ## What `shared` mode keeps reachable
 
