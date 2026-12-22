@@ -761,7 +761,7 @@ Outside a `docs/` folder, pages don't get the `docs` layout, and its sidebar,
 [content type][content-type] of all documentation pages and sections to `docs`
 as follows:
 
-| Page                            | File path                         | Front matter              |
+| Page                            | File path                         | Front matter to add       |
 | ------------------------------- | --------------------------------- | ------------------------- |
 | Home page                       | `content/_index.md`               | `type: docs`              |
 | Top-level documentation page    | `content/`_`PAGE`_`.md`           | `type: docs`              |
@@ -771,7 +771,7 @@ as follows:
 
 > [!NOTE]
 >
-> For [multilingual projects][], make these declarations for each language.
+> For [multilingual projects][], add these declarations for each language.
 
 > [!CAUTION]
 >
