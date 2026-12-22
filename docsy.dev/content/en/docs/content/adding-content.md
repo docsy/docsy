@@ -740,32 +740,44 @@ In the [standard `content` directory setup](#content-sections-and-templates), a
 site's _main_ documentation is fully contained in the top-level `docs` section
 and published under `/docs/`. The home page is a site landing page.
 
-### Docs-only sites
+### Docs-only and docs-homed sites
 
-Some Docsy sites host only documentation -- called **docs-only sites**. For
-these, site authors often prefer publishing documentation directly from the
-site's root `/`, rather than under `/docs/`. You can achieve this through a
-Docsy **docs-homed** site, as described next.
+Docsy also supports **docs-only sites** that host _only_ documentation. These
+sites publish documentation directly from the site's root `/`, rather than under
+`/docs/`.
 
-### Docs-only site setup {#docs-homed-setup}
+This is the case for all _docs-homed_ sites, which in addition to the main
+documentation at the site root, may also host
+[other content](#adding-blog-and-more) such as a blog or an API reference.
 
-A docs-only site places documentation pages in the
+### Docs content-type declaration {#docs-content-type}
+
+A docs-homed site places documentation pages in the
 [`content` root directory](#content-root-directory), rather than in a `docs/`
 top-level folder.
 
-To ensure proper page layout, set the [content type][content-type] of all
-documentation sections and pages to `docs` according to the following table,
-where _`SECTION`_ and _`PAGE`_ stand for a section's and a page's name:
+To ensure the proper layout of documentation pages, set the [content
+type][content-type] of all documentation pages and sections to `docs` as
+follows:
 
-| Page                            | File                              | Front matter              |
+| Page                            | File path                         | Front matter              |
 | ------------------------------- | --------------------------------- | ------------------------- |
-| Home page, one per language     | `content/_index.md`               | `type: docs`              |
-| Top-level documentation section | `content/`_`SECTION`_`/_index.md` | `cascade: { type: docs }` |
+| Home page                       | `content/_index.md`               | `type: docs`              |
 | Top-level documentation page    | `content/`_`PAGE`_`.md`           | `type: docs`              |
+| Top-level documentation section | `content/`_`SECTION`_`/_index.md` | `cascade: { type: docs }` |
 
-Declare the type section by section rather than in a `cascade` from the home
-page, which would also reach the 404 page, taxonomy pages, and the site's other
-sections.
+<!-- markdownlint-disable no-blanks-blockquote -->
+
+> [!NOTE]
+>
+> For [multilingual projects][], configure each site to use the `docs` content
+> type as described above.
+
+> [!CAUTION]
+>
+> Declare the type section by section rather than in a `cascade` from the home
+> page, which would also reach the 404 page, taxonomy pages, and the site's
+> other sections.
 
 A site set up this way is a docs-homed site, whether or not it stays docs-only.
 
@@ -774,38 +786,19 @@ A site set up this way is a docs-homed site, whether or not it stays docs-only.
 Sometimes docs-only sites grow to include a blog, community page, even other
 documentation sections such as an API reference.
 
-[Add a blog](#adding-docs-and-blog-posts) or
-[community page](#adding-a-community-page) as you would for a standard Docsy
-site.
+[Add a blog](#adding-docs-and-blog-posts),
+[community page](#adding-a-community-page), or even add another (non-main)
+documentation section as you would for a standard Docsy site.
 
-Add another documentation section as described in
-[Docs-only site setup](#docs-homed-setup).
+### Sidebar customization {#docs-homed-sidebar}
 
-### Customizing the home page's sidebar {#docs-homed-sidebar}
+By default, every top-level page and section appears in the home page's sidebar,
+which is what you want for a docs-only site.
 
-By default, every top-level section you add appears in the home page's sidebar,
-and its pages show that same sidebar.
-
-Some authors prefer that the home page's sidebar tree only includes the site's
-main documentation, and nothing else. To hide any top-level section from the
-home page's sidebar, set `toc_hide: true` in the section's front matter as
-described in [Side navigation][].
-
-For example, this is what the front matter of the blog section's `_index.md`
-would look like:
-
-```yaml
----
-title: Blog
-toc_hide: true
----
-```
-
-When viewing blog section pages, the sidebar in that section is for blog posts
-only, just like for standard Docsy sites.
-
-Set the parameter in the section's own front matter, not in a `cascade`:
-cascaded to the section's pages, it hides each of them from the sidebar.
+For a general docs-homed site, you may want to customize the sidebar to include
+only the main documentation, and hide other top-level sections. Do this like for
+a standard Docsy site. For details, see [Hiding entries from the
+sidebar][hide-sidebar-entries].
 
 ## Adding static content
 
@@ -990,9 +983,10 @@ To learn more about configuring sitemaps, see [Sitemap Templates][].
 [formats]: https://gohugo.io/content-management/formats/
 [GFM]: https://github.github.com/gfm/
 [Goldmark]: https://github.com/yuin/goldmark
+[hide-sidebar-entries]: /docs/content/navigation/#hide-sidebar-entries
 [Look and Feel]: /docs/content/lookandfeel/
+[multilingual projects]: /docs/language/
 [render hooks]: https://gohugo.io/render-hooks/introduction/
 [shortcodes]: https://gohugo.io/content-management/shortcodes/
-[side navigation]: /docs/content/navigation/#side-nav
 [sitemap templates]: https://gohugo.io/templates/sitemap-template/
 <!-- prettier-ignore-end -->

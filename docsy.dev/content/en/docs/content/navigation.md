@@ -248,9 +248,9 @@ You can find a complete list of icons to use in the
 [FontAwesome documentation](https://fontawesome.com/icons?d=gallery&p=2). Docsy
 includes the free FontAwesome icons by default.
 
-## Side navigation {#side-nav}
+## Sidebar navigation <a name="side-nav"></a> {#sidebar}
 
-A side nav[^formerly_section_menu] for section navigation is shown in the left
+A sidebar[^formerly_section_menu] for section navigation is shown in the left
 panel of the `docs` and `blog` pages. It is automatically built from the
 `content` tree. Like the navbar, it is ordered by page or section index `weight`
 (or by page creation `date` if `weight` is not set), with the page or index's
@@ -299,11 +299,11 @@ description: >
 
 {{% /tab %}} {{< /tabpane >}}
 
-To hide a page or section from the left navigation menu, set `toc_hide: true` in
-the front matter. For its effect on a top-level section of a docs-homed site,
-see [Customizing the home page's sidebar][docs-homed-sidebar].
+### Hiding entries from the sidebar {#hide-sidebar-entries}
 
-[docs-homed-sidebar]: /docs/content/adding-content/#docs-homed-sidebar
+To hide a page or section from the sidebar, set `toc_hide: true` in the front
+matter. For its effect on a top-level section of a docs-homed site, see [Sidebar
+customization][docs-homed-sidebar].
 
 To hide a page from the section summary on a
 [docs section landing page](/docs/content/adding-content/#docs-section-landing-pages),
@@ -349,9 +349,9 @@ description: >
 
 {{% /tab %}} {{< /tabpane >}}
 
-### Side-nav options
+### Sidebar options <a name="side-nav-options"></a>
 
-By default, the side nav shows the current section fully expanded all the way
+By default, the sidebar shows the current section fully expanded all the way
 down. This may make the left nav too long and difficult to scan for bigger
 sites. Try setting site parameter `ui.sidebar_menu_compact = true` in
 `hugo.toml`.
@@ -823,18 +823,17 @@ For details, see [scroll styles][].
 [^might-not-scroll]:
     If the target is already visible, the page might not scroll.
 
-[configuration file]:
-  https://gohugo.io/configuration/introduction/#configuration-file
+<!-- prettier-ignore-start -->
+[configuration file]: https://gohugo.io/configuration/introduction/#configuration-file
+[docs-homed-sidebar]: /docs/content/adding-content/#docs-homed-sidebar
 [fragment]: https://gohugo.io/quick-reference/glossary/#fragment
-[heading IDs are auto-generated]:
-  https://gohugo.io/configuration/markup/#parserautoheadingid
+[heading IDs are auto-generated]: https://gohugo.io/configuration/markup/#parserautoheadingid
 [hook]: https://gohugo.io/templates/render-hooks/
-[layouts/_partials/td/render-heading.html]:
-  https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/render-heading.html
+[layouts/_partials/td/render-heading.html]: https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/render-heading.html
 [Markdown attributes]: https://gohugo.io/content-management/markdown-attributes/
 [menu]: https://gohugo.io/content-management/menus/
 [menus]: https://gohugo.io/content-management/menus/
 [Multi-language support]: /docs/language/
-[scroll styles]:
-  https://github.com/docsy/docsy/blob/main/theme/assets/scss/td/_scroll.scss
+[scroll styles]: https://github.com/docsy/docsy/blob/main/theme/assets/scss/td/_scroll.scss
 [shared-chrome]: /docs/deployment/chrome/
+<!-- prettier-ignore-end -->
