@@ -1,0 +1,30 @@
+For information: how the generated hugo.yaml differs from _default's.
+Generated too, by scripts/generate-docs-homed.mjs.
+
+@@ params:
+       - name: Contributing
+-        url: /docs/contributing/
++        url: /contributing/
+         icon: fa-solid fa-code-fork
+@@ module:
+   mounts:
++    - { source: layouts, target: layouts }
++    - { source: layouts/docs/content, target: layouts/docs }
+     # French landing page overrides home for fr
+-    - source: content/fr
++    - source: tmp/docs-homed/content/fr
+       target: content
+@@ module:
+     # English content for en and as fallback for fr (other pages)
+-    - source: content/en
++    - source: tmp/docs-homed/content/en
+       target: content
+@@ module:
+     # cSpell:ignore quang nguyen vinh therato
+-    - source: &bg-img content/en/background-pexels-quang-nguyen-vinh-222549-2131841.jpg
++    - source: &bg-img tmp/docs-homed/content/en/background-pexels-quang-nguyen-vinh-222549-2131841.jpg
+       target: content/tests/blocks-cover/height-auto/background.jpg
+       sites: *sites
+-    - source: content/en/about/background-pexels-therato-3472764.jpg
++    - source: tmp/docs-homed/content/en/about/background-pexels-therato-3472764.jpg
+       target: content/tests/blocks-cover/height-full/background.jpg

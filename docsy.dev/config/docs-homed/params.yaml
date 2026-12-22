@@ -1,0 +1,4 @@
+# cSpell:ignore pagelinks
+
+version: Docs-homed of Next
+version_menu_pagelinks: false # The main sites have the docs pages under /docs/

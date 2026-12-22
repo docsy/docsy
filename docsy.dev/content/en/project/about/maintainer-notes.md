@@ -445,6 +445,15 @@ files. When a golden test reports intended drift, run `npm run update:goldens`
 to rebuild the site and refresh both suites' goldens, then review the diff and
 commit it.
 
+### Docs-homed build
+
+- `test:website` also builds docsy.dev as a [docs-homed site][], from a
+  generated copy of its content and `hugo.yaml`.
+- To view it: `npm run docs-homed -- serve`.
+- Commit `docsy.dev/config/docs-homed/hugo.yaml.diff`, which shows how that
+  config differs from `_default`'s, when a build changes it. CI fails when it's
+  stale.
+
 ### Sass deprecation warnings
 
 Hugo builds silence all dependency deprecation warnings
@@ -454,8 +463,8 @@ Awesome, and a site's own project Sass are all silenced. A quiet build log
 therefore does not mean the sources are deprecation-clean. Two probes guard
 Docsy's theme sources:
 
-- `docsy.dev/tests/hugo-build/no-deprecations.test.mjs`: the real site build
-  stays free of deprecation notices (Hugo API deprecations, and any deprecation
+- `docsy.dev/tests/hugo-build/site-build.test.mjs`: the real site build stays
+  free of deprecation notices (Hugo API deprecations, and any deprecation
   warning that escapes the silencing).
 - `tests/sass-deprecations.test.mjs`: Docsy's own Sass stays clean, via a direct
   dart-sass compile that build-level silencing can't blind. Import-class
@@ -1227,6 +1236,7 @@ To test a Docsy branch or release from a consumer site, for each site:
 [contributing]: /docs/contributing/
 [deploy/prod]: <{{% param github_repo %}}/tree/deploy/prod>
 [doc-rooted]: <{{% param github_repo %}}/tree/doc-rooted>
+[docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [docsy-example]: <{{% param github_repo %}}-example>
 [docsy-starter]: https://github.com/chalin/docsy-starter
 [docsy.dev]: <{{% _param baseURL %}}>
