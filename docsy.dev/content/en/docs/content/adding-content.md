@@ -47,10 +47,7 @@ links to stylesheets: essentially, everything except your page's specific
 content. The templates in turn can be made up of _partials_: little reusable
 snippets of HTML for page elements like headers, search boxes, and more.
 
-Because most technical documentation sites have different sections for different
-types of content, the Docsy theme comes with the
-[following templates](https://github.com/docsy/docsy/tree/main/theme/layouts)
-for top-level site sections that you might need:
+Docsy defines layouts for the following common [content types][content-type]:
 
 - [`docs`](https://github.com/docsy/docsy/tree/main/theme/layouts/docs) is for
   pages in your site's Documentation section.
@@ -59,19 +56,28 @@ for top-level site sections that you might need:
 - [`community`](https://github.com/docsy/docsy/tree/main/theme/layouts/community)
   is for your site's Community page.
 
-It also provides a
-[default "landing page" type of template](https://github.com/docsy/docsy/tree/main/theme/layouts/)
-with the site header and footer, but no left nav, that you can use for any other
-section. In this site and our example site it's used for the site [home page](/)
-and the [About](/about/) page.
+Most Docsy sites place their documentation pages in a `content` top-level
+section folder named `docs/`, blog pages under `blog/`, and community pages
+under `community/`. By default, Hugo assumes the content type of a page is the
+name of the top-level section folder it's in, and applies the appropriate
+template to it.
+
+You can organize your content in other ways, for example, see
+[docs-homed sites](#docs-homed-sites), which covers the special case of
+docs-only sites.
+
+Docsy also provides a [base template][baseof.html] with the site header and
+footer, but no left nav, that you can use for any other section. In this site
+and our example site it's used for the site [home page](/) and the
+[About](/about/) page.
 
 Each top-level **section** in your site corresponds to a **directory** in your
 site content root. Hugo automatically applies the appropriate **template** for
 that section, depending on which folder the content is in. For example, this
 page is in the `docs` subdirectory of the site's content root directory
 `content/en/`, so Hugo automatically applies the `docs` template. You can
-override this by explicitly specifying a template or [content type][] for a
-particular page.
+override this by explicitly specifying a template or [content
+type][content-type] for a particular page.
 
 If you've copied the example site, you already have appropriately named
 top-level section directories for using Docsy's templates, each with an index
@@ -132,62 +138,6 @@ project's `layouts` directory based on one of the existing templates.
 You can find out much more about how Hugo page layouts work in
 [Hugo Templates](https://gohugo.io/templates/). The rest of this page tells you
 about how to add content and use each of Docsy's templates.
-
-## Docs-homed site <a id="doc-rooted-sites"></a> <a id="alternative-site-structure"></a>
-
-{{%_param BADGE EXPERIMENTAL info %}}
-
-A Docsy **docs-homed** site is one whose home page has the `docs` [content
-type][]. A docs-homed Hugo [project][] is one whose sites are all docs-homed.
-
-In the [standard content setup](#content-sections-and-templates), a site's
-documentation is its top-level `docs` section, published under `/docs/`, and the
-home page is a landing page. On a docs-homed site:
-
-- The main documentation starts at the home page, which is its first page in
-  place of a landing page, so its URLs have no `/docs/` prefix.
-- Other top-level sections can be `docs` sections too, such as an API reference,
-  beside sections of other types, such as a blog.
-
-### Set up
-
-Put your documentation at the content root rather than in a `docs` directory.
-Hugo then no longer gives it the `docs` type
-([Content sections and templates](#content-sections-and-templates)), so declare
-the type in the front matter of:
-
-- The home page, `content/_index.md`, one per language: `type: docs`
-- Each top-level section of documentation, such as
-  `content/get-started/_index.md`: `cascade: { type: docs }`, which covers the
-  section page and the pages under it
-- Each top-level regular page of documentation, such as `content/faq.md`:
-  `type: docs`
-
-Declare the type section by section rather than in a `cascade` from the home
-page, which would also reach the 404 page, taxonomy pages, and the site's other
-sections.
-
-### Sidebar {#docs-homed-sidebar}
-
-On a docs-homed site, a page's [sidebar][] tree is rooted at the home page,
-unless the page is in a top-level section that sets `toc_hide`: that section
-then keeps its own sidebar tree, for itself and its pages. The rule is the same
-in both [chrome build modes][].
-
-The home page's sidebar tree holds every top-level page and section, whatever
-its type: set [`toc_hide`][] on those to leave out. For example, to give a blog
-its own sidebar tree:
-
-```yaml
-# content/blog/_index.md
-toc_hide: true
-```
-
-Set the parameter in the section's own front matter, not in a `cascade`:
-cascaded to the section's pages, it hides each of them from the sidebar.
-
-For a narrower sidebar within a section that stays in the home page's tree, see
-[Section as sidebar root][].
 
 ## Page front matter
 
@@ -788,6 +738,67 @@ params:
   contributingUrl: docs/contributing/
 ```
 
+## Docs-homed site <a id="doc-rooted-sites"></a> <a id="alternative-site-structure"></a>
+
+{{%_param BADGE EXPERIMENTAL info %}}
+
+In the [standard `content` directory setup](#content-sections-and-templates), a
+site's _main_ documentation is fully contained in the top-level `docs` section
+and published under `/docs/`. The home page is a regular site landing page.
+
+### Docs-only sites
+
+Some Docsy sites host only documentation -- called **docs-only sites**. For
+these, site authors often prefer publishing documentation directly from the
+site's root `/`, rather than under `/docs/`. You can achieve this through a
+Docsy **docs-homed** site, as described next.
+
+### Docs-only site setup {#setup}
+
+A docs-only site places documentation pages in the
+[`content` root directory](#content-root-directory), rather than in a `docs/`
+top-level folder.
+
+To ensure proper page layout, set the [content type][content-type] of all
+documentation sections and pages to `docs` according to the following table
+
+| Page                            | Front matter              |
+| ------------------------------- | ------------------------- |
+| Homepage                        | `type: docs`              |
+| Top-level documentation section | `cascade: { type: docs }` |
+| Top-level documentation page    | `type: docs`              |
+
+### Adding a blog and other top-level sections {#adding-blog-and-more}
+
+Sometimes docs-only sites grow to include a blog, community page, even other
+documentation sections such as an API reference.
+
+[Add a blog or community page](#content-sections-and-templates) as you would for
+an ordinary Docsy site.
+
+Add a non-main documentation section as described in the previous setup section
+too.
+
+### Customizing the home page's sidebar {#docs-homed-sidebar}
+
+Some authors prefer that the home page's sidebar tree only includes the site's
+main documentation, and nothing else. To hide any top-level section for the home
+page's sidebar, set `toc_hide: true` in the section's front matter as described
+in [Side navigation][].
+
+For example, this is what the front matter of the blog section's `_index.md`
+would look like:
+
+```yaml
+---
+title: Blog
+toc_hide: true
+---
+```
+
+When viewing blog section pages, the sidebar in that section will be for blog
+posts only, just like for regular Docsy sites.
+
 ## Adding static content
 
 You may want to serve some non-Hugo-built content along with your site: for
@@ -963,20 +974,17 @@ To learn more about configuring sitemaps, see [Sitemap Templates][].
 <!-- prettier-ignore-start -->
 [alerts]: https://gohugo.io/render-hooks/blockquotes/#basic-alert-syntax
 [attributes]: https://gohugo.io/content-management/markdown-attributes/
-[chrome build modes]: /docs/deployment/chrome/
+[baseof.html]: https://github.com/docsy/docsy/tree/main/theme/layouts/baseof.html
 [commonmark]: https://spec.commonmark.org/
-[content type]: https://gohugo.io/quick-reference/glossary/#content-type
+[content-type]: https://gohugo.io/quick-reference/glossary/#content-type
 [Emojis]: https://gohugo.io/quick-reference/emojis/
 [extensions]: https://gohugo.io/configuration/markup/#extensions
 [formats]: https://gohugo.io/content-management/formats/
 [GFM]: https://github.github.com/gfm/
 [Goldmark]: https://github.com/yuin/goldmark
 [Look and Feel]: /docs/content/lookandfeel/
-[project]: https://gohugo.io/quick-reference/glossary/#project
 [render hooks]: https://gohugo.io/render-hooks/introduction/
-[Section as sidebar root]: /docs/content/navigation/#sidebar-root
 [shortcodes]: https://gohugo.io/content-management/shortcodes/
-[sidebar]: /docs/content/navigation/#side-nav
-[Sitemap Templates]: https://gohugo.io/templates/sitemap-template/
-[`toc_hide`]: /docs/content/navigation/#side-nav
+[side navigation]: /docs/content/navigation/#side-nav
+[sitemap templates]: https://gohugo.io/templates/sitemap-template/
 <!-- prettier-ignore-end -->
