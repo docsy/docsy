@@ -5048,11 +5048,6 @@
     "when": "2026-12-03T02:39:12Z",
     "via": "lychee",
   },
-  "https://web.archive.org/web/20261221235625/https://www.docsy.dev/docs/content/adding-content/#agent-support": {
-    "result": 200,
-    "when": "2026-12-21T23:57:02Z",
-    "via": "lychee",
-  },
   "https://web.dev/learn/pwa/architecture/": {
     "result": 200,
     "when": "2026-12-03T02:39:09Z",

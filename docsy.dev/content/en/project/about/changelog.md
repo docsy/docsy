@@ -385,8 +385,7 @@ full list of changes, see the [0.18.0][] release page or the [git history since
 [project-branch-model]: /project/build/git-repo/#branch-model
 [project-script-loading]: /project/design/script-loading/
 [ug-discovery]: /docs/content/agent-support/#discovery
-[ug-doc-rooted]:
-  https://web.archive.org/web/20261221235625/https://www.docsy.dev/docs/content/adding-content/#agent-support
+[ug-doc-rooted]: /docs/content/agent-support/#llms-txt
 [ug-algolia]: /docs/content/search/#customizing-algolia-templates
 [ug-plugins]: /docs/content/plugins/
 [ug-plugin-authoring]: /docs/content/plugins/#add-a-custom-script
