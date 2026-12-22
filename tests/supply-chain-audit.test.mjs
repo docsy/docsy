@@ -314,6 +314,14 @@ const REVIEWED_OVERRIDES = {
     parent: 'micromark-extension-math',
     parentRange: '^0.16.0',
   },
+  // GHSA-42h4-gpjh-8xhf and eight more, on domutils and css-what. Releases
+  // from 9.0.20 on use css-select 7, which takes the fixed versions of both.
+  'node-html-parser': {
+    spec: '^9.0.22',
+    fixed: /^9\.(0\.(2[2-9]|[3-9]\d)|[1-9]\d*\.\d+)$/,
+    parent: 'afdocs',
+    parentRange: '^7.1.0',
+  },
 };
 
 test('locks and manifests: security overrides are applied and still needed', () => {
