@@ -248,7 +248,7 @@ You can find a complete list of icons to use in the
 [FontAwesome documentation](https://fontawesome.com/icons?d=gallery&p=2). Docsy
 includes the free FontAwesome icons by default.
 
-## Sidebar navigation <a name="side-nav"></a> {#sidebar}
+## Sidebar navigation <a id="side-nav"></a> {#sidebar}
 
 A sidebar[^formerly_section_menu] for section navigation is shown in the left
 panel of the `docs` and `blog` pages. It is automatically built from the
@@ -349,12 +349,11 @@ description: >
 
 {{% /tab %}} {{< /tabpane >}}
 
-### Sidebar options <a name="side-nav-options"></a>
+### Sidebar options <a id="side-nav-options"></a>
 
 By default, the sidebar shows the current section fully expanded all the way
-down. This may make the left nav too long and difficult to scan for bigger
-sites. Try setting site parameter `ui.sidebar_menu_compact = true` in
-`hugo.toml`.
+down. This may make the sidebar too long and difficult to scan for bigger sites.
+Try setting site parameter `ui.sidebar_menu_compact = true` in `hugo.toml`.
 
 With the compact menu (`.ui.sidebar_menu_compact = true`), only the current
 page's ancestors, siblings and direct descendants are shown. You can use the

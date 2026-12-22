@@ -743,11 +743,11 @@ and published under `/docs/`. The home page is a site landing page.
 ### Docs-only and docs-homed sites
 
 Docsy also supports **docs-only sites** that host _only_ documentation. These
-sites publish documentation directly from the site's root `/`, rather than under
-`/docs/`.
+sites usually publish documentation directly from the site's root `/`, rather
+than under `/docs/`.
 
-This is the case for all _docs-homed_ sites, which in addition to the main
-documentation at the site root, may also host
+More generally, a **docs-homed** site has its main documentation at the site
+root, starting at the home page, and may also host
 [other content](#adding-blog-and-more) such as a blog or an API reference.
 
 ### Docs content-type declaration {#docs-content-type}
@@ -770,8 +770,7 @@ follows:
 
 > [!NOTE]
 >
-> For [multilingual projects][], configure each site to use the `docs` content
-> type as described above.
+> For [multilingual projects][], make these declarations for each language.
 
 > [!CAUTION]
 >
@@ -779,26 +778,30 @@ follows:
 > page, which would also reach the 404 page, taxonomy pages, and the site's
 > other sections.
 
-A site set up this way is a docs-homed site, whether or not it stays docs-only.
-
 ### Adding a blog and other top-level sections {#adding-blog-and-more}
 
 Sometimes docs-only sites grow to include a blog, community page, even other
 documentation sections such as an API reference.
 
-[Add a blog](#adding-docs-and-blog-posts),
-[community page](#adding-a-community-page), or even add another (non-main)
-documentation section as you would for a standard Docsy site.
+[Add a blog](#adding-docs-and-blog-posts) or
+[community page](#adding-a-community-page) as you would for a standard Docsy
+site. For another documentation section, declare its type as in the last row of
+[the table above](#docs-content-type).
 
 ### Sidebar customization {#docs-homed-sidebar}
 
 By default, every top-level page and section appears in the home page's sidebar,
 which is what you want for a docs-only site.
 
-For a general docs-homed site, you may want to customize the sidebar to include
-only the main documentation, and hide other top-level sections. Do this like for
-a standard Docsy site. For details, see [Hiding entries from the
-sidebar][hide-sidebar-entries].
+For a docs-homed site with other sections, you may want to customize the sidebar
+to include only the main documentation, and hide other top-level sections. Do
+this as you would for a standard Docsy site. For details, see [Hiding entries
+from the sidebar][hide-sidebar-entries].
+
+> [!CAUTION]
+>
+> Set `toc_hide` in the section's own front matter, not in a `cascade`: cascaded
+> to the section's pages, it hides each of them from the sidebar.
 
 ## Adding static content
 
