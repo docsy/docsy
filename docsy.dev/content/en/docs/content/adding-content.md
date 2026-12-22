@@ -750,15 +750,16 @@ More generally, a **docs-homed** site has its main documentation at the site
 root, starting at the home page, and may also host
 [other content](#adding-blog-and-more) such as a blog or an API reference.
 
-### Docs content-type declaration {#docs-content-type}
+### Set the `docs` content type {#docs-content-type}
 
 A docs-homed site places documentation pages in the
 [`content` root directory](#content-root-directory), rather than in a `docs/`
 top-level folder.
 
-To ensure the proper layout of documentation pages, set the [content
-type][content-type] of all documentation pages and sections to `docs` as
-follows:
+Outside a `docs/` folder, pages don't get the `docs` layout, and its sidebar,
+[by default](#content-sections-and-templates). To give them that layout, set the
+[content type][content-type] of all documentation pages and sections to `docs`
+as follows:
 
 | Page                            | File path                         | Front matter              |
 | ------------------------------- | --------------------------------- | ------------------------- |
