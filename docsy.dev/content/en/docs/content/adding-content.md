@@ -63,8 +63,8 @@ name of the top-level section folder it's in, and applies the appropriate
 template to it.
 
 You can organize your content in other ways, for example, see
-[docs-homed sites](#docs-homed-sites), which covers the special case of
-docs-only sites.
+[docs-homed sites](#docs-homed-site), which covers the special case of docs-only
+sites.
 
 Docsy also provides a [base template][baseof.html] with the site header and
 footer, but no left nav, that you can use for any other section. In this site
@@ -742,6 +742,9 @@ params:
 
 {{%_param BADGE EXPERIMENTAL info %}}
 
+A Docsy **docs-homed** site is one whose home page has the `docs` [content
+type][content-type].
+
 In the [standard `content` directory setup](#content-sections-and-templates), a
 site's _main_ documentation is fully contained in the top-level `docs` section
 and published under `/docs/`. The home page is a regular site landing page.
@@ -751,11 +754,11 @@ and published under `/docs/`. The home page is a regular site landing page.
 Some Docsy sites host only documentation -- called **docs-only sites**. For
 these, site authors often prefer publishing documentation directly from the
 site's root `/`, rather than under `/docs/`. You can achieve this through a
-Docsy **docs-homed** site, as described next.
+Docsy docs-homed site, as described next.
 
-### Docs-only site setup {#setup}
+### Docs-homed site setup {#setup}
 
-A docs-only site places documentation pages in the
+A docs-homed site places documentation pages in the
 [`content` root directory](#content-root-directory), rather than in a `docs/`
 top-level folder.
 
@@ -770,7 +773,7 @@ documentation sections and pages to `docs` according to the following table
 
 ### Adding a blog and other top-level sections {#adding-blog-and-more}
 
-Sometimes docs-only sites grow to include a blog, community page, even other
+Sometimes docs-homed sites grow to include a blog, community page, even other
 documentation sections such as an API reference.
 
 [Add a blog or community page](#content-sections-and-templates) as you would for
@@ -780,6 +783,11 @@ Add a non-main documentation section as described in the previous setup section
 too.
 
 ### Customizing the home page's sidebar {#docs-homed-sidebar}
+
+On a docs-homed site, a page's sidebar tree is rooted at the home page, unless
+the page is in a top-level section that sets `toc_hide`: that section then keeps
+its own sidebar tree, for itself and its pages. The rule is the same in both
+[chrome build modes][].
 
 Some authors prefer that the home page's sidebar tree only includes the site's
 main documentation, and nothing else. To hide any top-level section for the home
@@ -975,6 +983,7 @@ To learn more about configuring sitemaps, see [Sitemap Templates][].
 [alerts]: https://gohugo.io/render-hooks/blockquotes/#basic-alert-syntax
 [attributes]: https://gohugo.io/content-management/markdown-attributes/
 [baseof.html]: https://github.com/docsy/docsy/tree/main/theme/layouts/baseof.html
+[chrome build modes]: /docs/deployment/chrome/
 [commonmark]: https://spec.commonmark.org/
 [content-type]: https://gohugo.io/quick-reference/glossary/#content-type
 [Emojis]: https://gohugo.io/quick-reference/emojis/
