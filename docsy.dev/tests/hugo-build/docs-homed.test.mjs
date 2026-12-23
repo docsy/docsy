@@ -106,7 +106,11 @@ for (const mode of ['full', 'shared']) {
         `section index of ${home}`,
       );
       assert.deepEqual(
-        names(read(`${home}index.md`).matchAll(/^- \[.*?\]\((.*?)\)/gm)),
+        names(
+          read(`${home}index.md`)
+            .split('\nSection pages:\n')[1]
+            .matchAll(/^- \[.*?\]\((.*?)\)/gm),
+        ),
         topLevelDocs,
         `Markdown version of ${home}`,
       );

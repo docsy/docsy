@@ -169,8 +169,8 @@ To hide a page from only one of the two, set `hide_summary`:
 - `hide_summary: false`, with `toc_hide: true`, hides a page from the sidebar
   and keeps it in its section's list of pages.
 
-To also keep a page out of your site's search results, sitemap, and feeds, set
-Hugo's [`build.list`][build-list] option to `never` instead: like that option,
+To also keep a page out of your site's sitemap and feeds, set Hugo's
+[`build.list`][build-list] option to `never` instead: like that option,
 `toc_hide` sets which lists a page belongs to.
 
 ### Sidebar options <a id="side-nav-options"></a>
