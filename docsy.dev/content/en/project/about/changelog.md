@@ -169,8 +169,8 @@ history since 0.18.1][].
 [**Breaking changes**](#breaking-change):
 
 - **[`toc_hide`][ug-hide-sidebar-entries]**: changed the parameter to also leave
-  a page out of its section's [index][ug-section-index] and Markdown listing,
-  unless the page sets `hide_summary: false`: a step towards Hugo's
+  a page out of its section's [index][ug-section-index] and Markdown version,
+  unless the page sets `hide_summary: false`. This is a step towards Hugo's
   `build.list`, which sets a page's membership of lists ([#2971][]).
 
 **New**:
@@ -203,8 +203,9 @@ history since 0.18.1][].
 - **[Docs-homed sites][ug-docs-homed]**: added their sidebar, rooted at the home
   page unless a top-level section sets `toc_hide`, which also leaves the section
   out of the home page's section index, and their documentation index in
-  [`llms.txt`][ug-llms-txt] ([#2971][]). The `toc_root` parameter, unsupported
-  since 0.15.0, has no defined effect ([#2410][]).
+  [`llms.txt`][ug-llms-txt] ([#2971][]).
+- **`toc_root`**: the parameter, unsupported since 0.15.0, has no defined effect
+  ([#2410][]).
 - **Doc-rooted sites**: removed support for the [`permalinks`
   setup][0.15.0-blog-doc-rooted] of 0.15 through 0.18, replaced by [docs-homed
   sites][ug-docs-homed], and removed its `td/root-page.html` partial
