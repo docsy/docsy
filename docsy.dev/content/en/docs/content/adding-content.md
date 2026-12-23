@@ -791,6 +791,11 @@ documentation sections such as an API reference.
 site. For another documentation section, declare its type as in the last row of
 [the table above](#docs-content-type).
 
+If these sections have entries in the navbar, you may want one for the main
+documentation too: [add a menu entry][navbar-entry] for the home page. A
+docs-only site doesn't need one, since the site name in the navbar links to the
+home page.
+
 ### Customize the sidebar {#docs-homed-sidebar}
 
 By default, every top-level page and section appears in the home page's sidebar,
@@ -992,6 +997,7 @@ To learn more about configuring sitemaps, see [Sitemap Templates][].
 [hide-sidebar-entries]: /docs/content/navigation/#hide-sidebar-entries
 [Look and Feel]: /docs/content/lookandfeel/
 [multilingual projects]: /docs/language/
+[navbar-entry]: /docs/content/navigation/#adding-main-menu-entries
 [render hooks]: https://gohugo.io/render-hooks/introduction/
 [shortcodes]: https://gohugo.io/content-management/shortcodes/
 [sitemap templates]: https://gohugo.io/templates/sitemap-template/
