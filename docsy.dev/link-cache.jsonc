@@ -2914,6 +2914,11 @@
     "when": "2026-12-22T22:32:13Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/pull/2980": {
+    "result": 200,
+    "when": "2026-12-23T02:42:31Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/pull/2981": {
     "result": 200,
     "when": "2026-12-23T03:00:23Z",
@@ -3406,6 +3411,11 @@
     "when": "2026-12-07T04:27:02Z",
     "via": "lychee",
   },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.169.0": {
+    "result": 200,
+    "when": "2026-12-22T23:50:04Z",
+    "via": "lychee",
+  },
   "https://github.com/gohugoio/hugoThemesSiteBuilder#theme-configuration": {
     "result": 200,
     "when": "2026-12-14T04:31:40Z",
@@ -3806,6 +3816,11 @@
     "when": "2026-12-14T04:31:43Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/menus/": {
+    "result": 200,
+    "when": "2026-12-23T03:32:53Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/module/#files": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
@@ -4064,6 +4079,16 @@
   "https://gohugo.io/installation/": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/methods/menu-entry/post/": {
+    "result": 200,
+    "when": "2026-12-23T00:55:21Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/methods/menu-entry/pre/": {
+    "result": 200,
+    "when": "2026-12-23T00:43:28Z",
     "via": "lychee",
   },
   "https://gohugo.io/methods/page/outputformats/": {

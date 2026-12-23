@@ -12,7 +12,7 @@ description: A Hugo theme for creating great technical documentation sites
 %}}
 
 <!-- prettier-ignore -->
-{{% param description %}}
+{{% _param description %}}
 {.display-6}
 
 <!-- prettier-ignore -->

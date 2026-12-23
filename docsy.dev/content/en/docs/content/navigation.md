@@ -11,13 +11,9 @@ they work and how to configure and customize them to meet your needs.
 
 ## Site navbar
 
-A site navbar appears at the top of every site page. It is built from Hugo
-[menus][] and Docsy-generated elements. Hugo [menus][] consist of an array of
-menu entries, accessible via the `.Site.Menus` site variable.
+A site navbar appears at the top of every site page. It is built from:
 
-The `main` menu is built from:
-
-- [Menu][] entries defined over the `main` menu.
+- The top-level entries of Hugo's `main` [menu][menus]
 - Docsy-generated menus (depending on your site configuration):
   - [Doc-version menu](#version-menu)
   - [Language menu](#language-menu)
@@ -26,100 +22,8 @@ The `main` menu is built from:
 
 ### Adding `main` menu entries
 
-Define [menu][] entries in your site's configuration file or via page front
-matter. For example, here's how you can add a Documentation section to the
-top-level navbar:
-
-{{< tabpane text=true >}} {{< tab header="Front matter:" disabled=true />}}
-{{% tab header="toml" %}}
-
-```toml
-title = "Welcome to Docsy"
-linkTitle = "Documentation"
-
-[menu.main]
-weight = 20
-pre = "<i class='fa-solid fa-book'></i>"
-```
-
-{{% /tab %}} {{% tab header="yaml" %}}
-
-```yaml
-title: Documentation
-linkTitle: Docs
-menu:
-  main:
-    weight: 20
-    pre: <i class='fa-solid fa-book'></i>
-```
-
-{{% /tab %}} {{% tab header="json" %}}
-
-```json
-{
-  "title": "Documentation",
-  "linkTitle": "Docs",
-  "menu": {
-    "main": {
-      "weight": 20,
-      "pre": "<i class='fa-solid fa-book'></i>"
-    }
-  }
-}
-```
-
-{{% /tab %}} {{< /tabpane >}}
-
-Navbar entries are ordered from left to right by `weight`. So, for example, a
-section index or page with `weight: 30` would appear after the Documentation
-section in the menu, while one with `weight: 10` would appear before it.
-
-If you want to add a link to an external site to this menu, add it to your site
-configuration:
-
-{{< tabpane text=true persist=lang >}}
-{{< tab header="Configuration file:" disabled=true />}}
-{{% tab header="hugo.toml" lang="toml" %}}
-
-```toml
-[[menu.main]]
-  name = "Example Site"
-  weight = 40
-  url = "https://example.docsy.dev"
-  post = "<sup><i class='fa-solid fa-up-right-from-square fa-xs' aria-hidden='true'></i></sup>"
-```
-
-{{% /tab %}} {{% tab header="hugo.yaml" lang="yaml" %}}
-
-```yaml
-menu:
-  main:
-    - name: Example Site
-      weight: 40
-      url: https://example.docsy.dev
-      post:
-        <sup><i class="ps-1 fa-solid fa-up-right-from-square fa-xs"
-        aria-hidden="true"></i></sup>
-```
-
-{{% /tab %}} {{% tab header="hugo.json" lang="json" %}}
-
-```json
-{
-  "menu": {
-    "main": [
-      {
-        "name": "Example Site",
-        "weight": 40,
-        "url": "https://example.docsy.dev",
-        "post": "<sup><i class='fa-solid fa-up-right-from-square fa-xs' aria-hidden='true'></i></sup>"
-      }
-    ]
-  }
-}
-```
-
-{{% /tab %}} {{< /tabpane >}}
+To add an entry to the navbar, define a top-level `main` menu entry as described
+in Hugo's [Menus][] page.
 
 ### Version menu
 
@@ -192,61 +96,10 @@ To style the search menu, apply your custom CSS to `.td-navbar__search`.
 
 ### Adding icons to the navbar
 
-As described in the [Hugo docs](https://gohugo.io/content-management/menus/),
-you can add icons to the navbar by using the pre and/or post parameter for main
-menu items defined in your site's `hugo.toml`/`hugo.yaml`/`hugo.json` or via
-page front matter. For example, the following configuration adds the GitHub icon
-to the GitHub menu item, and a **New!** alert to indicate that this is a new
-addition to the menu.
-
-{{< tabpane text=true persist=lang >}}
-{{< tab header="Configuration file:" disabled=true />}}
-{{% tab header="hugo.toml" lang="toml" %}}
-
-```toml
-[[menu.main]]
-  name = "GitHub"
-  weight = 50
-  url = "https://github.com/docsy/docsy/"
-  pre = "<i class='fa-brands fa-github'></i>"
-  post = "<span class='alert'>New!</span>"
-```
-
-{{% /tab %}} {{% tab header="hugo.yaml" lang="yaml" %}}
-
-```yaml
-menu:
-  main:
-    - name: GitHub
-      weight: 50
-      url: 'https://github.com/docsy/docsy/'
-      pre: <i class='fa-brands fa-github'></i>
-      post: <span class='alert'>New!</span>
-```
-
-{{% /tab %}} {{% tab header="hugo.json" lang="json" %}}
-
-```json
-{
-  "menu": {
-    "main": [
-      {
-        "name": "GitHub",
-        "weight": 50,
-        "url": "https://github.com/docsy/docsy/",
-        "pre": "<i class='fa-brands fa-github'></i>",
-        "post": "<span class='alert'>New!</span>"
-      }
-    ]
-  }
-}
-```
-
-{{% /tab %}} {{< /tabpane >}}
-
-You can find a complete list of icons to use in the
-[FontAwesome documentation](https://fontawesome.com/icons?d=gallery&p=2). Docsy
-includes the free FontAwesome icons by default.
+To add an [icon][icons] to a navbar entry, define the entry in your [site
+configuration][menu-config] and set its [`pre`][menu-pre] or [`post`][menu-post]
+to the icon's HTML. Docsy renders both values, before and after the entry's
+name.
 
 ## Sidebar navigation <a id="side-nav"></a> {#sidebar}
 
@@ -795,9 +648,12 @@ For details, see [scroll styles][].
 [fragment]: https://gohugo.io/quick-reference/glossary/#fragment
 [heading IDs are auto-generated]: https://gohugo.io/configuration/markup/#parserautoheadingid
 [hook]: https://gohugo.io/templates/render-hooks/
+[icons]: /docs/content/iconsimages/#use-icons
 [layouts/_partials/td/render-heading.html]: https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/render-heading.html
 [Markdown attributes]: https://gohugo.io/content-management/markdown-attributes/
-[menu]: https://gohugo.io/content-management/menus/
+[menu-config]: https://gohugo.io/configuration/menus/
+[menu-post]: https://gohugo.io/methods/menu-entry/post/
+[menu-pre]: https://gohugo.io/methods/menu-entry/pre/
 [menus]: https://gohugo.io/content-management/menus/
 [Multi-language support]: /docs/language/
 [scroll styles]: https://github.com/docsy/docsy/blob/main/theme/assets/scss/td/_scroll.scss

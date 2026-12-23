@@ -16,7 +16,7 @@ cSpell:ignore: Agones kubeflow Navidrome tekton fluxcd Graphviz Stroom protobuf 
 %}}
 
 <!-- prettier-ignore -->
-{{% param description %}}
+{{% _param description %}}
 {.display-6}
 
 {{% /blocks/cover %}}

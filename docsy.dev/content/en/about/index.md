@@ -14,7 +14,7 @@ menu: { main: { weight: 10 } }
 %}}
 
 <!-- prettier-ignore -->
-{{% param description %}}
+{{% _param description %}}
 {.fs-3}
 
 {{% /blocks/cover %}}
