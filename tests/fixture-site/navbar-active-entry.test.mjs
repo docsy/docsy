@@ -22,7 +22,11 @@ const sites = {
 };
 
 const files = ({ home, sections }) => ({
-  'content/_index.md': frontMatter({ title: 'Home', ...inMenu, ...home }),
+  'content/_index.md': frontMatter({
+    title: 'Home',
+    menu: '{ main: { identifier: home } }',
+    ...home,
+  }),
   'content/guide/_index.md': frontMatter({ title: 'Guide', ...docsSection }),
   'content/guide/install.md': frontMatter({ title: 'Install' }),
   'content/reference/_index.md': frontMatter({
@@ -32,7 +36,11 @@ const files = ({ home, sections }) => ({
   }),
   'content/reference/api.md': frontMatter({ title: 'API' }),
   'content/blog/_index.md': frontMatter({ title: 'Blog', ...sections }),
-  'content/blog/post.md': frontMatter({ title: 'Post' }),
+  // A child of the home page's entry in the menu, and of `blog` in the content.
+  'content/blog/post.md': frontMatter({
+    title: 'Post',
+    menu: '{ main: { parent: home } }',
+  }),
 });
 
 // Each page with its active entry, when the sections in the menu are

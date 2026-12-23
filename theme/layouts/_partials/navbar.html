@@ -30,22 +30,21 @@
       {{ $p := . -}}
       {{ $activeEntries := slice -}}
       {{ range .Site.Menus.main -}}
+        {{ if and .Page .Page.IsHome }}{{ continue }}{{ end -}}
         {{ if or
             ($p.IsMenuCurrent "main" .)
             ($p.HasMenuCurrent "main" .)
-            (and .Page (not .Page.IsHome) ($p.IsDescendant .Page))
+            (and .Page ($p.IsDescendant .Page))
         -}}
           {{ $activeEntries = $activeEntries | append . -}}
         {{ end -}}
       {{ end -}}
+      {{/* Every page descends from the home page, so elsewhere its entry is active
+        only when no other entry is. */ -}}
+      {{ $homeActive := or .IsHome (not $activeEntries) -}}
       {{ range .Site.Menus.main -}}
       <li class="nav-item">
-        {{/* Every page descends from the home page, so the home page's entry is
-          active only where no other entry is. */ -}}
-        {{ $active := or
-            (in $activeEntries .)
-            (and .Page .Page.IsHome (not $activeEntries))
-        -}}
+        {{ $active := or (in $activeEntries .) (and $homeActive .Page .Page.IsHome) -}}
         {{ $href := "" -}}
         {{ with .Page -}}
           {{ $href = .RelPermalink -}}
