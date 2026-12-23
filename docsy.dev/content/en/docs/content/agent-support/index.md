@@ -44,7 +44,7 @@ includes:
 - Page title and description
 - A link to the [site][]'s [`llms.txt`](#llms-txt), when the site publishes one
 - Page content, with shortcodes expanded
-- The list of child pages, if any
+- The list of child pages, if any, except [hidden ones][hide-sidebar-entries]
 
 A shortcode without a Markdown variant emits its HTML there; for how to add one,
 see [Shortcodes][shortcode-md-variants].
@@ -219,6 +219,7 @@ For details on how these checks are configured, see
 [afdocs]: https://afdocs.dev/
 [docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [experimental]: /project/about/changelog/#experimental
+[hide-sidebar-entries]: /docs/content/navigation/#hide-sidebar-entries
 [home-tmp-type]: https://gohugo.io/templates/types/#home
 [`layouts/all.llms.txt`]: https://github.com/docsy/docsy/blob/main/theme/layouts/all.llms.txt
 [`layouts/all.md`]: https://github.com/docsy/docsy/blob/main/theme/layouts/all.md
