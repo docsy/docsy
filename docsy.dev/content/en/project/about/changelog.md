@@ -187,9 +187,9 @@ history since 0.18.1][].
   `params.ui.sidebar_menu_truncate` is set in YAML ([#2898][]).
 - Updated the Chroma styles of `td/code-dark` to those of Hugo 0.173.0: in a
   code block with table line numbers, a highlighted line's number gets a
-  full-height band.
+  full-height band ([#2984][]).
 - Upgraded the project's Hugo build to [0.173.0][hugo-0.173.0]; the theme's
-  minimum Hugo version stayed 0.160.1 ([#2980][]).
+  minimum Hugo version stayed 0.160.1 ([#2980][], [#2984][]).
 
 [**Experimental**](#experimental):
 
@@ -222,6 +222,7 @@ history since 0.18.1][].
 [#2980]: https://github.com/docsy/docsy/pull/2980
 [#2981]: https://github.com/docsy/docsy/pull/2981
 [#2982]: https://github.com/docsy/docsy/pull/2982
+[#2984]: https://github.com/docsy/docsy/pull/2984
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
