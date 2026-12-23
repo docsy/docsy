@@ -170,7 +170,8 @@ history since 0.18.1][].
 
 - Raised the theme's minimum Hugo version to **[0.173.0][hugo-0.173.0]** (was
   0.160.1), for that release's security fixes. On an older Hugo, a build logs
-  Hugo's module-compatibility warning ([#2987][]).
+  Hugo's module-compatibility warning, and fails under `--panicOnWarning`
+  ([#2987][]).
 
 **New**:
 

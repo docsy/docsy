@@ -10,7 +10,7 @@
 {{ $entry := merge .Plugin (dict "_defer" true) -}}
 {{ $where := "params.docsy.plugins.mermaid.options" -}}
 {{ $r := try (transform.Unmarshal (dict "format" "json") .Plugin.options) -}}
-{{/* The companion gets a map or nothing: on every other path the string
+{{/* The companion gets a map or nothing: a blank string decodes to nil and
   must not reach it. */ -}}
 {{ $options := "" -}}
 {{ if $r.Err -}}
