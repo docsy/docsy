@@ -3,7 +3,7 @@ title: Versioning
 # date: 2020-02-02
 description: >-
   Customize navigation and banners for multiple versions of your docs.
-cSpell:ignore: pagelinks Kubeflow
+cSpell:ignore: jaegertracing pagelinks Kubeflow
 ---
 
 <!-- markdownlint-disable blanks-around-headings no-bare-urls single-h1 -->
@@ -73,11 +73,12 @@ params:
 <!-- prettier-ignore-end -->
 <!-- markdownlint-enable no-shortcut-ref-link -->
 
-Remember to add your current version so that users can navigate back!
+Remember to add your current version so that users can navigate back! The menu
+marks an entry as active if its `version` is the site parameter `version`, or if
+its `url` is your site's base URL.
 
-The default title for the version drop-down menu is **Releases**. To change the
-title, change the site parameter `version_menu` in
-`hugo.toml`/`hugo.yaml`/`hugo.json`:
+The version drop-down menu has no title by default. To give it one, set the site
+parameter `version_menu` in `hugo.toml`/`hugo.yaml`/`hugo.json`:
 
 <!-- markdownlint-disable no-shortcut-ref-link -->
 <!-- prettier-ignore-start -->
@@ -142,6 +143,49 @@ params:
 To learn more about Docsy menus, see [Navigation and menus][].
 
 [Navigation and menus]: /docs/content/navigation/#version-menu
+
+## Folder-based versioning
+
+To publish several versions of your docs in one site, put each version in its
+own folder, such as `content/docs/v1/` and `content/docs/v2/`, with an
+`_index.md` file as its landing page. Then add an entry for each version to the
+version menu:
+
+```yaml
+params:
+  version_menu: Versions
+  versions:
+    - version: v2
+      url: /docs/v2/
+    - version: v1
+      url: /docs/v1/
+```
+
+Here, `url` is the URL path of the version's landing page, including the path of
+your site's `baseURL`, if it has one. When each version has its own site, as in
+the previous examples, `url` is the base URL of that site.
+
+The menu is the same on every page of your site, and its entries link to the
+landing pages. Leave out the following site parameters, which are for sites that
+hold a single version:
+
+- `version`: marks that version as the active one in the menu, on every page.
+- `version_menu_pagelinks`: adds the full path of the current page to each
+  `url`, which breaks the links.
+- `archived_version`: applies the [archived-docs banner][] to every version.
+
+The sidebar lists the pages of every version. To limit it to the version being
+read, use the experimental [sidebar root][] feature: set the site parameter
+`ui.sidebar_root_enabled` to `true`, and add `sidebar_root_for: self` to the
+front matter of each version's `_index.md`.
+
+For a site that goes further by overriding Docsy partials, see
+[jaegertracing.io][]. Its version menu links to the current page in other
+versions.
+
+[archived-docs banner]: #displaying-a-banner-on-archived-doc-sites
+[jaegertracing.io]: https://www.jaegertracing.io/docs/
+[sidebar root]: /docs/content/navigation/#sidebar-root
 
 ## Displaying a banner on archived doc sites
 
