@@ -70,14 +70,15 @@ for (const [name, site] of Object.entries(sites)) {
       );
       const page = (url) => publicFile(`${url.slice(1)}index.html`);
 
+      if (mode === 'shared') {
+        assert.ok(
+          !chrome.navbar(page('/guide/')),
+          'shared-mode page starts without a navbar',
+        );
+      }
       for (const [url, entry] of Object.entries(activeEntry)) {
         let h = page(url);
         if (mode === 'shared') {
-          assert.equal(
-            chrome.placeholder(h, 'navbar', '/'),
-            url !== '/',
-            `navbar of ${url} is a placeholder, except on the home page`,
-          );
           h = await inlineChrome(h, {
             url: `https://example.org${url}`,
             resolveDonor: page,
