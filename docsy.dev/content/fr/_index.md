@@ -13,7 +13,7 @@ params:
 %}}
 
 <!-- prettier-ignore -->
-{{% param description %}}
+{{% _param description %}}
 {.display-6}
 
 <!-- prettier-ignore -->

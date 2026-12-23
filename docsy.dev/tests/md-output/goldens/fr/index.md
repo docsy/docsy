@@ -29,7 +29,7 @@ Site [llms.txt](/fr/llms.txt)
           
 
 <!-- prettier-ignore -->
-Un thème Hugo pour créer d&#39;excellents sites de documentation technique
+Un thème Hugo pour créer d'excellents sites de documentation technique
 {.display-6}
 
 <!-- prettier-ignore -->
