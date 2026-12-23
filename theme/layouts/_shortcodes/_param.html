@@ -12,6 +12,9 @@ the corresponding numbered arguments. {0} is replaced with the parameter name.
 The page's `description` is read through its Description method first: Hugo
 0.169.0 deprecates reading a reserved front matter field through `.Param`.
 
+Call it with the `{{% %}}` notation, which leaves the output to the site's
+Markdown settings: with `{{< >}}`, any HTML in the value is printed as is.
+
 Usage:
   {{% _param paramName %}}
   {{% _param paramName arg1 arg2 %}}
