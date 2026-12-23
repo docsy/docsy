@@ -7,7 +7,7 @@ homepage = "https://docsy.dev"
 demosite = "https://example.docsy.dev/"
 tags = ["documentation", "multilingual", "customizable", "responsive", "docs"]
 features = []
-min_version = "0.160.1"
+min_version = "0.173.0"
 
 [author]
   name = "The Docsy Authors"

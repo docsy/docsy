@@ -133,18 +133,12 @@ function writeConfig() {
   writeDiff(from, to);
 }
 
-// Drops the line numbers, so that the diff changes only when a difference does.
+// Full object IDs: the length of an abbreviated one varies with the clone.
 function writeDiff(from, to) {
   const opts = ['--no-index', '--no-ext-diff', '--no-color', '--unified=1'];
-  const args = ['diff', ...opts, from, to];
+  const args = ['diff', ...opts, '--full-index', from, to];
   const diff = spawnSync('git', args, { encoding: 'utf8' }).stdout;
-  const hunks = diff.slice(diff.indexOf('\n@@')).replace(/^@@ .*? @@/gm, '@@');
-  writeFileSync(
-    `${to}.diff`,
-    `For information: how the generated hugo.yaml differs from _default's.
-Generated too, by scripts/generate-docs-homed.mjs.
-${hunks}`,
-  );
+  writeFileSync(`${to}.diff`, diff);
 }
 
 function edit(file, fn) {
