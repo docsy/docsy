@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { buildCleanSite } from './lib/build-site.mjs';
-import { frontMatter } from './lib/fixtures.mjs';
+import { chrome, frontMatter } from './lib/fixtures.mjs';
 import { inlineChrome } from '../site-equivalence/lib/equivalence.mjs';
 
 const modes = { full: {}, shared: { HUGO_PARAMS_TD_CHROME: 'shared' } };
@@ -73,6 +73,11 @@ for (const [name, site] of Object.entries(sites)) {
       for (const [url, entry] of Object.entries(activeEntry)) {
         let h = page(url);
         if (mode === 'shared') {
+          assert.equal(
+            chrome.placeholder(h, 'navbar', '/'),
+            url !== '/',
+            `navbar of ${url} is a placeholder, except on the home page`,
+          );
           h = await inlineChrome(h, {
             url: `https://example.org${url}`,
             resolveDonor: page,

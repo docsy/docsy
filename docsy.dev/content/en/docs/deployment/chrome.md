@@ -80,10 +80,10 @@ The restore aims to match a full build, with these exceptions:
   the current page's path ([#2689][]), so a page with no translation in a
   language gets a live link where a full build disables the item.
 - The restored navbar marks one entry active, the longest match for the current
-  path, where a full build goes by the page's place in the site ([#2689][]):
-  with nested menu entries, a parent entry loses its active state on pages under
-  a child entry, and a page whose front-matter `url` is outside its section's
-  path doesn't get the section's entry.
+  path, where a full build marks every entry whose page contains it, or else the
+  home page's ([#2689][]): with nested menu entries, a parent entry loses its
+  active state on pages under a child entry, and a page whose front-matter `url`
+  is outside its section's path doesn't get the section's entry.
 - A [scoped sidebar][sidebar-root] (`sidebar_root_for`) restores the right links
   and active state, but its re-rooted subtree differs structurally from a full
   build (an extra wrapper element, renumbered `ul` levels), which can show as
