@@ -10,19 +10,14 @@ your own!
 
 ## Linking
 
-By default, regular relative URLs in links are left unchanged by Hugo (they're
-still relative links in your site's generated HTML), hence some hardcoded
-relative links like `[relative cross-link](../../peer-folder/sub-file.md)` might
-behave unexpectedly compared to how they work on your local file system. You may
-find it helpful to use some of Hugo's built-in link shortcodes like
-[relref](https://gohugo.io/shortcodes/relref/) to avoid broken links in your
-generated site. For example a `{{</* ref "filename.md" */>}}` link in Hugo will
-actually find and automatically link to your file named `filename.md`.
-
-Note, however, that `ref` and `relref` links don't work with `_index` or `index`
-files (for example, this site's [content landing page](/docs/content/)): you'll
-need to use regular Markdown links to section landing or other index pages.
-Specify these links relative to the site's root URL, for example:
-`/docs/content/`.
+Hugo resolves the destination of a regular Markdown link to a page of your site,
+taking a relative path from the page's own file: a link like
+`[relative cross-link](../../peer-folder/sub-file.md)` goes to the page built
+from that file, as it does on your local file system. Hugo leaves a destination
+it can't resolve unchanged, without a warning, so a mistyped path gives a broken
+link. To have the build fail instead, use one of Hugo's built-in link shortcodes
+like [relref](https://gohugo.io/shortcodes/relref/). For example a
+`[link text]({{</* ref "filename.md" */>}})` link in Hugo will actually find and
+automatically link to your file named `filename.md`.
 
 [Learn more about linking](/docs/content/adding-content/#links).

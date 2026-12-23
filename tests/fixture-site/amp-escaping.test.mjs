@@ -1,10 +1,9 @@
 // Regression guard for the class of gohugoio/hugo#14715: Hugo 0.159.2's
 // dangerous-URL escaping fix double-escaped `&` in Markdown link URLs
-// (rendering `&amp;amp;`); fixed in 0.160.0. Only Goldmark's plain link
-// rendering was affected — monolingual sites without link render hooks,
-// which is exactly what this fixture builds. (The docsy.dev site can't cover
-// this: multilingual single-host sites silently use the embedded link render
-// hook and are immune.)
+// (rendering `&amp;amp;`); fixed in 0.160.0. The bug was in Goldmark's plain
+// link rendering, this fixture's path before Hugo 0.171.0. From that release
+// the fixture renders links through Hugo's embedded hook: the guard is on the
+// symptom, whichever path renders the link.
 //
 // TDD trace: red against hugo-extended@0.159.2, green at 0.160.1.
 
