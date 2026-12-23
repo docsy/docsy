@@ -183,7 +183,7 @@ history since 0.18.1][].
 - Fixed false warnings of truncated sidebar entries when
   `params.ui.sidebar_menu_truncate` is set in YAML ([#2898][]).
 - Upgraded the project's Hugo build to [0.169.0][hugo-0.169.0]; the theme's
-  minimum Hugo version stayed 0.160.1.
+  minimum Hugo version stayed 0.160.1 ([#2980][]).
 
 [**Experimental**](#experimental):
 
@@ -195,7 +195,8 @@ history since 0.18.1][].
   sites][ug-docs-homed], and removed its `td/root-page.html` partial
   ([#2977][]).
 - **`_param` shortcode**: changed it to read `description` through the page's
-  `Description` method, which logs no deprecation notice under Hugo 0.169.0.
+  `Description` method, which logs no deprecation notice under Hugo 0.169.0
+  ([#2980][]).
 
 **For maintainers**:
 
@@ -208,6 +209,7 @@ history since 0.18.1][].
 [#2971]: https://github.com/docsy/docsy/issues/2971
 [#2975]: https://github.com/docsy/docsy/pull/2975
 [#2977]: https://github.com/docsy/docsy/pull/2977
+[#2980]: https://github.com/docsy/docsy/pull/2980
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
