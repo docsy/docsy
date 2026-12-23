@@ -2929,9 +2929,19 @@
     "when": "2026-12-23T09:55:38Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/pull/2983": {
+    "result": 200,
+    "when": "2026-12-23T11:58:54Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/pull/2984": {
     "result": 200,
     "when": "2026-12-23T13:18:29Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/pull/2986": {
+    "result": 200,
+    "when": "2026-12-23T14:09:14Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/pull/941": {
@@ -5710,6 +5720,11 @@
   "https://www.grpc.io/": {
     "result": 200,
     "when": "2026-12-03T02:39:18Z",
+    "via": "lychee",
+  },
+  "https://www.jaegertracing.io/docs/": {
+    "result": 200,
+    "when": "2026-12-23T13:52:47Z",
     "via": "lychee",
   },
   "https://www.kubeflow.org/": {
