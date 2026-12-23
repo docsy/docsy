@@ -186,12 +186,15 @@ history since 0.18.1][].
 [**Experimental**](#experimental):
 
 - **[Docs-homed sites][ug-docs-homed]**: added their sidebar, rooted at the home
-  page unless a top-level section sets `toc_hide` ([#2971][]). The `toc_root`
-  parameter, unsupported since 0.15.0, has no defined effect ([#2410][]).
+  page unless a top-level section sets `toc_hide`, and their documentation index
+  in [`llms.txt`][ug-llms-txt] ([#2971][]). The `toc_root` parameter,
+  unsupported since 0.15.0, has no defined effect ([#2410][]).
 - **Doc-rooted sites**: removed support for the [`permalinks`
   setup][0.15.0-blog-doc-rooted] of 0.15 through 0.18, replaced by [docs-homed
   sites][ug-docs-homed], and removed its `td/root-page.html` partial
   ([#2977][]).
+- **[`llms.txt`][ug-llms-txt]**: added the pages directly under `/docs` to the
+  documentation index, which listed only sections ([#2982][]).
 
 **For maintainers**:
 
@@ -207,6 +210,7 @@ history since 0.18.1][].
 [#2975]: https://github.com/docsy/docsy/pull/2975
 [#2977]: https://github.com/docsy/docsy/pull/2977
 [#2981]: https://github.com/docsy/docsy/pull/2981
+[#2982]: https://github.com/docsy/docsy/pull/2982
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
