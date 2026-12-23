@@ -102,6 +102,7 @@ for (const mode of ['full', 'shared']) {
   test(`${mode} mode: view-source links name the source files, not the generated copies`, () => {
     for (const [url, file] of [
       ['/', 'docs/_index.md'],
+      ['/contributing/', 'docs/contributing.md'],
       ['/content/adding-content/', 'docs/content/adding-content.md'],
       ['/project/about/changelog/', 'project/about/changelog.md'],
       ['/project/repo/', 'project/repo/_index.md'],

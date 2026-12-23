@@ -34,6 +34,12 @@ command = "npm run _netlify:prepare && npm run docs-homed -- -C docsy.dev build:
   to = "/docs/content/:splat"
   status = 301
 
+# Comments of the 0.18.1 theme link to this deleted page.
+[[redirects]]
+  from = "/project/design/root-page"
+  to = "https://github.com/docsy/docsy/blob/v0.18.1/docsy.dev/content/en/project/design/root-page.md"
+  status = 301
+
 # A 301 keeps inbound fragments, which Hugo's alias page drops; force = true
 # shadows the alias page at the old path.
 [[redirects]]

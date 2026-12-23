@@ -47,7 +47,7 @@ pages' chrome. The donors:
 - **Left-nav**: the root of the page's [sidebar tree][sidebar-tree].
 
 If a site's home page is a paginated blog (`type: blog`), its `/page/N/` pages
-aren't donors, but they still render their own navbar and footer.
+keep their navbar and footer too.
 
 ## What `shared` mode keeps reachable
 

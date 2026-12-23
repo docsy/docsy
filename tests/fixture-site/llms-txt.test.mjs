@@ -1,7 +1,6 @@
-// llms.txt and what points to it, on sites with and without one: the directive
-// (theme/layouts/_partials/llms-directive.html), its position ahead of the
-// navbar and its pointer to the page's Markdown version; the head's
-// rel="describedby" link; and the Markdown pages' link.
+// llms.txt and what points to it, on sites with and without one: the in-body
+// directive (theme/layouts/_partials/llms-directive.html), the head's
+// rel="describedby" link, and the Markdown pages' link.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -64,6 +63,27 @@ test('llms.txt-enabled site links its llms.txt as rel="describedby" in every pag
       `${page} head links llms.txt, once`,
     );
   }
+});
+
+test('pages of a second language point at its own llms.txt', () => {
+  const b = build(
+    'llms-txt-second-language',
+    `${llmsOutputs}languages:\n  en: { weight: 1 }\n  fr: { weight: 2 }\n`,
+    {
+      ...files,
+      'content/_index.fr.md': '---\ntitle: Accueil\n---\nAccueil\n',
+    },
+  );
+  const html = b.publicFile('fr/index.html');
+  assert.ok(
+    html.includes("For AI agents: the site's llms.txt is at /fr/llms.txt"),
+    'directive names /fr/llms.txt',
+  );
+  assert.deepEqual(
+    describedbyLinks(html),
+    ['<link rel="describedby" href="https://example.org/fr/llms.txt">'],
+    'head links /fr/llms.txt, once',
+  );
 });
 
 test('directive names the page Markdown alternate when one exists', () => {
@@ -130,8 +150,10 @@ test('a site without a /docs section, but with two pages named docs, has no docu
     'content/guides/docs/sub/_index.md': '---\ntitle: Sub\n---\nNested\n',
     'content/reference/docs.md': '---\ntitle: Reference docs\n---\nLeaf\n',
   });
+  const llms = b.publicFile('llms.txt');
+  assert.ok(llms.includes('## Site index'), 'llms.txt has a site index');
   assert.ok(
-    !b.publicFile('llms.txt').includes('## Documentation index'),
+    !llms.includes('## Documentation index'),
     'llms.txt has no documentation index',
   );
 });

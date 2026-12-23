@@ -147,8 +147,8 @@ the published docs change only when `release` moves.
   separate from cutting the release.
 
 <!-- prettier-ignore-start -->
-[Docsy example site repository]: <{{% param github_repo %}}-example>
 [dh-site]: https://docs-homed--docsydocs.netlify.app
+[Docsy example site repository]: <{{% param github_repo %}}-example>
 [Goldydocs]: <{{% param example_site_url %}}>
 [main Docsy repository]: <{{% param github_repo %}}>
 [Merge requirements]: /project/about/maintainer-notes/#merge-requirements

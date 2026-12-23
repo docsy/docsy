@@ -170,10 +170,18 @@ test('shared mode keeps the sidebar on every language docs section page', () => 
   for (const rel of ['docs/index.html', 'ja/docs/index.html']) {
     assert.ok(has.sidebar(r.publicFile(rel)), `left-nav kept on ${rel}`);
   }
-  for (const rel of ['docs/page-a/index.html', 'ja/docs/page-a/index.html']) {
+  for (const [rel, home] of [
+    ['docs/page-a/index.html', '/'],
+    ['ja/docs/page-a/index.html', '/ja/'],
+  ]) {
     const h = r.publicFile(rel);
-    assert.ok(!has.navbar(h), `navbar absent on ${rel}`);
-    assert.ok(!has.footer(h), `footer absent on ${rel}`);
+    for (const region of ['navbar', 'footer']) {
+      assert.ok(!has[region](h), `${region} absent on ${rel}`);
+      assert.ok(
+        has.placeholder(h, region, home),
+        `${region} donor of ${rel} is ${home}`,
+      );
+    }
     assert.ok(!has.sidebar(h), `left-nav absent on ${rel}`);
   }
 });

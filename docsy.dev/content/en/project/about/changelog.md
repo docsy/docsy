@@ -188,7 +188,8 @@ history since 0.18.1][].
   parameter, unsupported since 0.15.0, has no defined effect ([#2410][]).
 - **Doc-rooted sites**: removed support for the [`permalinks`
   setup][0.15.0-blog-doc-rooted] of 0.15 through 0.18, replaced by [docs-homed
-  sites][ug-docs-homed] ([#2977][]).
+  sites][ug-docs-homed], and removed its `td/root-page.html` partial
+  ([#2977][]).
 
 **For maintainers**:
 
