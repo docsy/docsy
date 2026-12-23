@@ -26,27 +26,8 @@ The `main` menu is built from:
 
 ### Adding `main` menu entries
 
-Define `main` [menu][] entries as described in the Hugo docs, [in page front
-matter][menu-fm] or [in your site configuration][menu-config]. Navbar entries
-are ordered from left to right by `weight`.
-
-For example, the following front matter adds a page or section to the navbar:
-
-```yaml
-menu:
-  main:
-    weight: 20
-```
-
-To add a link to an external site, define the entry in your site configuration:
-
-```yaml
-menu:
-  main:
-    - name: Example Site
-      url: https://example.docsy.dev
-      weight: 40
-```
+To add an entry to the navbar, define a `main` menu entry as described in Hugo's
+[Menus][] page.
 
 ### Version menu
 
@@ -119,26 +100,9 @@ To style the search menu, apply your custom CSS to `.td-navbar__search`.
 
 ### Adding icons to the navbar
 
-Docsy renders a menu entry's `pre` and `post` values before and after the
-entry's name, so you can use them to add icons to the navbar. Set them in your
-site configuration: Hugo [escapes HTML][menu-pre] in the `pre` and `post` of an
-entry defined in front matter. For example, the following configuration adds the
-GitHub icon to the GitHub menu item, and a **New!** alert to indicate that this
-is a new addition to the menu:
-
-```yaml
-menu:
-  main:
-    - name: GitHub
-      url: https://github.com/docsy/docsy/
-      weight: 50
-      pre: <i class='fa-brands fa-github'></i>
-      post: <span class='alert'>New!</span>
-```
-
-You can find a complete list of icons to use in the
-[FontAwesome documentation](https://fontawesome.com/icons?d=gallery&p=2). Docsy
-includes the free FontAwesome icons by default.
+Docsy renders a menu entry's [`pre`][menu-pre] and [`post`][menu-post] values
+before and after the entry's name, so you can use them to add [icons][] to the
+navbar.
 
 ## Sidebar navigation <a id="side-nav"></a> {#sidebar}
 
@@ -687,10 +651,10 @@ For details, see [scroll styles][].
 [fragment]: https://gohugo.io/quick-reference/glossary/#fragment
 [heading IDs are auto-generated]: https://gohugo.io/configuration/markup/#parserautoheadingid
 [hook]: https://gohugo.io/templates/render-hooks/
+[icons]: /docs/content/iconsimages/#use-icons
 [layouts/_partials/td/render-heading.html]: https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/render-heading.html
 [Markdown attributes]: https://gohugo.io/content-management/markdown-attributes/
-[menu-config]: https://gohugo.io/configuration/menus/
-[menu-fm]: https://gohugo.io/content-management/menus/#define-in-front-matter
+[menu-post]: https://gohugo.io/methods/menu-entry/post/
 [menu-pre]: https://gohugo.io/methods/menu-entry/pre/
 [menu]: https://gohugo.io/content-management/menus/
 [menus]: https://gohugo.io/content-management/menus/
