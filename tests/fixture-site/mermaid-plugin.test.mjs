@@ -173,9 +173,16 @@ test('options that are not a JSON object string fail the build, naming the field
   }
 });
 
-test('with the real companion under a remote deny list, a bad or blank options string draws only the shim error', () => {
-  for (const [name, options, shimError] of [
-    ['mermaid-options-blank-real', "'   '", null],
+test('with the real companion under a remote deny list, a bad or blank options string draws one error', () => {
+  // A blank string passes the shim, so the companion runs and its fetch is
+  // denied. A bad one stops at the shim: as of Hugo 0.173.0 `errorf` ends its
+  // template, so the companion never runs.
+  for (const [name, options, onlyError] of [
+    [
+      'mermaid-options-blank-real',
+      "'   '",
+      /Could not retrieve mermaid script from CDN/,
+    ],
     ['mermaid-options-bad-real', "'{ theme: forest }'", /decoding failed/],
   ]) {
     const r = buildSite(name, {
@@ -190,27 +197,17 @@ params:
 `,
       args: ['--ignoreCache'],
     });
-    assert.notEqual(
-      r.status,
-      0,
-      `${name}: hugo build fails (the denied fetch)`,
-    );
+    assert.notEqual(r.status, 0, `${name}: hugo build fails`);
     assert.doesNotMatch(
       r.stderr,
       /reached the companion undecoded/,
       `${name}: companion sees no leftover string`,
     );
-    if (shimError)
-      assert.match(r.stderr, shimError, `${name}: shim reports the decode`);
-    assert.match(
-      r.stderr,
-      /Could not retrieve mermaid script from CDN/,
-      `${name}: the denied fetch is the companion's only error`,
-    );
+    assert.match(r.stderr, onlyError, `${name}: build reports its error`);
     assert.equal(
       (r.stderr.match(/^ERROR (?!error building site)/gm) ?? []).length,
-      shimError ? 2 : 1,
-      `${name}: exactly the shim's error and the denied fetch`,
+      1,
+      `${name}: build reports one error`,
     );
   }
 });
