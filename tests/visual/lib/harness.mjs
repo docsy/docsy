@@ -170,7 +170,7 @@ export function writeActual(name, actual, outDir) {
 // a failure description.
 export function compareToGolden(name, actual, goldenFile, outDir) {
   if (!existsSync(goldenFile)) {
-    return `golden ${goldenFile} is missing (actual written to ${writeActual(name, actual, outDir)}); to create it, run: npm run update:visual-goldens`;
+    return `golden ${goldenFile} is missing (actual written to ${writeActual(name, actual, outDir)}); to create it, see tests/visual/README.md`;
   }
   const expected = PNG.sync.read(readFileSync(goldenFile));
   if (expected.width !== actual.width || expected.height !== actual.height) {

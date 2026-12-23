@@ -163,3 +163,28 @@ test('a site without a /docs section, but with two pages named docs, has no docu
     'llms.txt has no documentation index',
   );
 });
+
+test('llms.txt of a docs-homed site indexes its top-level docs pages and sections, in the sidebar or not', () => {
+  const b = build('llms-txt-docs-homed', llmsOutputs, {
+    'content/_index.md': '---\ntitle: Home\ntype: docs\n---\n',
+    'content/api/_index.md':
+      '---\ntitle: API\ntoc_hide: true\ncascade: { type: docs }\n---\n',
+    'content/blog/_index.md': '---\ntitle: Blog\n---\n',
+    'content/guide/_index.md':
+      '---\ntitle: Guide\ncascade: { type: docs }\n---\n',
+    'content/guide/details.md': '---\ntitle: Details\n---\n',
+    'content/install.md': '---\ntitle: Install\ntype: docs\n---\n',
+  });
+  assert.ok(
+    b
+      .publicFile('llms.txt')
+      .includes(
+        '\n## Documentation index\n\n' +
+          '- [API](https://example.org/api/index.md)\n' +
+          '- [Guide](https://example.org/guide/index.md)\n' +
+          '- [Install](https://example.org/install/index.md)\n\n' +
+          '## Site locales\n',
+      ),
+    'documentation index lists API, Guide and Install only',
+  );
+});

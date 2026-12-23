@@ -36,6 +36,10 @@ process; note in particular [git-repo.md][].
     `--favicons`, so keep `{#favicons}`.
   - Keep deliberate short or stable IDs that inbound links rely on (e.g.
     `{#check}` on "Check your site", `{#update-order}` surviving retitles).
+- Visual goldens are committed for Linux only: on macOS or Windows, generate a
+  local baseline before changing anything that can alter rendered pages, so
+  `npm run test:visual` has something to compare against. For the steps, see
+  `tests/visual/README.md`.
 
 ## User guide
 
