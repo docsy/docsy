@@ -170,7 +170,7 @@ history since 0.18.1][].
 
 - Raised the theme's minimum Hugo version to **[0.173.0][hugo-0.173.0]** (was
   0.160.1), for that release's security fixes. On an older Hugo, a build logs
-  Hugo's module-compatibility warning.
+  Hugo's module-compatibility warning ([#2987][]).
 
 **New**:
 
@@ -231,6 +231,7 @@ history since 0.18.1][].
 [#2983]: https://github.com/docsy/docsy/pull/2983
 [#2984]: https://github.com/docsy/docsy/pull/2984
 [#2986]: https://github.com/docsy/docsy/pull/2986
+[#2987]: https://github.com/docsy/docsy/pull/2987
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
