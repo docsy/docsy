@@ -180,6 +180,8 @@ history since 0.18.1][].
   children, including `build.list: local` and `type: search` pages, a home's
   top-level sections, and the children of a section without `_index.md`
   ([#2926][], [#2449][]).
+- Fixed false warnings of truncated sidebar entries when
+  `params.ui.sidebar_menu_truncate` is set in YAML ([#2898][]).
 - Upgraded the project's Hugo build to [0.169.0][hugo-0.169.0]; the theme's
   minimum Hugo version stayed 0.160.1.
 
@@ -188,6 +190,10 @@ history since 0.18.1][].
 - **[Docs-homed sites][ug-docs-homed]**: added their sidebar, rooted at the home
   page unless a top-level section sets `toc_hide` ([#2971][]). The `toc_root`
   parameter, unsupported since 0.15.0, has no defined effect ([#2410][]).
+- **Doc-rooted sites**: removed support for the [`permalinks`
+  setup][0.15.0-blog-doc-rooted] of 0.15 through 0.18, replaced by [docs-homed
+  sites][ug-docs-homed], and removed its `td/root-page.html` partial
+  ([#2977][]).
 - **`_param` shortcode**: changed it to read `description` through the page's
   `Description` method, which logs no deprecation notice under Hugo 0.169.0.
 
@@ -197,9 +203,11 @@ history since 0.18.1][].
 
 [#2410]: https://github.com/docsy/docsy/issues/2410
 [#2449]: https://github.com/docsy/docsy/issues/2449
+[#2898]: https://github.com/docsy/docsy/issues/2898
 [#2926]: https://github.com/docsy/docsy/issues/2926
 [#2971]: https://github.com/docsy/docsy/issues/2971
 [#2975]: https://github.com/docsy/docsy/pull/2975
+[#2977]: https://github.com/docsy/docsy/pull/2977
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
@@ -267,7 +275,7 @@ history since 0.18.0][].
 [0.18-blog]: /blog/2026/0.18.1/
 [git history since 0.18.0]: https://github.com/docsy/docsy/compare/v0.18.0...v0.18.1
 [patch on `release`]: /project/build/git-repo/#patch-on-release
-[project-root-page-cases]: /project/design/root-page/#covered-cases
+[project-root-page-cases]: https://github.com/docsy/docsy/blob/v0.18.1/docsy.dev/content/en/project/design/root-page.md#covered-cases
 [ug-chrome]: /docs/deployment/chrome/
 [ug-chrome-per-page]: /docs/deployment/chrome/#setting-the-build-mode
 [ug-donor-page]: /docs/deployment/chrome/#donor-pages

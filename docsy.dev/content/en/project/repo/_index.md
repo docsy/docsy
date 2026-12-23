@@ -3,17 +3,16 @@ title: Repository-root markdown files
 linkTitle: Repo files
 description: Repository-root pages for the Docsy project.
 cascade:
-  params:
-    ui:
-      breadcrumb_disable: true
-    github_subdir: ''
-    path_base_for_github_subdir:
-      from: '^(.*)/(\w+\.md)'
-      to: $2
-    toc_hide: true
-params:
-  github_subdir: docsy.dev # cSpell:disable-line
-  path_base_for_github_subdir: ''
+  - params:
+      ui:
+        breadcrumb_disable: true
+      toc_hide: true
+  - target: { kind: page }
+    params:
+      github_subdir: ''
+      path_base_for_github_subdir:
+        from: '^(.*)/(\w+\.md)'
+        to: $2
 ---
 
 - [AGENTS.md](AGENTS.md)

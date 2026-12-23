@@ -29,7 +29,7 @@ versions:
     url: https://www.docsy.dev
   - name: ---
   - name: '**Variant**'
-  - name: Doc-rooted (experimental)
+  - name: Docs-homed (experimental)
     kind: home
     pagelinks: false # TODO: drop this once /docs/* redirects are implemented
-    url: https://doc-rooted--docsydocs.netlify.app
+    url: https://docs-homed--docsydocs.netlify.app

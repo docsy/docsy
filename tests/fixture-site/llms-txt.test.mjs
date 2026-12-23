@@ -1,8 +1,6 @@
-// Pins the llms-directive partial's contract (rationale and gating in
-// theme/layouts/_partials/llms-directive.html): two fixture builds cover both
-// gate sides; the enabled build also pins position (ahead of the navbar) and
-// the per-page Markdown pointer. The head's rel="describedby" link shares that
-// gate and is pinned alongside.
+// llms.txt and what points to it, on sites with and without one: the in-body
+// directive (theme/layouts/_partials/llms-directive.html), the head's
+// rel="describedby" link, and the Markdown pages' link.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,8 +18,8 @@ const files = {
     '---\ntitle: HTML only\noutputs: [HTML]\n---\nNo markdown output\n',
 };
 
-function build(name, extraConfig) {
-  const r = buildSite(name, { files, extraConfig });
+function build(name, extraConfig, siteFiles = files) {
+  const r = buildSite(name, { files: siteFiles, extraConfig });
   assert.equal(
     r.status,
     0,
@@ -31,7 +29,7 @@ function build(name, extraConfig) {
 }
 
 test('llms.txt-enabled site carries the directive on every page kind', () => {
-  const b = build('llms-directive-on', llmsOutputs);
+  const b = build('llms-txt-on', llmsOutputs);
   for (const page of [
     'index.html',
     'docs/index.html',
@@ -49,7 +47,7 @@ test('llms.txt-enabled site carries the directive on every page kind', () => {
 });
 
 test('llms.txt-enabled site links its llms.txt as rel="describedby" in every page head', () => {
-  const b = build('llms-directive-on', llmsOutputs);
+  const b = build('llms-txt-on', llmsOutputs);
   const link = '<link rel="describedby" href="https://example.org/llms.txt">';
   for (const page of [
     'index.html',
@@ -67,8 +65,35 @@ test('llms.txt-enabled site links its llms.txt as rel="describedby" in every pag
   }
 });
 
+test('pages of a second language point at its own llms.txt', () => {
+  const b = build(
+    'llms-txt-second-language',
+    `${llmsOutputs}languages:\n  en: { weight: 1 }\n  fr: { weight: 2 }\n`,
+    {
+      ...files,
+      'content/_index.fr.md': '---\ntitle: Accueil\n---\nAccueil\n',
+    },
+  );
+  const html = b.publicFile('fr/index.html');
+  assert.ok(
+    html.includes("For AI agents: the site's llms.txt is at /fr/llms.txt"),
+    'directive names /fr/llms.txt',
+  );
+  assert.deepEqual(
+    describedbyLinks(html),
+    ['<link rel="describedby" href="https://example.org/fr/llms.txt">'],
+    'head links /fr/llms.txt, once',
+  );
+  assert.ok(
+    b
+      .publicFile('fr/llms.txt')
+      .includes('- [Home page](https://example.org/fr/index.md)'),
+    '/fr/llms.txt links its own home page',
+  );
+});
+
 test('directive names the page Markdown alternate when one exists', () => {
-  const b = build('llms-directive-on', llmsOutputs);
+  const b = build('llms-txt-on', llmsOutputs);
   assert.ok(
     b
       .publicFile('docs/install/index.html')
@@ -87,7 +112,7 @@ test('directive names the page Markdown alternate when one exists', () => {
 });
 
 test('site without llms.txt emits no directive or describedby link', () => {
-  const b = build('llms-directive-off');
+  const b = build('llms-txt-off');
   for (const page of ['index.html', 'docs/install/index.html']) {
     const html = b.publicFile(page);
     assert.ok(!html.includes('For AI agents'), `${page} omits the directive`);
@@ -96,4 +121,45 @@ test('site without llms.txt emits no directive or describedby link', () => {
       `${page} omits the describedby link`,
     );
   }
+});
+
+test('Markdown pages of a site without llms.txt have no link to it, and keep their separators', () => {
+  const b = build(
+    'llms-txt-off-markdown',
+    'outputs:\n  home: [HTML, markdown]\n  page: [HTML, markdown]\n',
+    {
+      ...files,
+      'content/docs/described.md':
+        '---\ntitle: Described\ndescription: A summary\n---\nBody\n',
+      'content/docs/bare.md': '---\ntitle: Bare\n---\n',
+    },
+  );
+  for (const [page, markdown] of [
+    ['bare', '# Bare\n'],
+    ['install', '# Install\n\nLeaf page\n'],
+    ['described', '# Described\n\n> A summary\n\n---\n\nBody\n'],
+  ]) {
+    assert.equal(
+      b.publicFile(`docs/${page}/index.md`),
+      markdown,
+      `Markdown version of ${page}`,
+    );
+  }
+});
+
+// docsy/docsy#2875
+test('a site without a /docs section, but with two pages named docs, has no documentation index', () => {
+  const b = build('llms-txt-two-docs', llmsOutputs, {
+    'content/_index.md': '---\ntitle: Home\n---\nHome body\n',
+    'content/guides/_index.md': '---\ntitle: Guides\n---\nGuides landing\n',
+    'content/guides/docs/_index.md': '---\ntitle: Guides docs\n---\nNested\n',
+    'content/guides/docs/sub/_index.md': '---\ntitle: Sub\n---\nNested\n',
+    'content/reference/docs.md': '---\ntitle: Reference docs\n---\nLeaf\n',
+  });
+  const llms = b.publicFile('llms.txt');
+  assert.ok(llms.includes('## Site index'), 'llms.txt has a site index');
+  assert.ok(
+    !llms.includes('## Documentation index'),
+    'llms.txt has no documentation index',
+  );
 });

@@ -1,4 +1,4 @@
-// Cases: CCR-01 (td.chrome param), CCR-02 (kept chrome), CCR-21 (per-page full). See the CCR case registry in tests/fixture-site/README.md.
+// Cases: CCR-01 (td.chrome param), CCR-02 (kept chrome), CCR-20 (docs-homed donor page), CCR-21 (per-page full). See the CCR case registry in tests/fixture-site/README.md.
 // Tests for the params.td.chrome gate (_partials/chrome-render.html), which
 // drops repeated chrome so a link checker reaches each link once. See the
 // chrome build modes guide:
@@ -170,10 +170,18 @@ test('shared mode keeps the sidebar on every language docs section page', () => 
   for (const rel of ['docs/index.html', 'ja/docs/index.html']) {
     assert.ok(has.sidebar(r.publicFile(rel)), `left-nav kept on ${rel}`);
   }
-  for (const rel of ['docs/page-a/index.html', 'ja/docs/page-a/index.html']) {
+  for (const [rel, home] of [
+    ['docs/page-a/index.html', '/'],
+    ['ja/docs/page-a/index.html', '/ja/'],
+  ]) {
     const h = r.publicFile(rel);
-    assert.ok(!has.navbar(h), `navbar absent on ${rel}`);
-    assert.ok(!has.footer(h), `footer absent on ${rel}`);
+    for (const region of ['navbar', 'footer']) {
+      assert.ok(!has[region](h), `${region} absent on ${rel}`);
+      assert.ok(
+        has.placeholder(h, region, home),
+        `${region} donor of ${rel} is ${home}`,
+      );
+    }
     assert.ok(!has.sidebar(h), `left-nav absent on ${rel}`);
   }
 });
@@ -261,7 +269,7 @@ test('shared mode keeps a docs-landing tree that covers section-rooted subsets',
   }
 });
 
-test('shared mode placeholders name the root page HTML render even when another format is permalinkable', () => {
+test('shared mode placeholders name the home page HTML render even when another format is permalinkable', () => {
   const r = buildSite('ccr-print-permalinkable', {
     files,
     extraConfig: [
@@ -285,7 +293,7 @@ test('shared mode placeholders name the root page HTML render even when another 
       assert.ok(!has[region](h), `${region} absent on the print render ${rel}`);
       assert.ok(
         has.placeholder(h, region, '/'),
-        `${rel} ${region} placeholder names the root page HTML render`,
+        `${rel} ${region} placeholder names the home page HTML render`,
       );
     }
     assert.match(

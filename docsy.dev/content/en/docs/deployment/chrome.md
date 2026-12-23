@@ -46,6 +46,9 @@ pages' chrome. The donors:
 - **Navbar and footer**: each language's home page.
 - **Left-nav**: the root of the page's [sidebar tree][sidebar-tree].
 
+If a site's home page is a paginated blog (`type: blog`), its `/page/N/` pages
+keep their navbar and footer too.
+
 ## What `shared` mode keeps reachable
 
 The donor pages are chosen to keep chrome links reachable without JavaScript:
