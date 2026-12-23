@@ -174,7 +174,9 @@ a single version:
   version.
 
 The sidebar lists the pages of every version. To limit it to the version being
-read, make each version's folder a [sidebar root][], an experimental feature.
+read, use the experimental [sidebar root][] feature: set the site parameter
+`ui.sidebar_root_enabled` to `true`, and add `sidebar_root_for: self` to the
+front matter of each version's `_index.md`.
 
 For a site that goes further by overriding Docsy partials, see
 [jaegertracing.io][]. Its version menu links to the current page in each
