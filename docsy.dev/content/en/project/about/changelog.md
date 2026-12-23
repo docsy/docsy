@@ -186,8 +186,7 @@ history since 0.18.1][].
 - Fixed false warnings of truncated sidebar entries when
   `params.ui.sidebar_menu_truncate` is set in YAML ([#2898][]).
 - Fixed the version menu marking entries without a `version` as active on sites
-  that don't set the `version` parameter, and headings on sites whose `baseURL`
-  is `/` ([#2986][]).
+  that set none, and headings on sites whose `baseURL` is `/` ([#2986][]).
 - Upgraded the project's Hugo build to [0.169.0][hugo-0.169.0]; the theme's
   minimum Hugo version stayed 0.160.1 ([#2980][]).
 
