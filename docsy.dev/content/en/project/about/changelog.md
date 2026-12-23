@@ -204,10 +204,10 @@ history since 0.18.1][].
 
 [**Experimental**](#experimental):
 
-- **[Docs-homed sites][ug-docs-homed]**: added their sidebar, rooted at the home
-  page unless a top-level section sets `toc_hide`, which also leaves the section
-  out of the home page's section index and Markdown version, and their
-  documentation index in [`llms.txt`][ug-llms-txt] ([#2971][]).
+- **[Docs-homed sites][ug-docs-homed]**: added their documentation index in
+  [`llms.txt`][ug-llms-txt], and their sidebar, rooted at the home page unless a
+  top-level section sets `toc_hide`, which also leaves the section out of the
+  home page's section index and Markdown version ([#2971][]).
 - **`toc_root`**: the parameter, unsupported since 0.15.0, has no defined effect
   ([#2410][]).
 - **Doc-rooted sites**: removed support for the [`permalinks`
