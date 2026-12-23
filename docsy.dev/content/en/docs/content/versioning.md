@@ -172,7 +172,7 @@ hold a single version:
 - `version`: marks that version as the active one in the menu, on every page.
 - `version_menu_pagelinks`: adds the full path of the current page to each
   `url`, which breaks the links.
-- `archived_version`: displays the [archived-docs banner][] in every version.
+- `archived_version`: applies the [archived-docs banner][] to every version.
 
 The sidebar lists the pages of every version. To limit it to the version being
 read, use the experimental [sidebar root][] feature: set the site parameter
@@ -180,8 +180,8 @@ read, use the experimental [sidebar root][] feature: set the site parameter
 front matter of each version's `_index.md`.
 
 For a site that goes further by overriding Docsy partials, see
-[jaegertracing.io][]. Its version menu links to the current page in each
-version.
+[jaegertracing.io][]. Its version menu links to the current page in other
+versions.
 
 [archived-docs banner]: #displaying-a-banner-on-archived-doc-sites
 [jaegertracing.io]: https://www.jaegertracing.io/docs/
