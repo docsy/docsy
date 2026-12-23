@@ -180,6 +180,8 @@ history since 0.18.1][].
   children, including `build.list: local` and `type: search` pages, a home's
   top-level sections, and the children of a section without `_index.md`
   ([#2926][], [#2449][]).
+- Fixed false warnings of truncated sidebar entries when
+  `params.ui.sidebar_menu_truncate` is set in YAML ([#2898][]).
 
 [**Experimental**](#experimental):
 
@@ -193,6 +195,7 @@ history since 0.18.1][].
 
 [#2410]: https://github.com/docsy/docsy/issues/2410
 [#2449]: https://github.com/docsy/docsy/issues/2449
+[#2898]: https://github.com/docsy/docsy/issues/2898
 [#2926]: https://github.com/docsy/docsy/issues/2926
 [#2971]: https://github.com/docsy/docsy/issues/2971
 [#2975]: https://github.com/docsy/docsy/pull/2975
