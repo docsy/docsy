@@ -13,7 +13,7 @@ they work and how to configure and customize them to meet your needs.
 
 A site navbar appears at the top of every site page. It is built from:
 
-- The entries of Hugo's `main` [menu][menus]
+- The top-level entries of Hugo's `main` [menu][menus]
 - Docsy-generated menus (depending on your site configuration):
   - [Doc-version menu](#version-menu)
   - [Language menu](#language-menu)
@@ -22,8 +22,8 @@ A site navbar appears at the top of every site page. It is built from:
 
 ### Adding `main` menu entries
 
-To add an entry to the navbar, define a `main` menu entry as described in Hugo's
-[Menus][] page.
+To add an entry to the navbar, define a top-level `main` menu entry as described
+in Hugo's [Menus][] page.
 
 ### Version menu
 
