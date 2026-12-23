@@ -68,13 +68,15 @@ means no dedicated test yet.
   differing-slug variant would also need this per-page hint).
 - **CCR-03** (navbar active state): _partial._ The restore marks one entry, the
   longest match for the current path, where a full build marks every entry whose
-  page contains it (`IsMenuCurrent`, `HasMenuCurrent`, `IsDescendant`), the home
-  page's only where no other entry is. With nested menu entries a parent loses
-  its active state on pages under a child entry; and the prefix test compares
-  paths without an origin check, so an external entry at an origin root
-  (`https://example.com/`) is active on every page no other entry covers. Fix:
-  bake the full build's menu-current state into the navbar placeholder as a
-  per-page hint and key the restore on it ([#2689][]).
+  page contains it (`IsMenuCurrent`, `HasMenuCurrent`, `IsDescendant`), and the
+  home page's entry only where it marks no other. With nested menu entries a
+  parent loses its active state on pages under a child entry; a page whose `url`
+  is outside its section's path gets the entry that its URL matches, if any, and
+  not its section's; and the prefix test compares paths without an origin check,
+  so an external entry at an origin root (`https://example.com/`) is active on
+  every page no other entry covers. Fix: bake the full build's menu-current
+  state into the navbar placeholder as a per-page hint and key the restore on it
+  ([#2689][]).
 - **CCR-21** (per-page opt-out): _partial._ Below `sidebar_cache_limit`, opting
   out a left-nav donor (a `docs` section page) leaves its own active state in
   the nav other pages restore from it, so their restored nav marks the donor

@@ -792,9 +792,10 @@ site. For another documentation section, declare its type as in the last row of
 [the table above](#docs-content-type).
 
 If these sections have entries in the navbar, you may want one for the main
-documentation too: [add a menu entry][navbar-entry] for the home page. A
-docs-only site doesn't need one, since the site name in the navbar links to the
-home page.
+documentation too, so that readers can see which part of the site they're in:
+[add a menu entry][navbar-entry] to the home page's front matter. A docs-only
+site doesn't need one: the site title in the navbar already links to the home
+page.
 
 ### Customize the sidebar {#docs-homed-sidebar}
 
