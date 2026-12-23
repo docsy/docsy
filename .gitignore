@@ -4,11 +4,9 @@ node_modules/
 !/theme/package-lock.json
 /tmp
 
-# Local visual-golden baselines; only linux (authoritative) and darwin are
-# committed:
+# Local visual-golden baselines; only linux (authoritative) is committed:
 /tests/visual/goldens/*
 !/tests/visual/goldens/linux
-!/tests/visual/goldens/darwin
 
 /theme/LICENSE
 
