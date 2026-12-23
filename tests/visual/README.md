@@ -25,11 +25,11 @@ Rendering differs across OSs, so goldens live under
 
 - **`linux/` is authoritative**: it's what CI enforces. A missing or incomplete
   set **fails** there rather than skipping.
-- `darwin/` is committed as a maintainer convenience for local checks.
-- Other platforms (Windows included): a local run **skips** when
+- Other platforms (macOS and Windows included): a local run **skips** when
   `goldens/<platform>/` doesn't exist (in CI it fails instead). Opt in by
-  generating a local, uncommitted baseline: `npm run update:visual-goldens`
-  (best-effort).
+  generating a local, uncommitted baseline on `main`:
+  `npm run update:visual-goldens` (best-effort). Regenerate it after an OS or
+  browser update: either can change the rendering.
 
 ## Refreshing goldens after a deliberate visual change
 
