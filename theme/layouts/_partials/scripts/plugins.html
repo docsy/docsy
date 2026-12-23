@@ -93,7 +93,7 @@
     {{ $version := printf "%v" $entry.version -}}
     {{ if not (findRE $schema.value.entries.version.pattern $version) -}}
       {{ errorf "params.docsy.plugins.%s.version: string matching '%s', expected; got '%q'." $name $schema.value.entries.version.pattern $version -}}
-      {{/* FIXME: drop this guard once the minimum Hugo version is 0.173.0,
+      {{/* FIXME: drop this `continue` once the minimum Hugo version is 0.173.0,
         where errorf stops the render. Below it, skip the entry so the value
         never reaches a fetch URL. */ -}}
       {{ continue -}}

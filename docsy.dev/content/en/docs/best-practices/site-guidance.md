@@ -14,9 +14,9 @@ Hugo resolves the destination of a regular Markdown link to a page of your site,
 taking a relative path from the page's own file: a link like
 `[relative cross-link](../../peer-folder/sub-file.md)` goes to the page built
 from that file, as it does on your local file system. Hugo leaves a destination
-that matches no page unchanged, without a warning, so a mistyped path gives a
-broken link. To have the build fail instead, use one of Hugo's built-in link
-shortcodes like [relref](https://gohugo.io/shortcodes/relref/). For example a
+it can't resolve unchanged, without a warning, so a mistyped path gives a broken
+link. To have the build fail instead, use one of Hugo's built-in link shortcodes
+like [relref](https://gohugo.io/shortcodes/relref/). For example a
 `{{</* ref "filename.md" */>}}` link in Hugo will actually find and
 automatically link to your file named `filename.md`.
 
