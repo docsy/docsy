@@ -84,6 +84,12 @@ test('pages of a second language point at its own llms.txt', () => {
     ['<link rel="describedby" href="https://example.org/fr/llms.txt">'],
     'head links /fr/llms.txt, once',
   );
+  assert.ok(
+    b
+      .publicFile('fr/llms.txt')
+      .includes('- [Home page](https://example.org/fr/index.md)'),
+    '/fr/llms.txt links its own home page',
+  );
 });
 
 test('directive names the page Markdown alternate when one exists', () => {

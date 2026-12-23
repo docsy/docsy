@@ -101,7 +101,7 @@ function dropDocsPrefix(text) {
   return text.replace(/(?<=[\s("])\/docs(?![\w-])\/?/g, '/');
 }
 
-// Hugo resolves a link to a content file by the file's path.
+// Hugo resolves a link to a content file relative to the linking file.
 function copyRepoRootPages() {
   const contentPath = /(?<=\]\(|\]:\s+)docsy\.dev\/content\/en\/(docs\/)?/g;
   for (const file of globSync('*.md', { cwd: '..' })) {
