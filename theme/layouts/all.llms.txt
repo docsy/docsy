@@ -30,15 +30,15 @@
   - [{{ .Name }}]({{ $url }}){{ with $description }}: {{ . }}{{ end }} {{- "\n" -}}
 {{ end -}}
 
-{{ $docsSections := slice -}}
+{{ $docsPages := slice -}}
 {{ if eq $home.Type "docs" -}}
-  {{ $docsSections = where $home.Sections "Type" "docs" -}}
+  {{ $docsPages = where $home.Pages "Type" "docs" -}}
 {{ else -}}
   {{ with .Site.GetPage "/docs" -}}
-    {{ $docsSections = .Sections -}}
+    {{ $docsPages = .Sections -}}
   {{ end -}}
 {{ end -}}
-{{ with $docsSections -}}
+{{ with $docsPages -}}
   {{ "\n" -}}
 
   ## Documentation index
