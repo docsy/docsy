@@ -186,8 +186,9 @@ history since 0.18.1][].
 [**Experimental**](#experimental):
 
 - **[Docs-homed sites][ug-docs-homed]**: added their sidebar, rooted at the home
-  page unless a top-level section sets `toc_hide` ([#2971][]). The `toc_root`
-  parameter, unsupported since 0.15.0, has no defined effect ([#2410][]).
+  page unless a top-level section sets `toc_hide`, and their documentation index
+  in [`llms.txt`][ug-llms-txt] ([#2971][]). The `toc_root` parameter,
+  unsupported since 0.15.0, has no defined effect ([#2410][]).
 - **Doc-rooted sites**: removed support for the [`permalinks`
   setup][0.15.0-blog-doc-rooted] of 0.15 through 0.18, replaced by [docs-homed
   sites][ug-docs-homed], and removed its `td/root-page.html` partial

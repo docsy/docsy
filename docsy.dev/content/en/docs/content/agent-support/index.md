@@ -126,7 +126,8 @@ target's Markdown version when available, otherwise its HTML version:
 - A _site index_ consisting of the following list:
   - [site root][]
   - Main menu entries
-- A _documentation index_ consisting of the site's top-level docs sections
+- A _documentation index_ consisting of the sections of `/docs` or, on a
+  [docs-homed site][], its top-level sections of type `docs`
 - The [project][]'s [sites][site], by language, this one included
 
 This organization is intended for rooted `llms.txt` files, not arbitrary
@@ -216,6 +217,7 @@ For details on how these checks are configured, see
 
 <!-- prettier-ignore-start -->
 [afdocs]: https://afdocs.dev/
+[docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [experimental]: /project/about/changelog/#experimental
 [home-tmp-type]: https://gohugo.io/templates/types/#home
 [`layouts/all.llms.txt`]: https://github.com/docsy/docsy/blob/main/theme/layouts/all.llms.txt

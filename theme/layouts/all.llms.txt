@@ -30,21 +30,27 @@
   - [{{ .Name }}]({{ $url }}){{ with $description }}: {{ . }}{{ end }} {{- "\n" -}}
 {{ end -}}
 
-{{ with .Site.GetPage "/docs" -}}
-  {{- if .Sections -}}
-    {{ "\n" -}}
+{{ $docsSections := slice -}}
+{{ if eq $home.Type "docs" -}}
+  {{ $docsSections = where $home.Sections "Type" "docs" -}}
+{{ else -}}
+  {{ with .Site.GetPage "/docs" -}}
+    {{ $docsSections = .Sections -}}
+  {{ end -}}
+{{ end -}}
+{{ with $docsSections -}}
+  {{ "\n" -}}
 
-    ## Documentation index
+  ## Documentation index
 
-    {{- "\n\n" -}}
-    {{ range .Sections -}}
-      {{ $url := .Permalink -}}
-      {{ with .OutputFormats.Get "markdown" -}}
-        {{ $url = .Permalink -}}
-      {{ end -}}
-      - [ {{- .Title | strings.TrimSpace -}} ]( {{- $url -}} )
-        {{- "\n" -}}
+  {{- "\n\n" -}}
+  {{ range . -}}
+    {{ $url := .Permalink -}}
+    {{ with .OutputFormats.Get "markdown" -}}
+      {{ $url = .Permalink -}}
     {{ end -}}
+    - [ {{- .Title | strings.TrimSpace -}} ]( {{- $url -}} )
+      {{- "\n" -}}
   {{ end -}}
 {{ end -}}
 
