@@ -23,6 +23,22 @@ Generated too, by scripts/generate-docs-homed.mjs.
 -    - source: content/en
 +    - source: tmp/docs-homed/content/en
        target: content
+       sites: &sites { matrix: { languages: [en, fr] } }
+-    - source: ../AGENTS.md
++    - source: tmp/docs-homed/AGENTS.md
+       target: content/project/repo/AGENTS.md
+       sites: *sites
+-    - source: ../README.md
++    - source: tmp/docs-homed/README.md
+       target: content/project/repo/README.md
+       sites: *sites
+-    - source: ../CHANGELOG.md
++    - source: tmp/docs-homed/CHANGELOG.md
+       target: content/project/repo/CHANGELOG.md
+       sites: *sites
+-    - source: ../CONTRIBUTING.md
++    - source: tmp/docs-homed/CONTRIBUTING.md
+       target: content/project/repo/CONTRIBUTING.md
 @@ module:
      # cSpell:ignore quang nguyen vinh therato
 -    - source: &bg-img content/en/background-pexels-quang-nguyen-vinh-222549-2131841.jpg

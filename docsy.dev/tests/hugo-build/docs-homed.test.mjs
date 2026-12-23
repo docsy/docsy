@@ -63,6 +63,15 @@ for (const mode of ['full', 'shared']) {
     }
   });
 
+  test(`${mode} mode: a repo-root page links to generated pages`, () => {
+    assert.ok(
+      page('/project/repo/contributing/').includes(
+        '<a href="/contributing/">page source</a>',
+      ),
+      'CONTRIBUTING.md links to its page source',
+    );
+  });
+
   test(`${mode} mode: docs pages share the home page's sidebar, and project pages have their own`, () => {
     const sidebarRoot = (url) => {
       const h = page(url);
