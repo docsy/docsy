@@ -183,6 +183,8 @@ history since 0.18.1][].
 - Changed the theme to show a page's description from its `description` field
   alone: no deprecation notice under Hugo 0.169.0, and a `description` set under
   `params` no longer shows ([#2980][]).
+- Fixed the home page's navbar entry, if any, showing as active on every page:
+  it is active only where no other entry is ([#2983][]).
 - Fixed false warnings of truncated sidebar entries when
   `params.ui.sidebar_menu_truncate` is set in YAML ([#2898][]).
 - Fixed the version menu marking entries without a `version` as active on sites
@@ -221,6 +223,7 @@ history since 0.18.1][].
 [#2980]: https://github.com/docsy/docsy/pull/2980
 [#2981]: https://github.com/docsy/docsy/pull/2981
 [#2982]: https://github.com/docsy/docsy/pull/2982
+[#2983]: https://github.com/docsy/docsy/pull/2983
 [#2986]: https://github.com/docsy/docsy/pull/2986
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
