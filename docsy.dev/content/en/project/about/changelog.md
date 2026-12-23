@@ -196,8 +196,8 @@ history since 0.18.1][].
 **For maintainers**:
 
 - Added a build of docsy.dev as a docs-homed site, and its tests ([#2975][]).
-- Removed the committed macOS visual goldens: a local macOS run of the visual
-  tests skips them, or compares against an uncommitted baseline ([#2981][]).
+- Removed the committed macOS visual goldens: a local run on macOS skips the
+  golden comparisons unless a local baseline exists ([#2981][]).
 
 [#2410]: https://github.com/docsy/docsy/issues/2410
 [#2449]: https://github.com/docsy/docsy/issues/2449
