@@ -193,6 +193,8 @@ history since 0.18.1][].
   setup][0.15.0-blog-doc-rooted] of 0.15 through 0.18, replaced by [docs-homed
   sites][ug-docs-homed], and removed its `td/root-page.html` partial
   ([#2977][]).
+- **[`llms.txt`][ug-llms-txt]**: added the pages directly under `/docs` to the
+  documentation index, which listed only sections ([#2982][]).
 
 **For maintainers**:
 
@@ -205,6 +207,7 @@ history since 0.18.1][].
 [#2971]: https://github.com/docsy/docsy/issues/2971
 [#2975]: https://github.com/docsy/docsy/pull/2975
 [#2977]: https://github.com/docsy/docsy/pull/2977
+[#2982]: https://github.com/docsy/docsy/pull/2982
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main

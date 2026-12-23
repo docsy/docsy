@@ -126,8 +126,8 @@ target's Markdown version when available, otherwise its HTML version:
 - A _site index_ consisting of the following list:
   - [site root][]
   - Main menu entries
-- A _documentation index_ consisting of the sections directly under `/docs` or,
-  on a [docs-homed site][], its top-level pages and sections of type `docs`
+- A _documentation index_ consisting of the pages and sections directly under
+  `/docs` or, on a [docs-homed site][], its top-level ones of type `docs`
 - The [project][]'s [sites][site], by language, this one included
 
 This organization is intended for rooted `llms.txt` files, not arbitrary

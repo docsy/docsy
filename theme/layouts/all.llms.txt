@@ -35,7 +35,7 @@
   {{ $docsPages = where $home.Pages "Type" "docs" -}}
 {{ else -}}
   {{ with .Site.GetPage "/docs" -}}
-    {{ $docsPages = .Sections -}}
+    {{ $docsPages = .Pages -}}
   {{ end -}}
 {{ end -}}
 {{ with $docsPages -}}
