@@ -172,6 +172,7 @@ test('llms.txt of a docs-homed site indexes its top-level docs pages and section
     'content/blog/_index.md': '---\ntitle: Blog\n---\n',
     'content/guide/_index.md':
       '---\ntitle: Guide\ncascade: { type: docs }\n---\n',
+    'content/guide/details.md': '---\ntitle: Details\n---\n',
     'content/install.md': '---\ntitle: Install\ntype: docs\n---\n',
   });
   assert.ok(
