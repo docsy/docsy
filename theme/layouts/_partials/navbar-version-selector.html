@@ -29,7 +29,7 @@
           {{ $url := strings.TrimSuffix "/" (.url | default "") -}}
           {{ $isActive := or
             (and .version (eq .version $.Site.Params.version))
-            (eq $baseURL $url) -}}
+            (and $url (eq $baseURL $url)) -}}
           {{ $useAnchorTag := $url -}}
           {{ $isDisabled := not $url -}}
           {{ $name := .name | default .version -}}
