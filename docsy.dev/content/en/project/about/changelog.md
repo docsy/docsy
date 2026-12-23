@@ -188,6 +188,8 @@ history since 0.18.1][].
 - **[Docs-homed sites][ug-docs-homed]**: added their sidebar, rooted at the home
   page unless a top-level section sets `toc_hide` ([#2971][]). The `toc_root`
   parameter, unsupported since 0.15.0, has no defined effect ([#2410][]).
+- **`_param` shortcode**: changed it to read `description` through the page's
+  `Description` method, which logs no deprecation notice under Hugo 0.169.0.
 
 **For maintainers**:
 

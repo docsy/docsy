@@ -9,16 +9,25 @@ and outputs its raw content, so that any HTML is not escaped. Numbered
 placeholders like {0}, {1}, {2}, etc. in the parameter value are replaced with
 the corresponding numbered arguments. {0} is replaced with the parameter name.
 
+The page's `description` is read through its Description method first: Hugo
+0.169.0 deprecates reading a reserved front matter field through `.Param`.
+
 Usage:
   {{% _param paramName %}}
   {{% _param paramName arg1 arg2 %}}
 
-NOTE: This is currently an Docsy-private shortcode.
+NOTE: This shortcode is experimental.
 */ -}}
 
 {{ $position := .Position -}}
 {{ $paramName := .Get 0 | default (.Get "name") -}}
-{{ $paramValue := $.Page.Param $paramName | string -}}
+{{ $paramValue := "" -}}
+{{ if eq $paramName "description" -}}
+  {{ $paramValue = $.Page.Description -}}
+{{ end -}}
+{{ if not $paramValue -}}
+  {{ $paramValue = $.Page.Param $paramName | string -}}
+{{ end -}}
 {{ if not $paramValue -}}
   {{ if eq $paramName "baseURL" -}}
     {{ $paramValue = .Site.BaseURL -}}
