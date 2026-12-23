@@ -98,7 +98,7 @@ including disabled entries. An exact `X.Y.Z` passes without a version warning;
 another value matching the schema's pattern, such as `latest`, warns under
 _`NAME`_`-floating-version`, where _`NAME`_ is the entry's name. A value outside
 the pattern, such as a range or operator (`^11`, `>=11`, `*`) or an empty or
-malformed string, fails the build and skips the entry before its companion runs.
+malformed string, fails the build before the entry's companion runs.
 
 For why Docsy pins versions, see [Pinned script-dependency versions][ug-pins].
 

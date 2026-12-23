@@ -185,9 +185,9 @@ history since 0.18.1][].
   `params` no longer shows ([#2980][]).
 - Fixed false warnings of truncated sidebar entries when
   `params.ui.sidebar_menu_truncate` is set in YAML ([#2898][]).
-- Updated the Chroma styles of `td/code-dark` to those of Hugo 0.173.0: in a
-  code block with table line numbers, a highlighted line's number gets a
-  full-height band ([#2984][]).
+- Updated the Chroma styles of [`td/code-dark`][ug-code-styles] to those of Hugo
+  0.173.0: in a code block with table line numbers, the highlight on a line's
+  number now fills the line's height ([#2984][]).
 - Upgraded the project's Hugo build to [0.173.0][hugo-0.173.0]; the theme's
   minimum Hugo version stayed 0.160.1 ([#2980][], [#2984][]).
 
@@ -227,6 +227,7 @@ history since 0.18.1][].
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
 [hugo-0.173.0]: https://github.com/gohugoio/hugo/releases/tag/v0.173.0
+[ug-code-styles]: /docs/content/lookandfeel/#lightdark-code-styles
 [ug-docs-homed]: /docs/content/adding-content/#docs-homed-site
 [ug-section-index]: /docs/content/adding-content/#docs-section-landing-pages
 

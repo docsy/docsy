@@ -55,7 +55,7 @@ and keep the rest.
 
 Enforcement is hand-coded in the loop against the schema; what each guard warns
 about, ignores, or empties is the guide's [Warnings][guide-warnings] list. A
-refused `version` skips the entry.
+refused `version` fails the build before the entry's companion runs.
 
 ## Build and emission
 
