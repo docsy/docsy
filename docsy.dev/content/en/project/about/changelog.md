@@ -168,7 +168,9 @@ history since 0.18.1][].
 
 [**Breaking changes**](#breaking-change):
 
-- ...
+- Raised the theme's minimum Hugo version to **[0.173.0][hugo-0.173.0]** (was
+  0.160.1), for that release's security fixes. On an older Hugo, a build logs
+  Hugo's module-compatibility warning.
 
 **New**:
 
@@ -192,8 +194,8 @@ history since 0.18.1][].
 - Updated the Chroma styles of [`td/code-dark`][ug-code-styles] to those of Hugo
   0.173.0: in a code block with table line numbers, the highlight on a line's
   number now fills the line's height ([#2984][]).
-- Upgraded the project's Hugo build to [0.173.0][hugo-0.173.0]; the theme's
-  minimum Hugo version stayed 0.160.1 ([#2980][], [#2984][]).
+- Upgraded the project's Hugo build to [0.173.0][hugo-0.173.0] ([#2980][],
+  [#2984][]).
 
 [**Experimental**](#experimental):
 
