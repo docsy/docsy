@@ -17,13 +17,7 @@ from that file, as it does on your local file system. Hugo leaves a destination
 it can't resolve unchanged, without a warning, so a mistyped path gives a broken
 link. To have the build fail instead, use one of Hugo's built-in link shortcodes
 like [relref](https://gohugo.io/shortcodes/relref/). For example a
-`{{</* ref "filename.md" */>}}` link in Hugo will actually find and
+`[link text]({{</* ref "filename.md" */>}})` link in Hugo will actually find and
 automatically link to your file named `filename.md`.
-
-Note, however, that `ref` and `relref` links don't work with `_index` or `index`
-files (for example, this site's [content landing page](/docs/content/)): you'll
-need to use regular Markdown links to section landing or other index pages.
-Specify these links relative to the site's root URL, for example:
-`/docs/content/`.
 
 [Learn more about linking](/docs/content/adding-content/#links).
