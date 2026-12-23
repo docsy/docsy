@@ -168,7 +168,10 @@ history since 0.18.1][].
 
 [**Breaking changes**](#breaking-change):
 
-- ...
+- **[`toc_hide`][ug-hide-sidebar-entries]**: changed the parameter to also leave
+  a page out of its section's [index][ug-section-index] and Markdown listing,
+  unless the page sets `hide_summary: false`: a step towards Hugo's
+  `build.list`, which sets a page's membership of lists ([#2971][]).
 
 **New**:
 
@@ -198,9 +201,10 @@ history since 0.18.1][].
 [**Experimental**](#experimental):
 
 - **[Docs-homed sites][ug-docs-homed]**: added their sidebar, rooted at the home
-  page unless a top-level section sets `toc_hide`, and their documentation index
-  in [`llms.txt`][ug-llms-txt] ([#2971][]). The `toc_root` parameter,
-  unsupported since 0.15.0, has no defined effect ([#2410][]).
+  page unless a top-level section sets `toc_hide`, which also leaves the section
+  out of the home page's section index, and their documentation index in
+  [`llms.txt`][ug-llms-txt] ([#2971][]). The `toc_root` parameter, unsupported
+  since 0.15.0, has no defined effect ([#2410][]).
 - **Doc-rooted sites**: removed support for the [`permalinks`
   setup][0.15.0-blog-doc-rooted] of 0.15 through 0.18, replaced by [docs-homed
   sites][ug-docs-homed], and removed its `td/root-page.html` partial
@@ -235,6 +239,7 @@ history since 0.18.1][].
 [hugo-0.173.0]: https://github.com/gohugoio/hugo/releases/tag/v0.173.0
 [ug-code-styles]: /docs/content/lookandfeel/#lightdark-code-styles
 [ug-docs-homed]: /docs/content/adding-content/#docs-homed-site
+[ug-hide-sidebar-entries]: /docs/content/navigation/#hide-sidebar-entries
 [ug-section-index]: /docs/content/adding-content/#docs-section-landing-pages
 
 ## v0.18.1 {#v0.18.1}

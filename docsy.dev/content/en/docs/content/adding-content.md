@@ -805,8 +805,9 @@ which is what you want for a docs-only site.
 
 For a docs-homed site with other sections, you may want to customize the sidebar
 to include only the main documentation, and hide other top-level sections. Do
-this as you would for a standard Docsy site. For details, see [Hide entries from
-the sidebar][hide-sidebar-entries].
+this as you would for a standard Docsy site: a section or page hidden from the
+sidebar is also left out of the list of pages on the home page. For details, see
+[Hide entries from the sidebar][hide-sidebar-entries].
 
 > [!CAUTION]
 >
