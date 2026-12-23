@@ -12,8 +12,7 @@ they work and how to configure and customize them to meet your needs.
 ## Site navbar
 
 A site navbar appears at the top of every site page. It is built from Hugo
-[menus][] and Docsy-generated elements. Hugo [menus][] consist of an array of
-menu entries, accessible via the `.Site.Menus` site variable.
+[menus][] and Docsy-generated elements.
 
 The `main` menu is built from:
 
