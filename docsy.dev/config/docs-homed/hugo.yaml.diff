@@ -4,7 +4,7 @@ Generated too, by scripts/generate-docs-homed.mjs.
 @@ markup:
  params:
 +  path_base_for_github_subdir: tmp/docs-homed/
-   hugoMinVersion: &hugoMinVersion 0.160.1
+   hugoMinVersion: &hugoMinVersion 0.173.0
 @@ params:
        - name: Contributing
 -        url: /docs/contributing/
