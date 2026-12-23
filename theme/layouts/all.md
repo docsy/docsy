@@ -33,7 +33,10 @@ Site [llms.txt]( {{- .RelPermalink -}} )
 {{ $needSeparator = true -}}
 {{ end -}}
 
-{{ with .Pages }}
+{{/* The pages that the section index lists: _partials/section-index.html */ -}}
+{{ $pages := where .Pages "Params.hide_summary" "!=" true -}}
+{{ $tocHidden := where (where $pages "Params.toc_hide" true) "Params.hide_summary" "!=" false -}}
+{{ with complement $tocHidden $pages }}
 {{- if $needSeparator }}
 ---
 {{ end }}

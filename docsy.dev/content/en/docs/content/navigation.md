@@ -121,14 +121,11 @@ has none. A section's pages appear as a submenu under its entry.
 
 ### Hide entries from the sidebar {#hide-sidebar-entries}
 
-To hide a page or section from the sidebar, set `toc_hide: true` in the front
-matter.
-
-To hide a page from the section summary on a
-[docs section landing page](/docs/content/adding-content/#docs-section-landing-pages),
-set `hide_summary: true` in the front matter. If you want to hide a page from
-both the TOC menu and the section summary list, you need to set both `toc_hide`
-and `hide_summary` to `true` in the front matter.
+To hide a page or section from the sidebar, set `toc_hide: true` in its front
+matter. This also hides it from the list of pages on its [docs section landing
+page][], and from the same list in the landing page's [Markdown
+version][agent-support]. The page is still published, and still appears in your
+site's search results, sitemap, and feeds.
 
 {{< tabpane text=true >}} {{< tab header="Front matter:" disabled=true />}}
 {{% tab header="toml" lang="toml" %}}
@@ -137,9 +134,8 @@ and `hide_summary` to `true` in the front matter.
 title = "My Hidden Page"
 weight = 99
 toc_hide = true
-hide_summary = true
 description = '''
-Page hidden from both the TOC menu and the section summary list.
+Page hidden from the sidebar and from its section's list of pages.
 '''
 ```
 
@@ -149,9 +145,8 @@ Page hidden from both the TOC menu and the section summary list.
 title: 'My Hidden Page'
 weight: 99
 toc_hide: true
-hide_summary: true
 description: >
-  Page hidden from both the TOC menu and the section summary list.
+  Page hidden from the sidebar and from its section's list of pages.
 ```
 
 {{% /tab %}} {{% tab header="json" lang="json" %}}
@@ -161,12 +156,22 @@ description: >
   "title": "My Hidden Page",
   "weight": 99,
   "toc_hide": true,
-  "hide_summary": true,
-  "description": "Page hidden from both the TOC menu and the section summary list.\n"
+  "description": "Page hidden from the sidebar and from its section's list of pages.\n"
 }
 ```
 
 {{% /tab %}} {{< /tabpane >}}
+
+To hide a page from only one of the two, set `hide_summary`:
+
+- `hide_summary: true`, without `toc_hide`, hides a page from its section's list
+  of pages and keeps its sidebar entry.
+- `hide_summary: false`, with `toc_hide: true`, hides a page from the sidebar
+  and keeps it in its section's list of pages.
+
+To also keep a page out of your site's sitemap and feeds, set Hugo's
+[`build.list`][build-list] option to `never` instead: like that option,
+`toc_hide` sets which lists a page belongs to.
 
 ### Sidebar options <a id="side-nav-options"></a>
 
@@ -642,8 +647,11 @@ For details, see [scroll styles][].
     If the target is already visible, the page might not scroll.
 
 <!-- prettier-ignore-start -->
+[agent-support]: /docs/content/agent-support/
+[build-list]: https://gohugo.io/content-management/build-options/#list
 [configuration file]: https://gohugo.io/configuration/introduction/#configuration-file
 [default sort order]: https://gohugo.io/quick-reference/glossary/#default-sort-order
+[docs section landing page]: /docs/content/adding-content/#docs-section-landing-pages
 [docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [fragment]: https://gohugo.io/quick-reference/glossary/#fragment
 [heading IDs are auto-generated]: https://gohugo.io/configuration/markup/#parserautoheadingid

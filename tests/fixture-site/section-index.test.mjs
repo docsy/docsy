@@ -17,6 +17,15 @@ const listed = (site, rel) =>
     ),
   ].map((a) => a.getAttribute('href'));
 
+// The "Section pages" of a page's Markdown version.
+const listedInMarkdown = (site, rel) =>
+  [
+    ...site
+      .publicFile(rel)
+      .split('\nSection pages:\n')[1]
+      .matchAll(/^- \[.*?\]\((.*?)\)/gm),
+  ].map((m) => m[1]);
+
 test('a section without _index.md lists its direct children', () => {
   const site = buildCleanSite('section-index-no-index-file', {
     files: {
@@ -97,5 +106,32 @@ test('a docs-typed home lists every direct child, whatever its type', () => {
     listed(site, 'index.html'),
     ['/blog/', '/guides/', '/loose/'],
     'home lists its two sections and its page',
+  );
+});
+
+test('a section leaves out the pages hidden from the sidebar, unless they opt back in', () => {
+  const site = buildCleanSite('section-index-toc-hide', {
+    extraConfig: 'outputs:\n  section: [HTML, markdown]\n',
+    files: {
+      'content/docs/_index.md': page('Docs'),
+      'content/docs/plain.md': page('Plain'),
+      'content/docs/toc-hide.md': page('Hidden', { toc_hide: true }),
+      'content/docs/toc-hide-kept.md': page('Kept', {
+        toc_hide: true,
+        hide_summary: false,
+      }),
+      'content/docs/hide-summary.md': page('Curated', { hide_summary: true }),
+    },
+  });
+  const expected = ['/docs/toc-hide-kept/', '/docs/plain/'];
+  assert.deepEqual(
+    listed(site, 'docs/index.html'),
+    expected,
+    'section index lists the plain page and the one that opts back in',
+  );
+  assert.deepEqual(
+    listedInMarkdown(site, 'docs/index.md'),
+    expected,
+    'Markdown version lists the same pages',
   );
 });

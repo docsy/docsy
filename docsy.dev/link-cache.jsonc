@@ -3881,6 +3881,11 @@
     "when": "2026-12-21T04:24:47Z",
     "via": "lychee",
   },
+  "https://gohugo.io/content-management/build-options/#list": {
+    "result": 200,
+    "when": "2026-12-23T17:23:45Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/content-management/formats/": {
     "result": 200,
     "when": "2026-12-14T04:31:42Z",
