@@ -549,10 +549,7 @@ test(`npm-registry install of ${NPM_REGISTRY_PKG}`, () => {
 
 // --- declared minimum Hugo version actually builds --------------------------
 // Pins Hugo to the theme's declared minimum (module.hugoVersion.min) and
-// builds the Hugo-module-mode site, the most version-sensitive path: on Hugo
-// before 0.159.0, `hugo mod npm pack` emits empty deps and the build breaks,
-// historically even silently (exit 0, unstyled site), the failure class that
-// assertBuilt() exists to catch.
+// builds the Hugo-module-mode site, the most version-sensitive path.
 test('minimum Hugo version builds the HUGO_MODULE site', () => {
   // Extraction regex duplicated from tests/toolchain-versions.test.mjs (the
   // version sync suite) so each suite runs standalone; sync changes there.
