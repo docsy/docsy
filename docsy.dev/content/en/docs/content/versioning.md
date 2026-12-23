@@ -143,6 +143,43 @@ To learn more about Docsy menus, see [Navigation and menus][].
 
 [Navigation and menus]: /docs/content/navigation/#version-menu
 
+## Folder-based versioning
+
+To publish several versions of your docs in one site, put each version in its
+own folder, such as `content/docs/v1/` and `content/docs/v2/`, with an
+`_index.md` file as its landing page. Then add an entry for each version to the
+version menu:
+
+```yaml
+params:
+  version_menu: Versions
+  versions:
+    - version: v2
+      url: /docs/v2/
+    - version: v1
+      url: /docs/v1/
+```
+
+Here, `url` is the URL path of the version's landing page. When each version has
+its own site, as in the previous examples, `url` is the base URL of that site.
+
+The menu is the same on every page of your site, and its entries link to the
+landing pages. Leave out the following parameters, which are for sites that hold
+a single version:
+
+- `version`: marks that version as the active one in the menu, on every page.
+- `version_menu_pagelinks`: adds the full path of the current page to each
+  `url`, which breaks the links.
+- `archived_version`: displays the
+  [archived-docs banner](#displaying-a-banner-on-archived-doc-sites) in every
+  version.
+
+For a site that goes further by overriding Docsy partials, see
+[jaegertracing.io][]. Its version menu links to the current page in each
+version.
+
+[jaegertracing.io]: https://www.jaegertracing.io/docs/
+
 ## Displaying a banner on archived doc sites
 
 If you create archived snapshots for older versions of your docs, you can add a

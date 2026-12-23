@@ -5702,6 +5702,11 @@
     "when": "2026-12-03T02:39:18Z",
     "via": "lychee",
   },
+  "https://www.jaegertracing.io/docs/": {
+    "result": 200,
+    "when": "2026-12-23T13:52:47Z",
+    "via": "lychee",
+  },
   "https://www.kubeflow.org/": {
     "result": 200,
     "when": "2026-12-03T02:39:18Z",
