@@ -1,8 +1,5 @@
 // docsy.dev as a docs-homed site (scripts/generate-docs-homed.mjs), built in
 // both chrome modes.
-//
-// TODO: test the home page's listings (section index, print, and Markdown) once
-// their behavior on a docs-homed site is settled.
 
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
@@ -93,6 +90,25 @@ for (const mode of ['full', 'shared']) {
         sidebarRoot(url),
         `${home}project/`,
         `sidebar root of ${url}`,
+      );
+    }
+  });
+
+  test(`${mode} mode: the home page lists the docs pages alone`, () => {
+    for (const home of ['/', '/fr/']) {
+      const names = (matches) =>
+        [...matches].map((m) => m[1].slice(home.length, -1)).sort();
+      assert.deepEqual(
+        names(
+          page(home).matchAll(/<div class="entry">\s*<h5>\s*<a href="(.*?)"/g),
+        ),
+        topLevelDocs,
+        `section index of ${home}`,
+      );
+      assert.deepEqual(
+        names(read(`${home}index.md`).matchAll(/^- \[.*?\]\((.*?)\)/gm)),
+        topLevelDocs,
+        `Markdown version of ${home}`,
       );
     }
   });
