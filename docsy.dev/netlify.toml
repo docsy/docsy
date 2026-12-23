@@ -20,8 +20,8 @@ NPM_FLAGS = "--dry-run --ignore-scripts"
 [context.production]
 command = "npm run _netlify:prepare && npm run -C docsy.dev build:production"
 
-[context.doc-rooted.environment]
-TD_BUILD_CTX = "doc-rooted"
+[context.docs-homed]
+command = "npm run _netlify:prepare && npm run docs-homed -- -C docsy.dev build:preview"
 
 # Preserve links from the /docs/adding-content/ → /docs/content/ slug swap.
 [[redirects]]
@@ -32,6 +32,12 @@ TD_BUILD_CTX = "doc-rooted"
 [[redirects]]
   from = "/docs/adding-content/*"
   to = "/docs/content/:splat"
+  status = 301
+
+# Comments of the 0.18.1 theme link to this deleted page.
+[[redirects]]
+  from = "/project/design/root-page"
+  to = "https://github.com/docsy/docsy/blob/v0.18.1/docsy.dev/content/en/project/design/root-page.md"
   status = 301
 
 # A 301 keeps inbound fragments, which Hugo's alias page drops; force = true

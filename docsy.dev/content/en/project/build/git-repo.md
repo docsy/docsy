@@ -40,11 +40,11 @@ This repository's branch model is as follows:
 
 - `main`: development branch for the next theme release and next site content.
 - `release`: release and maintenance branch for the latest theme release.
-- `deploy/prod` and `doc-rooted`: publishing branches used by Netlify. These
+- `deploy/prod` and `docs-homed`: publishing branches used by Netlify. These
   branches determine what is published (see the table below); they are not
   feature development branches.
 
-The Goldydocs repo has the same model, except for `doc-rooted` which is not
+The Goldydocs repo has the same model, except for `docs-homed` which is not
 used.
 
 ### Published sites
@@ -57,7 +57,7 @@ Netlify publishes the following site variants. A variant's version identity
 | ------------------------------------ | ----------------- | -------------- |
 | [Latest release][prod-site]          | `deploy/prod`     | `production/`  |
 | [Next (dev)][next-site]              | `main`            | `_default/`    |
-| [Doc-rooted (experimental)][dr-site] | `doc-rooted`      | `doc-rooted/`  |
+| [Docs-homed (experimental)][dh-site] | `docs-homed`      | `docs-homed/`  |
 
 PR deploy previews build like the Next variant.
 
@@ -83,7 +83,7 @@ PR deploy previews build like the Next variant.
 
 3. Publish site updates: fast-forward `deploy/prod` from `release`.
 
-4. Netlify deploys from `deploy/prod` and `doc-rooted`.
+4. Netlify deploys from `deploy/prod` and `docs-homed`.
 
 #### Release from `main`
 
@@ -147,8 +147,8 @@ the published docs change only when `release` moves.
   separate from cutting the release.
 
 <!-- prettier-ignore-start -->
+[dh-site]: https://docs-homed--docsydocs.netlify.app
 [Docsy example site repository]: <{{% param github_repo %}}-example>
-[dr-site]: https://doc-rooted--docsydocs.netlify.app
 [Goldydocs]: <{{% param example_site_url %}}>
 [main Docsy repository]: <{{% param github_repo %}}>
 [Merge requirements]: /project/about/maintainer-notes/#merge-requirements

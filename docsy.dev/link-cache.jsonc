@@ -229,6 +229,11 @@
     "when": "2026-12-07T04:26:59Z",
     "via": "lychee",
   },
+  "https://docs-homed--docsydocs.netlify.app/": {
+    "result": 200,
+    "when": "2026-12-22T21:51:50Z",
+    "via": "lychee",
+  },
   "https://docs.agilebase.co.uk/": {
     "result": 200,
     "when": "2026-12-03T02:39:18Z",
@@ -1237,6 +1242,11 @@
   "https://github.com/docsy/docsy/blob/v0.15.0/layouts/_shortcodes/card.html": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/blob/v0.18.1/docsy.dev/content/en/project/design/root-page.md#covered-cases": {
+    "result": 200,
+    "when": "2026-12-22T21:51:50Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/v0.7.0/assets/scss/main.scss": {
@@ -2899,6 +2909,11 @@
     "when": "2026-12-22T17:54:53Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/pull/2977": {
+    "result": 200,
+    "when": "2026-12-22T22:32:13Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/pull/941": {
     "result": 200,
     "when": "2026-12-07T04:27:11Z",
@@ -3129,6 +3144,11 @@
   "https://github.com/docsy/docsy/tree/doc-rooted": {
     "result": 200,
     "when": "2026-12-14T04:31:41Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/tree/docs-homed": {
+    "result": 200,
+    "when": "2026-12-22T21:51:51Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/tree/main/AGENTS.md": {

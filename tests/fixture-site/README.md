@@ -36,7 +36,7 @@ means no dedicated test yet.
 | ------ | --------------------------------------------------------------------------- | -------- | ------------------------------------------------------ |
 | CCR-01 | `td.chrome` build-mode gate (`full` default, `shared` opt-in)               | restored | `chrome-render`                                        |
 | CCR-02 | Kept reference instances (one navbar/footer/side-nav; donor)                | restored | `chrome-render`, `chrome-build`, `chrome-reachability` |
-| CCR-03 | Navbar restore from the root-page donor                                     | partial  | `chrome-equivalence`                                   |
+| CCR-03 | Navbar restore from the home-page donor                                     | partial  | `chrome-equivalence`                                   |
 | CCR-04 | Footer restore (verbatim, page-invariant)                                   | restored | `chrome-equivalence`                                   |
 | CCR-05 | Left side-nav restore from the section donor (+ cache)                      | restored | `chrome-nav`, `chrome-equivalence`                     |
 | CCR-06 | Active state: active link + active-path + foldable reveal                   | restored | `chrome-nav`                                           |
@@ -53,37 +53,32 @@ means no dedicated test yet.
 | CCR-17 | Out-of-tree active-path (`toc_hide`)                                        | partial  | `chrome-out-of-tree`                                   |
 | CCR-18 | `no-left-sidebar` layout (`body_class`)                                     | restored | `chrome-no-left-sidebar`                               |
 | CCR-19 | Sidebar placeholder whitespace trim                                         | restored | —                                                      |
-| CCR-20 | Navbar/footer donor page on a doc-rooted site (root page, HTML render)      | partial  | `chrome-doc-rooted`, `root-page`                       |
+| CCR-20 | Navbar/footer donor page on a docs-homed site (home page, HTML render)      | partial  | `chrome-render`                                        |
 | CCR-21 | Per-page opt-out: `td.chrome: full` in front matter keeps the page's chrome | partial  | `chrome-render`, `chrome-donor-opt-out`                |
 
 ### Open items
 
 - **CCR-10** (language-link exactness): _partial._ The prefix-swap is exact when
-  translations share slugs and all exist (the common case on ordinary sites; a
-  doc-rooted site's page slugs fall back to titles, so translations usually
-  differ and the restored link 404s). When the current page has **no
-  translation** in a locale, a full build renders that item disabled while
-  shared mode restores a live link to the non-existent page. The divergence is
-  pinned by a known-limitation test in `chrome-selectors`. **Planned next:**
-  bake each page's available locales into the navbar placeholder and emit a
-  disabled item for the rest, matching a full build (a differing-slug variant
-  would also need this per-page hint).
+  translations share slugs and all exist (the common case). When the current
+  page has **no translation** in a locale, a full build renders that item
+  disabled while shared mode restores a live link to the non-existent page. The
+  divergence is pinned by a known-limitation test in `chrome-selectors`.
+  **Planned next:** bake each page's available locales into the navbar
+  placeholder and emit a disabled item for the rest, matching a full build (a
+  differing-slug variant would also need this per-page hint).
 - **CCR-03** (navbar active state): _partial._ The restore marks one entry, the
   longest match for the current path, where a full build marks every entry whose
   page contains it (`IsMenuCurrent`, `HasMenuCurrent`, `IsDescendant`). With
   nested menu entries a parent loses its active state on pages under a child
-  entry, on ordinary and doc-rooted sites alike; and the prefix test compares
-  paths without an origin check, so an external entry at an origin root
-  (`https://example.com/`) is active on every page no other entry covers. Fix:
-  bake the full build's menu-current state into the navbar placeholder as a
-  per-page hint and key the restore on it ([#2689][]).
-- **CCR-20** (doc-rooted donor page): _partial._ The donor renders and the
-  restore works, but the docs menu entry's URL is the language root, so the
-  longest-prefix active-link pass gets both directions wrong: the docs entry is
-  active on the non-docs pages no other menu entry covers (pages without a menu
-  entry, taxonomies, 404), where a full build's `IsDescendant` marks nothing,
-  and it loses its active state under any docs subsection with its own entry
-  (CCR-03). Same fix, with [#2689][].
+  entry; and the prefix test compares paths without an origin check, so an
+  external entry at an origin root (`https://example.com/`) is active on every
+  page no other entry covers. Fix: bake the full build's menu-current state into
+  the navbar placeholder as a per-page hint and key the restore on it
+  ([#2689][]).
+- **CCR-20** (docs-homed donor page): _partial._ The donor renders and the
+  restore works, but the home page's own menu entry, if any, is active in a full
+  build on every page (`IsDescendant`), and in the restore only on the pages no
+  other entry covers (CCR-03). Same fix, with [#2689][].
 - **CCR-21** (per-page opt-out): _partial._ Below `sidebar_cache_limit`, opting
   out a left-nav donor (a `docs` section page) leaves its own active state in
   the nav other pages restore from it, so their restored nav marks the donor
@@ -113,10 +108,9 @@ means no dedicated test yet.
   would fail on a stray placeholder seam.
 - **CCR-15 / CCR-16** (print / paginated canonical URL) are validated through
   the shared canonical-path mechanism in `chrome-canonical`, simulated via a
-  print-style request URL; the print fixtures (`chrome-doc-rooted`,
-  `chrome-render`, `root-page`) build real `_print/*` output but assert only its
-  placeholders, and no `/page/N/` output is built yet. A real print/paginator
-  canonical-path fixture is a follow-up.
+  print-style request URL; the print fixture (`chrome-render`) builds real
+  `_print/*` output but asserts only its placeholders, and no `/page/N/` output
+  is built yet. A real print/paginator canonical-path fixture is a follow-up.
 - **Donor-fetch failures** in `chrome-nav.js` currently `console.warn` and leave
   the placeholder in place. A richer recovery (retry, visible fallback) is
   deferred while the mode stays experimental; revisit if it is promoted.

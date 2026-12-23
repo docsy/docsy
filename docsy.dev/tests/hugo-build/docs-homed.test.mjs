@@ -63,6 +63,18 @@ for (const mode of ['full', 'shared']) {
     }
   });
 
+  test(`${mode} mode: repo-root pages link to generated pages`, () => {
+    for (const [name, link] of [
+      ['contributing', '<a href="/contributing/">page source</a>'], // Inline
+      ['agents', '<a href="/project/">project</a>'], // By link definition
+    ]) {
+      assert.ok(
+        page(`/project/repo/${name}/`).includes(link),
+        `${name} page has ${link}`,
+      );
+    }
+  });
+
   test(`${mode} mode: docs pages share the home page's sidebar, and project pages have their own`, () => {
     const sidebarRoot = (url) => {
       const h = page(url);
@@ -96,6 +108,21 @@ for (const mode of ['full', 'shared']) {
       const h = page(url);
       assert.ok(h.includes(`<h1>${title}</h1>`), `title of ${url}`);
       assert.ok(h.includes(`<h2 id="${headingId}"`), `section of ${url}`);
+    }
+  });
+
+  test(`${mode} mode: view-source links name the source files, not the generated copies`, () => {
+    for (const [url, file] of [
+      ['/', 'docs/_index.md'],
+      ['/contributing/', 'docs/contributing.md'],
+      ['/content/adding-content/', 'docs/content/adding-content.md'],
+      ['/project/about/changelog/', 'project/about/changelog.md'],
+      ['/project/repo/', 'project/repo/_index.md'],
+    ]) {
+      assert.ok(
+        page(url).includes(`/tree/main/docsy.dev/content/en/${file}" `),
+        `${url} links ${file}`,
+      );
     }
   });
 
