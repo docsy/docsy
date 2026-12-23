@@ -9,11 +9,8 @@ and outputs its raw content, so that any HTML is not escaped. Numbered
 placeholders like {0}, {1}, {2}, etc. in the parameter value are replaced with
 the corresponding numbered arguments. {0} is replaced with the parameter name.
 
-The page's `description` is read through its Description method first: Hugo
-0.169.0 deprecates reading a reserved front matter field through `.Param`.
-
 Call it with the `{{% %}}` notation, which leaves the output to the site's
-Markdown settings: with `{{< >}}`, any HTML in the value is printed as is.
+Markdown settings; with `{{< >}}`, any HTML in the value is printed as is.
 
 Usage:
   {{% _param paramName %}}
@@ -25,6 +22,9 @@ NOTE: This shortcode is experimental.
 {{ $position := .Position -}}
 {{ $paramName := .Get 0 | default (.Get "name") -}}
 {{ $paramValue := "" -}}
+{{/* Hugo 0.169.0 deprecates reading a reserved front matter field through
+`.Param`. Only `description` is handled; the other reserved fields still log the
+notice. */ -}}
 {{ if eq $paramName "description" -}}
   {{ $paramValue = $.Page.Description -}}
 {{ end -}}

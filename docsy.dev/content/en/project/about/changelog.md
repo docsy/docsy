@@ -180,6 +180,9 @@ history since 0.18.1][].
   children, including `build.list: local` and `type: search` pages, a home's
   top-level sections, and the children of a section without `_index.md`
   ([#2926][], [#2449][]).
+- Changed the theme to show a page's description from its `description` field
+  alone: no deprecation notice under Hugo 0.169.0, and a `description` set under
+  `params` no longer shows ([#2980][]).
 - Fixed false warnings of truncated sidebar entries when
   `params.ui.sidebar_menu_truncate` is set in YAML ([#2898][]).
 - Upgraded the project's Hugo build to [0.169.0][hugo-0.169.0]; the theme's
@@ -194,9 +197,8 @@ history since 0.18.1][].
   setup][0.15.0-blog-doc-rooted] of 0.15 through 0.18, replaced by [docs-homed
   sites][ug-docs-homed], and removed its `td/root-page.html` partial
   ([#2977][]).
-- **`_param` shortcode**: changed it to read `description` through the page's
-  `Description` method, which logs no deprecation notice under Hugo 0.169.0
-  ([#2980][]).
+- **`_param` shortcode**: changed `_param description` to log no deprecation
+  notice under Hugo 0.169.0 ([#2980][]).
 
 **For maintainers**:
 

@@ -11,12 +11,9 @@ they work and how to configure and customize them to meet your needs.
 
 ## Site navbar
 
-A site navbar appears at the top of every site page. It is built from Hugo
-[menus][] and Docsy-generated elements.
+A site navbar appears at the top of every site page. It is built from:
 
-The `main` menu is built from:
-
-- [Menu][] entries defined over the `main` menu.
+- The entries of Hugo's `main` [menu][menus]
 - Docsy-generated menus (depending on your site configuration):
   - [Doc-version menu](#version-menu)
   - [Language menu](#language-menu)
@@ -99,9 +96,10 @@ To style the search menu, apply your custom CSS to `.td-navbar__search`.
 
 ### Adding icons to the navbar
 
-Docsy renders a menu entry's [`pre`][menu-pre] and [`post`][menu-post] values
-before and after the entry's name, so you can use them to add [icons][] to the
-navbar.
+To add an [icon][icons] to a navbar entry, define the entry in your [site
+configuration][menu-config] and set its [`pre`][menu-pre] or [`post`][menu-post]
+to the icon's HTML. Docsy renders both values, before and after the entry's
+name.
 
 ## Sidebar navigation <a id="side-nav"></a> {#sidebar}
 
@@ -653,9 +651,9 @@ For details, see [scroll styles][].
 [icons]: /docs/content/iconsimages/#use-icons
 [layouts/_partials/td/render-heading.html]: https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/render-heading.html
 [Markdown attributes]: https://gohugo.io/content-management/markdown-attributes/
+[menu-config]: https://gohugo.io/configuration/menus/
 [menu-post]: https://gohugo.io/methods/menu-entry/post/
 [menu-pre]: https://gohugo.io/methods/menu-entry/pre/
-[menu]: https://gohugo.io/content-management/menus/
 [menus]: https://gohugo.io/content-management/menus/
 [Multi-language support]: /docs/language/
 [scroll styles]: https://github.com/docsy/docsy/blob/main/theme/assets/scss/td/_scroll.scss
