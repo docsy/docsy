@@ -28,12 +28,26 @@
     <div class="scroll-indicator scroll-left"></div>
     <ul class="navbar-nav">
       {{ $p := . -}}
+      {{ $activeEntries := slice -}}
+      {{ range .Site.Menus.main -}}
+        {{ if or
+            ($p.IsMenuCurrent "main" .)
+            ($p.HasMenuCurrent "main" .)
+            (and .Page (not .Page.IsHome) ($p.IsDescendant .Page))
+        -}}
+          {{ $activeEntries = $activeEntries | append . -}}
+        {{ end -}}
+      {{ end -}}
       {{ range .Site.Menus.main -}}
       <li class="nav-item">
-        {{ $active := or ($p.IsMenuCurrent "main" .) ($p.HasMenuCurrent "main" .) -}}
+        {{/* Every page descends from the home page, so the home page's entry is
+          active only where no other entry is. */ -}}
+        {{ $active := or
+            (in $activeEntries .)
+            (and .Page .Page.IsHome (not $activeEntries))
+        -}}
         {{ $href := "" -}}
         {{ with .Page -}}
-          {{ $active = or $active ( $.IsDescendant .) -}}
           {{ $href = .RelPermalink -}}
         {{ else -}}
           {{ $href = .URL | relLangURL -}}

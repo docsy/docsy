@@ -280,7 +280,7 @@
   // navbar carries its own active state, so clear it and mark the nav-link
   // whose target is the closest ancestor of the current path (longest prefix),
   // an approximation of a full build's per-entry menu-membership tests
-  // (CCR-03, CCR-20).
+  // (CCR-03).
   function setNavbarActive(navbar) {
     const here = currentPath();
     let best = null;
