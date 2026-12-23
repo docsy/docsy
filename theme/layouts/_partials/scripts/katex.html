@@ -48,7 +48,6 @@
         {{ end -}}
       {{ else -}}
         {{ errorf "Could not retrieve font file %q from CDN. Reason: invalid KaTeX version %q." $fontUrl $version -}}
-        {{ break -}}
       {{ end -}}
     {{ end -}}
   {{ end -}}

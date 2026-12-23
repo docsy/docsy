@@ -46,7 +46,7 @@ markup:
     noClasses: false # Required for dark-mode
 
 params:
-  hugoMinVersion: &hugoMinVersion 0.160.1
+  hugoMinVersion: &hugoMinVersion 0.173.0
   productionURL: &productionURL https://www.docsy.dev
   mainBranchPreviewURL: https://main--docsydocs.netlify.app/
   copyright:
