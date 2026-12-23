@@ -1,16 +1,17 @@
-For information: how the generated hugo.yaml differs from _default's.
-Generated too, by scripts/generate-docs-homed.mjs.
-
-@@ markup:
+diff --git a/config/_default/hugo.yaml b/config/docs-homed/hugo.yaml
+index 63c437381c08d7ca443114db8a6caa8e2679eb50..3a5ca1507b59dac182bb70053bdaf6745da03a1c 100644
+--- a/config/_default/hugo.yaml
++++ b/config/docs-homed/hugo.yaml
+@@ -48,2 +48,3 @@ markup:
  params:
 +  path_base_for_github_subdir: tmp/docs-homed/
    hugoMinVersion: &hugoMinVersion 0.173.0
-@@ params:
+@@ -105,3 +106,3 @@ params:
        - name: Contributing
 -        url: /docs/contributing/
 +        url: /contributing/
          icon: fa-solid fa-code-fork
-@@ module:
+@@ -161,4 +162,6 @@ module:
    mounts:
 +    - { source: layouts, target: layouts }
 +    - { source: layouts/docs/content, target: layouts/docs }
@@ -18,7 +19,7 @@ Generated too, by scripts/generate-docs-homed.mjs.
 -    - source: content/fr
 +    - source: tmp/docs-homed/content/fr
        target: content
-@@ module:
+@@ -166,15 +169,15 @@ module:
      # English content for en and as fallback for fr (other pages)
 -    - source: content/en
 +    - source: tmp/docs-homed/content/en
@@ -39,7 +40,7 @@ Generated too, by scripts/generate-docs-homed.mjs.
 -    - source: ../CONTRIBUTING.md
 +    - source: tmp/docs-homed/CONTRIBUTING.md
        target: content/project/repo/CONTRIBUTING.md
-@@ module:
+@@ -186,6 +189,6 @@ module:
      # cSpell:ignore quang nguyen vinh therato
 -    - source: &bg-img content/en/background-pexels-quang-nguyen-vinh-222549-2131841.jpg
 +    - source: &bg-img tmp/docs-homed/content/en/background-pexels-quang-nguyen-vinh-222549-2131841.jpg
