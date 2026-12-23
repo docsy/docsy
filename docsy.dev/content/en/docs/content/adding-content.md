@@ -251,9 +251,9 @@ Learn how to customize alert appearance in the [Alert][LnF-Alert] section of
 ### Links
 
 Hugo lets you specify links using normal Markdown syntax. By default, it
-resolves a link's destination to a page or resource of your site, from a path
-relative to your site's root or to the current page's file, and leaves a
-destination it can't resolve unchanged in your site's generated HTML.
+resolves a link's destination to a page of your site, from a path relative to
+your site's root or to the current page's file, and leaves a destination it
+can't resolve unchanged in your site's generated HTML.
 
 Alternatively you can use Hugo's helper
 [`ref` and `relref` shortcodes](https://gohugo.io/functions/relref/) for
