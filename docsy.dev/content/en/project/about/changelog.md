@@ -180,8 +180,8 @@ history since 0.18.1][].
   children, including `build.list: local` and `type: search` pages, a home's
   top-level sections, and the children of a section without `_index.md`
   ([#2926][], [#2449][]).
-- Fixed false warnings about truncated sidebar entries for sections within a
-  `ui.sidebar_menu_truncate` limit set in YAML ([#2898][]).
+- Fixed false warnings of truncated sidebar entries when
+  `params.ui.sidebar_menu_truncate` is set in YAML ([#2898][]).
 
 [**Experimental**](#experimental):
 

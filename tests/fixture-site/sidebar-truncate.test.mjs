@@ -17,8 +17,10 @@ test('only a section over the limit is truncated, with a warning', () => {
       'content/docs/under/d.md': frontMatter({ title: 'D' }),
     },
     // Hugo reads a YAML integer as unsigned, unlike a TOML one.
-    extraConfig: 'params: { ui: { sidebar_menu_truncate: 2 } }\n',
+    extraConfig: 'params:\n  ui:\n    sidebar_menu_truncate: 2\n',
   });
+  const output = r.stdout + r.stderr;
+  assert.equal(r.status, 0, `hugo build succeeds:\n${output}`);
   assert.deepEqual(
     navLinks(r.publicFile('docs/index.html')),
     [
@@ -29,13 +31,13 @@ test('only a section over the limit is truncated, with a warning', () => {
       '/docs/under/',
       '/docs/under/d/',
     ],
-    'sidebar drops the entry over the limit alone',
+    'sidebar leaves out only the entry past the limit',
   );
   assert.deepEqual(
-    (r.stdout + r.stderr).match(/WARN.*/g),
+    output.match(/WARN.*/g),
     [
       'WARN  WARNING: 1 sidebar entries have been truncated. To avoid this, increase `params.ui.sidebar_menu_truncate` to at least 3 (from 2) in your config file. Section: /docs/over',
     ],
-    'build warns about the section over the limit alone',
+    'build warns only about the section over the limit',
   );
 });
