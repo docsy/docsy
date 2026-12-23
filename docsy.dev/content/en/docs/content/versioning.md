@@ -75,9 +75,8 @@ params:
 
 Remember to add your current version so that users can navigate back!
 
-The default title for the version drop-down menu is **Releases**. To change the
-title, change the site parameter `version_menu` in
-`hugo.toml`/`hugo.yaml`/`hugo.json`:
+To give the version drop-down menu a title, set the site parameter
+`version_menu` in `hugo.toml`/`hugo.yaml`/`hugo.json`:
 
 <!-- markdownlint-disable no-shortcut-ref-link -->
 <!-- prettier-ignore-start -->
@@ -174,11 +173,15 @@ a single version:
   [archived-docs banner](#displaying-a-banner-on-archived-doc-sites) in every
   version.
 
+The sidebar lists the pages of every version. To limit it to the version being
+read, make each version's folder a [sidebar root][], an experimental feature.
+
 For a site that goes further by overriding Docsy partials, see
 [jaegertracing.io][]. Its version menu links to the current page in each
 version.
 
 [jaegertracing.io]: https://www.jaegertracing.io/docs/
+[sidebar root]: /docs/content/navigation/#sidebar-root
 
 ## Displaying a banner on archived doc sites
 
