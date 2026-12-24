@@ -507,20 +507,11 @@ with a link to the home page, shown as a house icon. To hide parts of it, add a
   }
   ```
 
-- To hide the home-page link, along with the divider of the item that follows
-  it:
+- To hide the home-page link:
 
   ```scss
   .td-breadcrumbs__item--home {
     display: none;
-
-    & + .td-breadcrumbs__item {
-      padding-left: 0;
-
-      &::before {
-        display: none;
-      }
-    }
   }
   ```
 
