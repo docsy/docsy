@@ -507,11 +507,20 @@ override][] to your project:
   }
   ```
 
-- To hide the home-page link:
+- To hide the home-page link, along with the divider and spacing of the item
+  that follows it:
 
   ```scss
   .td-breadcrumbs__item--home {
     display: none;
+
+    & + .td-breadcrumbs__item {
+      padding-left: 0;
+
+      &::before {
+        display: none;
+      }
+    }
   }
   ```
 
