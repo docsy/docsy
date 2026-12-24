@@ -16,7 +16,7 @@ description:
 
 ## Problem
 
-As of Bootstrap 5.3.8 (the version used by Docsy 0.13.0), [ScrollSpy][] fails if
+As of Bootstrap 5.3.9 (the version used by Docsy 0.19.0), [ScrollSpy][] fails if
 a page contains a heading ID that is not also a valid CSS `#` selector. This can
 happen, for example, if a heading ID starts with a digit. For technical details
 about this bug, see [#2329][].
@@ -40,14 +40,14 @@ and updates the runtime patch file. If the Bootstrap method code has changed to
 a degree that the patch no longer works, CI will fail, indicating that the patch
 file needs manual review and updates.
 
-Until the [upstream ScrollSpy fix][] is released in a future Bootstrap version,
-this patch ensures that active TOC entry tracking works reliably for all pages.
+Bootstrap closed the [upstream ScrollSpy fix][] without merging it, so the patch
+stays: it ensures that active TOC entry tracking works reliably for all pages.
 
 ## References
 
 - [Active TOC entry tracking with ScrollSpy][]
 - [CI/CD `scrollspy-patch` details][]
-- [Upstream ScrollSpy fix][] (Bootstrap PR #41726)
+- [Upstream ScrollSpy fix][] (Bootstrap PR #41726, closed unmerged)
 - [#2329][] — Technical details about the bug
 
 [upstream ScrollSpy fix]: https://github.com/twbs/bootstrap/pull/41726
