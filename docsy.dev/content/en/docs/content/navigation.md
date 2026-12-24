@@ -495,20 +495,13 @@ details, see [ScrollSpy][].
 ## Breadcrumb navigation
 
 [Breadcrumb navigation][] appears at the top of each page by default, other than
-the home page. It starts with a link to the home page, shown as a house icon. To
-change it, add a [style override][] to your project:
+the home page. It starts with a breadcrumb linking to the home page, shown as a
+house icon.
 
-- To hide the breadcrumb of top-level pages such as `/docs/`, which holds only
-  the home-page link and the page itself:
+Customize the breadcrumb navigation by adding [style overrides][] to your
+project:
 
-  ```scss
-  .td-breadcrumbs--for-top-level-page {
-    display: none;
-  }
-  ```
-
-- To hide the home-page link, along with the divider and spacing of the item
-  that follows it:
+- To hide the home-page link and its divider and spacing:
 
   ```scss
   .td-breadcrumbs__item--home {
@@ -524,8 +517,14 @@ change it, add a [style override][] to your project:
   }
   ```
 
-  A top-level page's breadcrumb is then a single item, which the previous rule
-  hides.
+- To hide the breadcrumb nav from top-level pages like `/docs/`, which only
+  contains breadcrumbs for the home-page link and the current page:
+
+  ```scss
+  .td-breadcrumbs--for-top-level-page {
+    display: none;
+  }
+  ```
 
 - To show another solid [Font Awesome icon][] in place of the house, set the
   icon's Unicode value:
@@ -546,7 +545,7 @@ change it, add a [style override][] to your project:
 
   That divider is used in every language. For one that is mirrored in
   right-to-left languages, as the chevron is, set Bootstrap's variables in your
-  [project variables file][style override] instead:
+  [project variables file][style overrides] instead:
 
   ```scss
   $breadcrumb-divider: '>';
@@ -555,7 +554,7 @@ change it, add a [style override][] to your project:
 
 [Breadcrumb navigation]: https://en.wikipedia.org/wiki/Breadcrumb_navigation
 [Font Awesome icon]: https://fontawesome.com/icons/
-[style override]: /docs/content/lookandfeel/#project-style-files
+[style overrides]: /docs/content/lookandfeel/#project-style-files
 
 Breadcrumb navigation is also shown for each item in the taxonomy results page
 &mdash; that is, when you click one of the taxonomy labels such as _Categories_
