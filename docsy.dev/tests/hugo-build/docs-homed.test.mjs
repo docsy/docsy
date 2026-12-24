@@ -119,7 +119,7 @@ for (const mode of ['full', 'shared']) {
 
   test(`${mode} mode: the home page has no breadcrumb`, () => {
     const breadcrumb = /<nav aria-label="breadcrumb"/;
-    assert.match(page('/get-started/'), breadcrumb, 'a page has a breadcrumb');
+    assert.match(page('/get-started/'), breadcrumb, '/get-started/ breadcrumb');
     assert.doesNotMatch(page('/'), breadcrumb, '/ has no breadcrumb');
   });
 

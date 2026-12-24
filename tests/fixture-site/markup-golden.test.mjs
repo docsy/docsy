@@ -30,3 +30,14 @@ test('markup goldens: every golden file is a tracked region', () => {
     .sort();
   assert.deepEqual(committed, tracked, 'goldens/ matches the region list');
 });
+
+test('breadcrumb: an untitled home page is named by the site title', () => {
+  const name = 'untitled-home';
+  const build = buildFixture(name, { 'content/_index.md': '---\n---\n' });
+  assert.ok(
+    build
+      .publicFile('docs/index.html')
+      .includes(`<a href="/" title="${name} fixture"></a>`),
+    'home link has the site title',
+  );
+});

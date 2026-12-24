@@ -461,9 +461,9 @@ details, see [ScrollSpy][].
 
 ## Breadcrumb navigation
 
-[Breadcrumb navigation][] appears at the top of each `docs` and `blog` page by
-default, other than the home page. It starts with a breadcrumb linking to the
-home page, shown as a house icon.
+[Breadcrumb navigation][] appears at the top of each `docs`, `blog`, and
+`swagger` page by default, other than the home page. It starts with a breadcrumb
+linking to the home page, shown as a house icon.
 
 Customize the breadcrumb navigation by adding [style overrides][] to your
 project:
@@ -514,8 +514,9 @@ project:
   }
   ```
 
-  Browsers mirror a character such as the chevron in right-to-left languages.
-  For other dividers, such as an SVG, see Bootstrap's [breadcrumb dividers][].
+  In right-to-left languages, browsers mirror the chevron, but not an arrow such
+  as `→`. For other dividers, such as an SVG, see Bootstrap's [breadcrumb
+  dividers][].
 
 Breadcrumb navigation is also shown for each item in the taxonomy results page
 &mdash; that is, when you click one of the taxonomy labels such as _Categories_

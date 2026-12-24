@@ -178,8 +178,8 @@ history since 0.18.1][].
   `build.list`, which sets a page's membership of lists ([#2971][]).
 - **[Breadcrumbs][ug-breadcrumbs]**: changed them to start with a link to the
   home page, shown as a house icon, and to show on top-level pages, where a new
-  class, `td-breadcrumbs--top-level-page`, replaces `td-breadcrumbs--single`.
-  Each change can be undone with CSS ([#2989][]).
+  class, `td-breadcrumbs--top-level-page`, replaces `td-breadcrumbs--single`
+  ([#2989][]).
 
 **New**:
 
