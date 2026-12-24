@@ -97,16 +97,16 @@
     "zzz": "echo 'This is just a placeholder that is the last script in this script collection.'"
   },
   "devDependencies": {
-    "@cspell/dict-fr-fr": "2.3.2",
+    "@cspell/dict-fr-fr": "2.3.3",
     "@docsy/hugo-gh-installer": "0.2.0",
     "@pchalin/markdownlint-rule-link-pattern": "0.3.0",
-    "jsdom": "31.1.0",
+    "jsdom": "31.3.0",
     "markdownlint-cli2": "0.24.2",
     "markdownlint-rule-no-shortcut-ref-link": "0.4.0",
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0",
-    "prettier": "3.10.2",
-    "puppeteer": "26.1.0",
+    "prettier": "3.10.3",
+    "puppeteer": "26.3.0",
     "sass-embedded": "1.109.0",
     "yaml": "2.9.1"
   },
