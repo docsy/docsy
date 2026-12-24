@@ -49,9 +49,6 @@ Docsy includes built-in styling for these kinds:
 Other `kind` values still add a matching `dropdown-item-<kind>` class, but do
 not have built-in Docsy styling.
 
-[Doc versioning]: /docs/content/versioning/
-[experimental]: /project/about/changelog/#experimental
-
 ### Language menu
 
 Docsy adds a language selector menu to the top-level navbar if you have a
@@ -69,12 +66,8 @@ language code.
 > the left sidebar, and its visibility in the navbar depended on the screen
 > size. For details, including ways to restore the legacy behavior, see
 > [Language menu visibility][lmv].
->
-> [lmv]: /blog/2025/0.13.0/#language-menu-visibility
 
 To style the language menu, apply your custom CSS to `.td-navbar__lang-menu`.
-
-[multilingual]: https://gohugo.io/content-management/multilingual/
 
 ### Light/dark theme menu
 
@@ -83,8 +76,6 @@ it configured as explained in [Light/dark mode menu][].
 
 To style the light/dark mode menu, apply your custom CSS to
 `.td-navbar__light-dark-menu`.
-
-[Light/dark mode menu]: /docs/content/lookandfeel/#lightdark-mode-menu
 
 ### Search box
 
@@ -356,20 +347,11 @@ generated using Hugo's [TableOfContents][] function from the Markdown headings
 in the page content. The TOC is displayed in the right-hand sidebar of the
 page's main content area by default.
 
-[`docs` page]: /docs/content/adding-content/#content-sections-and-templates
-[TableOfContents]: https://gohugo.io/methods/page/tableofcontents/
-
 {{% alert title="Will shortcode headings appear in the TOC?" color=info %}}
 
 The headings contained in [Markdown shortcodes][] `{{%/* ... */%}}` get included
 in the TOC, while those in standard shortcodes `{{</* ... */>}}` will not. For
 details, see Hugo forum discussions [#55399][] and [#51940][].
-
-[#55399]:
-  https://discourse.gohugo.io/t/tableofcontents-doesnt-render-headings-correctly-that-contains-shortcode/55399
-[#51940]:
-  https://discourse.gohugo.io/t/can-hugo-include-shortcode-headings-in-toc/51940
-[Markdown shortcodes]: /docs/content/shortcodes/#shortcode-delimiters
 
 {{% /alert %}}
 
@@ -402,8 +384,6 @@ toc_top_of_page = "Haut de la page"
 {{% comment %}} cSpell:ignore: cette haut {{% /comment %}}
 
 For details, see [Internationalization bundles][].
-
-[Internationalization bundles]: /docs/language/#internationalization-bundles
 
 ### Active TOC entry tracking with ScrollSpy {#toc-entry-tracking}
 
@@ -478,34 +458,65 @@ details, see [ScrollSpy][].
 > close together or when the active region is small. For more details, see
 > [ScrollSpy options][ss-opt] and the discussion in [Bootstrap issue
 > #34958][bs-34958].
->
-> [bs-34958]: https://github.com/twbs/bootstrap/issues/34958
-> [ss-opt]: https://getbootstrap.com/docs/5.3/components/scrollspy/#options
-
-[cascade]: https://gohugo.io/content-management/front-matter/#cascade-1
-[IntersectionObserver API]:
-  https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
-[layouts/_partials/td/scrollspy-attr.txt]:
-  https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/scrollspy-attr.txt
-[#2291]: https://github.com/docsy/docsy/pull/2291
-[ScrollSpy]: https://getbootstrap.com/docs/5.3/components/scrollspy/
-[rootmargin]:
-  https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/rootMargin
 
 ## Breadcrumb navigation
 
-[Breadcrumb navigation][] appears at the top of each non-index page by default.
-To also display single-element breadcrumb lists in index pages, add the
-following [style override][] to your project:
+[Breadcrumb navigation][] appears at the top of each `docs`, `blog`, and
+`swagger` page by default, other than the home page. It starts with a breadcrumb
+linking to the home page, shown as a house icon.
 
-```scss
-.td-breadcrumbs--single {
-  display: inline !important;
-}
-```
+Customize the breadcrumb navigation by adding [style overrides][] to your
+project:
 
-[Breadcrumb navigation]: https://en.wikipedia.org/wiki/Breadcrumb_navigation
-[style override]: /docs/content/lookandfeel/#project-style-files
+- To hide the home-page link and its divider and spacing:
+
+  ```scss
+  .td-breadcrumbs__item--home {
+    display: none;
+
+    & + .td-breadcrumbs__item {
+      padding-left: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+  ```
+
+- To hide the breadcrumb nav from top-level pages like `/docs/`, where it
+  contains only breadcrumbs for the home-page link and the current page:
+
+  ```scss
+  .td-breadcrumbs--top-level-page {
+    display: none;
+  }
+  ```
+
+- To show another solid [Font Awesome icon][icons] in place of the house, set
+  the icon's Unicode value:
+
+  ```scss
+  .td-breadcrumbs__item--home a::before {
+    content: '\f0ac' / ''; // fa-globe
+  }
+  ```
+
+  Keep the trailing `/ ''`: it gives the icon empty alternative text, so that
+  screen readers name the link by the home page's link title.
+
+- To separate breadcrumbs with a slash, or another divider, in place of the
+  chevron:
+
+  ```scss
+  .td-breadcrumbs {
+    --bs-breadcrumb-divider: '/';
+  }
+  ```
+
+  In right-to-left languages, browsers mirror the chevron, but not an arrow such
+  as `→`. For other dividers, such as an SVG, see Bootstrap's [breadcrumb
+  dividers][].
 
 Breadcrumb navigation is also shown for each item in the taxonomy results page
 &mdash; that is, when you click one of the taxonomy labels such as _Categories_
@@ -565,13 +576,11 @@ cascade:
 
 The breadcrumb markup carries Docsy [semantic classes][]: `td-breadcrumbs` on
 the `<nav>`, containing a `td-breadcrumbs__list` of `td-breadcrumbs__item`
-entries, with `aria-current="page"` marking the current page's item. On
-single-element lists, the `<nav>` also carries `td-breadcrumbs--single` (hidden
-by default; see the override above). Target these classes and the attribute to
-restyle it. In taxonomy results pages, breadcrumbs render without ARIA
-attributes: no current-item styling applies in that summary context.
-
-[semantic classes]: /docs/content/lookandfeel/#semantic-classes
+entries, with `aria-current="page"` marking the current page's item, and
+`td-breadcrumbs__item--home` the home page's. On a top-level page, the `<nav>`
+also carries `td-breadcrumbs--top-level-page`. Target these classes and the
+attribute to restyle it. In taxonomy results pages, breadcrumbs render without
+ARIA attributes: no current-item styling applies in that summary context.
 
 ## Heading self links
 
@@ -647,23 +656,46 @@ For details, see [scroll styles][].
     If the target is already visible, the page might not scroll.
 
 <!-- prettier-ignore-start -->
+[#2291]: https://github.com/docsy/docsy/pull/2291
+[#51940]: https://discourse.gohugo.io/t/can-hugo-include-shortcode-headings-in-toc/51940
+[#55399]: https://discourse.gohugo.io/t/tableofcontents-doesnt-render-headings-correctly-that-contains-shortcode/55399
+[`docs` page]: /docs/content/adding-content/#content-sections-and-templates
 [agent-support]: /docs/content/agent-support/
+[breadcrumb dividers]: https://getbootstrap.com/docs/5.3/components/breadcrumb/#dividers
+[Breadcrumb navigation]: https://en.wikipedia.org/wiki/Breadcrumb_navigation
+[bs-34958]: https://github.com/twbs/bootstrap/issues/34958
 [build-list]: https://gohugo.io/content-management/build-options/#list
+[cascade]: https://gohugo.io/content-management/front-matter/#cascade-1
 [configuration file]: https://gohugo.io/configuration/introduction/#configuration-file
 [default sort order]: https://gohugo.io/quick-reference/glossary/#default-sort-order
+[Doc versioning]: /docs/content/versioning/
 [docs section landing page]: /docs/content/adding-content/#docs-section-landing-pages
 [docs-homed site]: /docs/content/adding-content/#docs-homed-site
+[experimental]: /project/about/changelog/#experimental
 [fragment]: https://gohugo.io/quick-reference/glossary/#fragment
 [heading IDs are auto-generated]: https://gohugo.io/configuration/markup/#parserautoheadingid
 [hook]: https://gohugo.io/templates/render-hooks/
 [icons]: /docs/content/iconsimages/#use-icons
+[Internationalization bundles]: /docs/language/#internationalization-bundles
+[IntersectionObserver API]: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
 [layouts/_partials/td/render-heading.html]: https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/render-heading.html
+[layouts/_partials/td/scrollspy-attr.txt]: https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/scrollspy-attr.txt
+[Light/dark mode menu]: /docs/content/lookandfeel/#lightdark-mode-menu
+[lmv]: /blog/2025/0.13.0/#language-menu-visibility
 [Markdown attributes]: https://gohugo.io/content-management/markdown-attributes/
+[Markdown shortcodes]: /docs/content/shortcodes/#shortcode-delimiters
 [menu-config]: https://gohugo.io/configuration/menus/
 [menu-post]: https://gohugo.io/methods/menu-entry/post/
 [menu-pre]: https://gohugo.io/methods/menu-entry/pre/
 [menus]: https://gohugo.io/content-management/menus/
 [Multi-language support]: /docs/language/
+[multilingual]: https://gohugo.io/content-management/multilingual/
+[rootmargin]: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/rootMargin
 [scroll styles]: https://github.com/docsy/docsy/blob/main/theme/assets/scss/td/_scroll.scss
+[ScrollSpy]: https://getbootstrap.com/docs/5.3/components/scrollspy/
+[semantic classes]: /docs/content/lookandfeel/#semantic-classes
 [shared-chrome]: /docs/deployment/chrome/
+[ss-opt]: https://getbootstrap.com/docs/5.3/components/scrollspy/#options
+[style overrides]: /docs/content/lookandfeel/#project-style-files
+[TableOfContents]: https://gohugo.io/methods/page/tableofcontents/
 <!-- prettier-ignore-end -->

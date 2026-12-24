@@ -176,6 +176,10 @@ history since 0.18.1][].
   a page out of its section's [index][ug-section-index] and Markdown version,
   unless the page sets `hide_summary: false`. This is a step towards Hugo's
   `build.list`, which sets a page's membership of lists ([#2971][]).
+- **[Breadcrumbs][ug-breadcrumbs]**: changed them to start with a link to the
+  home page, shown as a house icon, and to show on top-level pages, where a new
+  class, `td-breadcrumbs--top-level-page`, replaces `td-breadcrumbs--single`
+  ([#2989][]).
 
 **New**:
 
@@ -183,6 +187,8 @@ history since 0.18.1][].
 
 **Other changes**:
 
+- Changed the divider of [breadcrumbs][ug-breadcrumbs] from a slash to a chevron
+  ([#2989][]).
 - Changed the [section index][ug-section-index] to list a page's direct
   children, including `build.list: local` and `type: search` pages, a home's
   top-level sections, and the children of a section without `_index.md`
@@ -240,12 +246,14 @@ history since 0.18.1][].
 [#2984]: https://github.com/docsy/docsy/pull/2984
 [#2986]: https://github.com/docsy/docsy/pull/2986
 [#2987]: https://github.com/docsy/docsy/pull/2987
+[#2989]: https://github.com/docsy/docsy/pull/2989
 [#2997]: https://github.com/docsy/docsy/pull/2997
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [bootstrap-5.3.9]: https://github.com/twbs/bootstrap/releases/tag/v5.3.9
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
 [hugo-0.173.0]: https://github.com/gohugoio/hugo/releases/tag/v0.173.0
+[ug-breadcrumbs]: /docs/content/navigation/#breadcrumb-navigation
 [ug-code-styles]: /docs/content/lookandfeel/#lightdark-code-styles
 [ug-docs-homed]: /docs/content/adding-content/#docs-homed-site
 [ug-hide-sidebar-entries]: /docs/content/navigation/#hide-sidebar-entries

@@ -117,6 +117,12 @@ for (const mode of ['full', 'shared']) {
     }
   });
 
+  test(`${mode} mode: the home page has no breadcrumb`, () => {
+    const nav = /<nav aria-label="breadcrumb"/;
+    assert.match(page('/get-started/'), nav, '/get-started/ has a breadcrumb');
+    assert.doesNotMatch(page('/'), nav, '/ has no breadcrumb');
+  });
+
   test(`${mode} mode: pages have their title and content`, () => {
     for (const [url, title, headingId] of [
       ['/', 'Welcome to Docsy', 'what-is-docsy'],
