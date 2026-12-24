@@ -112,6 +112,13 @@ alias.
 
 - Download the standard archive: the same name without `extended_`.
 
+**Applies if** your project installs Hugo through the `hugo-extended` npm
+package. The package trails Hugo's releases, so it may not offer Hugo
+{{% param hugoSupportedVers %}}.
+
+- Check that it does, with `npm view hugo-extended versions`. If not, [install
+  Hugo][install-hugo] another way.
+
 {{% _param BREAKING %}} **Applies if** a template of yours compiles Sass with
 `transpiler: libsass`. The `css.Sass` call fails.
 
@@ -575,6 +582,7 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-supported-version]: <https://github.com/gohugoio/hugo/releases/tag/v{{% param hugoSupportedVers %}}>
 [hugo-translations]: https://gohugo.io/content-management/content-dimensions/#translations
 [hugo-use-embedded]: https://gohugo.io/configuration/markup/#renderhookslinkuseembedded
+[install-hugo]: /docs/get-started/docsy-as-module/installation-prerequisites/#install-hugo
 [install-dart-sass]: /docs/get-started/docsy-as-module/installation-prerequisites/#install-dart-sass
 [ug-links]: /docs/content/adding-content/#links
 [ug-navbar-icons]: /docs/content/navigation/#adding-icons-to-the-navbar
