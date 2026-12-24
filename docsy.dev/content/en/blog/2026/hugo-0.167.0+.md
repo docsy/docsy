@@ -331,8 +331,9 @@ own templates, overrides of Docsy's included:
   the sitemap index, and `robots.txt` by output format, so a catch-all `all.txt`
   or `all.xml` no longer renders them.
 - **`errorf` and `erroridf`**: since Hugo [0.173.0][hugo-0.173.0], the first
-  call ends its template, where the template ran on and the build failed at its
-  end. An `erroridf` whose ID is in `ignoreLogs` still continues.
+  call ends its template and the templates calling it, where they ran on and the
+  build failed at its end. An `erroridf` whose ID is in `ignoreLogs` still
+  continues.
 - **Times**: since Hugo [0.170.0][hugo-0.170.0], times keep their named zone and
   compare by instant.
 - **`emojify` and `plainify`**: since Hugo [0.169.0][hugo-0.169.0], both return
@@ -357,7 +358,7 @@ catch-all no longer renders those files.
 
 {{% _param BREAKING %}} **Applies if** a template of yours reports several
 problems in one build with `errorf` or `erroridf`, or a test expects more than
-one error from a build. Each template reports its first problem only.
+one error from a build. Each page reports its first problem only.
 
 - Call `warnf` for the problems to collect.
 
