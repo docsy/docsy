@@ -32,7 +32,6 @@ the [milestones][].
   [**Breaking changes**](#breaking-change) and link the release post for
   migration steps. Fixes to features introduced in the same release belong in
   the description of the feature as shipped, not separate fix entries.
-- Use at most one colon in a sentence, counting the one after an entry's label.
 - Use past tense when describing releases.
 - Generally, start each change entry with a verb (in the past tense). For
   example: Added, Changed, Deprecated, Fixed.
