@@ -593,6 +593,10 @@ this single-element list is hidden by default. Target these classes and the
 attribute to restyle it. In taxonomy results pages, breadcrumbs render without
 ARIA attributes: no current-item styling applies in that summary context.
 
+Items are separated by a chevron. To use another divider, set Bootstrap's
+`$breadcrumb-divider` variable, and `$breadcrumb-divider-flipped` for
+right-to-left languages, in your [project variables file][style override].
+
 [semantic classes]: /docs/content/lookandfeel/#semantic-classes
 
 ## Heading self links

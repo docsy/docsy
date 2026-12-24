@@ -187,6 +187,8 @@ history since 0.18.1][].
 
 **Other changes**:
 
+- Changed the divider of [breadcrumbs][ug-breadcrumbs] from a slash to a
+  chevron.
 - Changed the [section index][ug-section-index] to list a page's direct
   children, including `build.list: local` and `type: search` pages, a home's
   top-level sections, and the children of a section without `_index.md`

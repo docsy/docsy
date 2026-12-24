@@ -47,3 +47,8 @@ $td-block-space-bottom-base: 4 * $spacer !default;
 $td-navbar-bg-color: rgba(var(--bs-body-bg-rgb), var(--bs-bg-opacity)) !default;
 $td-navbar-min-height: 4rem !default;
 $td-navbar__main-min-height-mobile: 2.5rem !default;
+
+// Breadcrumb
+
+$breadcrumb-divider: '›' !default;
+$breadcrumb-divider-flipped: '‹' !default;
