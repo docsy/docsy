@@ -378,7 +378,7 @@ catch-all no longer renders those files.
 
 {{% _param BREAKING %}} **Applies if** a template of yours reports several
 problems in one build with `errorf` or `erroridf`, or a test expects more than
-one error from a build. The build reports the first problem only.
+one error from a build. Each template reports its first problem only.
 
 - Call `warnf` for the problems to collect.
 
