@@ -517,8 +517,8 @@ project:
   }
   ```
 
-- To hide the breadcrumb nav from top-level pages like `/docs/`, which only
-  contains breadcrumbs for the home-page link and the current page:
+- To hide the breadcrumb nav from top-level pages like `/docs/`, where it
+  contains only breadcrumbs for the home-page link and the current page:
 
   ```scss
   .td-breadcrumbs--for-top-level-page {
@@ -535,7 +535,8 @@ project:
   }
   ```
 
-- To separate items with a slash, or another divider, in place of the chevron:
+- To separate breadcrumbs with a slash, or another divider, in place of the
+  chevron:
 
   ```scss
   .td-breadcrumbs {
