@@ -200,7 +200,7 @@ history since 0.18.1][].
   0.173.0: in a code block with table line numbers, the highlight on a line's
   number now fills the line's height ([#2984][]).
 - Upgraded Bootstrap to [5.3.9][bootstrap-5.3.9] (was 5.3.8), a patch release of
-  CSS and JavaScript fixes.
+  CSS and JavaScript fixes ([#2997][]).
 - Upgraded the project's Hugo build to [0.173.0][hugo-0.173.0] ([#2980][],
   [#2984][]).
 
@@ -241,6 +241,7 @@ history since 0.18.1][].
 [#2984]: https://github.com/docsy/docsy/pull/2984
 [#2986]: https://github.com/docsy/docsy/pull/2986
 [#2987]: https://github.com/docsy/docsy/pull/2987
+[#2997]: https://github.com/docsy/docsy/pull/2997
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [bootstrap-5.3.9]: https://github.com/twbs/bootstrap/releases/tag/v5.3.9
 [git history since 0.18.1]:
