@@ -24,7 +24,7 @@
     {{ if $isActive -}}
       {{ .p1.LinkTitle -}}
     {{ else if .p1.IsHome -}}
-      <a href="{{ .p1.RelPermalink }}" title="{{ .p1.LinkTitle }}"><i class="fa-solid fa-house"></i></a>
+      <a href="{{ .p1.RelPermalink }}" title="{{ .p1.LinkTitle }}"></a>
     {{- else -}}
       <a href="{{ .p1.RelPermalink }}">{{ .p1.LinkTitle }}</a>
     {{- end -}}

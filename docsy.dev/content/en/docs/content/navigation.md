@@ -530,10 +530,13 @@ project:
   icon's Unicode value:
 
   ```scss
-  .td-breadcrumbs__item--home .fa-house {
-    --fa: '\f0ac'; // fa-globe
+  .td-breadcrumbs__item--home a::before {
+    content: '\f0ac' / ''; // fa-globe
   }
   ```
+
+  Keep the trailing `/ ''`: it gives the icon empty alternative text, so that
+  screen readers name the link by the home page's title.
 
 - To separate breadcrumbs with a slash, or another divider, in place of the
   chevron:
