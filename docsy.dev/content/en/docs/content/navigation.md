@@ -494,15 +494,15 @@ details, see [ScrollSpy][].
 
 ## Breadcrumb navigation
 
-[Breadcrumb navigation][] appears at the top of each page by default. It starts
-with a link to the home page, shown as a house icon. To change it, add a [style
-override][] to your project:
+[Breadcrumb navigation][] appears at the top of each page by default, other than
+the home page. It starts with a link to the home page, shown as a house icon. To
+change it, add a [style override][] to your project:
 
 - To hide the breadcrumb of top-level pages such as `/docs/`, which holds only
   the home-page link and the page itself:
 
   ```scss
-  .td-breadcrumbs--home-and-next {
+  .td-breadcrumbs--for-top-level-page {
     display: none;
   }
   ```
@@ -523,6 +523,9 @@ override][] to your project:
     }
   }
   ```
+
+  A top-level page's breadcrumb is then a single item, which the previous rule
+  hides.
 
 - To separate items with a slash, or another divider, in place of the chevron:
 
@@ -603,13 +606,10 @@ cascade:
 The breadcrumb markup carries Docsy [semantic classes][]: `td-breadcrumbs` on
 the `<nav>`, containing a `td-breadcrumbs__list` of `td-breadcrumbs__item`
 entries, with `aria-current="page"` marking the current page's item, and
-`td-breadcrumbs__item--home` the home page's. The `<nav>` also carries
-`td-breadcrumbs--home-and-next` on a top-level page, and
-`td-breadcrumbs--single` on a home page that has a breadcrumb, such as that of a
-[docs-homed site][]: this single-element list is hidden by default. Target these
-classes and the attribute to restyle it. In taxonomy results pages, breadcrumbs
-render without ARIA attributes: no current-item styling applies in that summary
-context.
+`td-breadcrumbs__item--home` the home page's. On a top-level page, the `<nav>`
+also carries `td-breadcrumbs--for-top-level-page`. Target these classes and the
+attribute to restyle it. In taxonomy results pages, breadcrumbs render without
+ARIA attributes: no current-item styling applies in that summary context.
 
 [semantic classes]: /docs/content/lookandfeel/#semantic-classes
 

@@ -1,15 +1,15 @@
-{{ $modifier := "" -}}
-{{ if .IsHome -}}
-  {{ $modifier = "td-breadcrumbs--single" -}}
-{{ else if or (not .Parent) .Parent.IsHome -}}
-  {{ $modifier = "td-breadcrumbs--home-and-next" -}}
+{{ if not .IsHome -}}
+{{ $isTopLevel := false -}}
+{{ with .Parent -}}
+  {{ $isTopLevel = .IsHome -}}
 {{ end -}}
 <nav aria-label="breadcrumb" class="td-breadcrumbs
-    {{- with $modifier }} {{ . }} {{- end }}">
+    {{- if $isTopLevel }} td-breadcrumbs--for-top-level-page {{- end }}">
   <ol class="td-breadcrumbs__list">
     {{- template "breadcrumbnav" (dict "p1" . "p2" .) }}
   </ol>
 </nav>
+{{- end }}
 
 {{- define "breadcrumbnav" -}}
   {{ if .p1.Parent -}}

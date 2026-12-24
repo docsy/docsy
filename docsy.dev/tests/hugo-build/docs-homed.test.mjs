@@ -121,16 +121,16 @@ for (const mode of ['full', 'shared']) {
     const breadcrumb = (url) =>
       page(url).match(/<nav aria-label="breadcrumb"[\s\S]*?<\/nav>/)[0];
     for (const home of ['/', '/fr/']) {
-      assert.match(
-        breadcrumb(home),
-        /class="td-breadcrumbs td-breadcrumbs--single"/,
-        `breadcrumb of ${home} is a single crumb`,
+      assert.doesNotMatch(
+        page(home),
+        /<nav aria-label="breadcrumb"/,
+        `${home} has no breadcrumb`,
       );
       const topLevel = breadcrumb(`${home}get-started/`);
       assert.match(
         topLevel,
-        /class="td-breadcrumbs td-breadcrumbs--home-and-next"/,
-        `breadcrumb of ${home}get-started/ is the home crumb and the page`,
+        /class="td-breadcrumbs td-breadcrumbs--for-top-level-page"/,
+        `breadcrumb of ${home}get-started/ is marked as a top-level page's`,
       );
       assert.match(
         topLevel,

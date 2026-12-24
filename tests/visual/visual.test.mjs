@@ -52,7 +52,7 @@ const regions = [
     selector: 'nav[aria-label="breadcrumb"]',
   },
   { name: 'page', path: 'docs/getting-started/install/' },
-  { name: 'page-home-and-next', path: 'docs/' },
+  { name: 'page-top-level', path: 'docs/' },
   // Term page: _taxonomy.scss couples article-teaser styling to breadcrumb
   // classes; only a term shot can see that mapping regress.
   { name: 'page-term', path: 'tags/setup/' },

@@ -177,8 +177,8 @@ history since 0.18.1][].
   unless the page sets `hide_summary: false`. This is a step towards Hugo's
   `build.list`, which sets a page's membership of lists ([#2971][]).
 - **[Breadcrumbs][ug-breadcrumbs]**: changed them to start with a link to the
-  home page, shown as a house icon, and to show on top-level pages, whose
-  `<nav>` now carries `td-breadcrumbs--home-and-next`, not
+  home page, shown as a house icon, and to show on top-level pages, where a new
+  class, `td-breadcrumbs--for-top-level-page`, replaces
   `td-breadcrumbs--single`. Each can be hidden with CSS ([#2989][]).
 
 **New**:

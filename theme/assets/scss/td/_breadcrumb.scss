@@ -5,10 +5,6 @@
     display: none;
   }
 
-  &--single {
-    display: none;
-  }
-
   &__list {
     @extend .breadcrumb;
   }
