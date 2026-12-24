@@ -16,7 +16,7 @@ description:
 
 ## Problem
 
-As of Bootstrap 5.3.9 (the version used by Docsy 0.19.0), [ScrollSpy][] fails if
+As of Bootstrap 5.3.8 (the version used by Docsy 0.13.0), [ScrollSpy][] fails if
 a page contains a heading ID that is not also a valid CSS `#` selector. This can
 happen, for example, if a heading ID starts with a digit. For technical details
 about this bug, see [#2329][].
