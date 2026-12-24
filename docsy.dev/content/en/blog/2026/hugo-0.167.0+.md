@@ -1,10 +1,10 @@
 ---
-title: Hugo 0.167.0-0.173.0 upgrade guide
+title: Hugo 0.167.0-0.173.1 upgrade guide
 linkTitle: Hugo 0.167+
 date: 2026-12-25
 draft: true
 description: >-
-  Four security fixes, no more extended edition, render hooks on by default, and
+  Security fixes, no more extended edition, render hooks on by default, and
   deprecated names that now fail the build: find the Hugo changes that apply to
   your site, each with its fix.
 author: >-
@@ -14,7 +14,7 @@ body_class: release-highlights
 tags: [hugo, upgrade]
 params:
   docsyReleaseVers: 0.19.0
-  hugoSupportedVers: 0.173.0
+  hugoSupportedVers: 0.173.1
 ---
 
 This post is a companion to the [Docsy 0.19 release post][0.19], whose [upgrade
@@ -28,7 +28,7 @@ section][0.19-upgrade] names the supported Hugo version.
 - Review {{% _param BADGE BREAKING warning %}} changes:
   <a id="breaking-changes"></a>
   - {{% _param BREAKING %}} [Security fixes](#security-fixes): templates lose
-    access to Hugo's internal types
+    access to Hugo's internal types, and themes can't set `security`
   - {{% _param BREAKING %}}
     [Extended edition and LibSass removed](#extended-edition)
   - {{% _param BREAKING %}}
@@ -44,7 +44,7 @@ section][0.19-upgrade] names the supported Hugo version.
     aliases
   - {{% _param BREAKING %}} [Template and function changes](#templates)
   - {{% _param BREAKING %}}
-    [Flags, environment variables, and `baseURL`](#build)
+    [Flags, environment variables, `baseURL`, and segments](#build)
 - Review **deprecations**:
   [configuration keys, reserved front-matter fields, and translation keys](#deprecations)
 - Optionally skim: [Output changes](#output)
@@ -53,26 +53,33 @@ section][0.19-upgrade] names the supported Hugo version.
 - {{% _param FAS rocket primary %}} Jump to
   [Upgrade to Hugo {{% param hugoSupportedVers %}}](#upgrade) once you're ready.
 
-## {{% _param BREAKING %}} Security fixes (0.173.0) {#security-fixes}
+## {{% _param BREAKING %}} Security fixes (0.173.0-0.173.1) {#security-fixes}
 
 Hugo [0.173.0][hugo-0.173.0] fixes four security advisories, two of them rated
-High. They matter most to a site that builds with themes or modules it doesn't
-control, or that renders untrusted Markdown:
+High. Go straight to [0.173.1][hugo-0.173.1], which completes two of the fixes
+and restricts what a theme can configure. The fixes matter most to a site that
+builds with themes or modules it doesn't control, or that renders untrusted
+Markdown:
 
 - **Internal types** (High): several template values exposed Hugo's internal
   objects and, through them, the host file system to a third-party theme or
   module. Template execution now refuses field and method access on internal,
-  file system, exec, and template types, in translation strings too. Docsy's own
-  templates reach none of them.
+  file system, exec, template, and reflection types, in translation strings too.
+  Docsy's own templates reach none of them.
 - **Git metadata** (High): with `enableGitInfo` on, as docsy-example has it, a
   malicious module or module proxy could write arbitrary files. Docsy, taken as
   a Hugo module, requires no other module.
 - **`hugo mod get ./...`** (Medium): the command loaded the configuration of
   each nested directory, which could set `module.auth`, run by Go as `GOAUTH`,
-  or the module proxy.
+  the module proxy, or the location of Go's module cache.
 - **Dangerous URLs** (Medium): where `markup.goldmark.renderer.unsafe` is
   `false`, a `javascript:` URL could be assembled across text and shortcodes.
   The check now covers the whole attribute value.
+- **Theme configuration** (no advisory): a theme or module could add a language
+  to a site that configures none, and with it a `security` policy of its own.
+  Hugo now ignores `security` and `newContentEditor` in the configuration of
+  themes and modules, and accepts the two keys only at the root of yours.
+  Docsy's theme configuration sets neither key and no language.
 
 ### Actions {#security-fixes-actions}
 
@@ -81,6 +88,17 @@ reaches an undocumented field or method of a Hugo object. The build stops with
 `access to internal type`.
 
 - Call the documented method instead.
+
+{{% _param BREAKING %}} **Applies if** your site configuration sets `security`
+or `newContentEditor` under a language. The build fails and names the key.
+
+- Move the key to the root of your configuration.
+
+{{% _param BREAKING %}} **Applies if** your site takes `security` settings from
+a theme or module through `_merge`, or publishes a language that only a theme
+defines. Hugo drops them without a warning.
+
+- Set them in your project's configuration.
 
 **Applies if** you run `hugo mod get ./...` over a tree that holds third-party
 themes.
@@ -406,12 +424,16 @@ The hook now renders the tables there.
 
 - Check the tables in those files.
 
-## {{% _param BREAKING %}} Flags, environment variables, and `baseURL` (0.167.0, 0.170.0) {#build}
+## {{% _param BREAKING %}} Flags, environment variables, `baseURL`, and segments (0.167.0-0.173.1) {#build}
 
 Hugo [0.170.0][hugo-0.170.0] gives a command-line flag
 [precedence][hugo-precedence] over the matching `HUGO_*` environment variable,
 where the variable won. Hugo [0.167.0][hugo-0.167.0] sets the default `baseURL`
 to `https://example.org/`, where it was empty.
+
+Hugo [0.173.1][hugo-0.173.1] applies every filter of a [segment][hugo-segments].
+Earlier releases could ignore the filters that follow one with several
+conditions or a negated pattern.
 
 ### Actions {#build-actions}
 
@@ -426,6 +448,12 @@ fixture or a smoke build might. Its URLs start with `https://example.org/`,
 where the empty default gave relative ones.
 
 - Set `baseURL` explicitly.
+
+{{% _param BREAKING %}} **Applies if** a build passes `--renderSegments`, and
+the segment lists a filter after one with several conditions or a negated
+pattern. The set of pages that it renders can change.
+
+- Check which pages the segment renders.
 
 ## Deprecations (0.167.0-0.173.0) {#deprecations}
 
@@ -567,11 +595,13 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-0.172.0]: https://github.com/gohugoio/hugo/releases/tag/v0.172.0
 [hugo-0.172.4]: https://github.com/gohugoio/hugo/releases/tag/v0.172.4
 [hugo-0.173.0]: https://github.com/gohugoio/hugo/releases/tag/v0.173.0
+[hugo-0.173.1]: https://github.com/gohugoio/hugo/releases/tag/v0.173.1
 [hugo-deprecation]: https://gohugo.io/troubleshooting/deprecation/
 [hugo-fm-fields]: https://gohugo.io/content-management/front-matter/#fields
 [hugo-imaging-meta]: https://gohugo.io/configuration/imaging/#meta
 [hugo-precedence]: https://gohugo.io/configuration/introduction/#order-of-precedence
 [hugo-security]: https://gohugo.io/configuration/security/
+[hugo-segments]: https://gohugo.io/configuration/segments/
 [hugo-supported-version]: <https://github.com/gohugoio/hugo/releases/tag/v{{% param hugoSupportedVers %}}>
 [hugo-translations]: https://gohugo.io/content-management/content-dimensions/#translations
 [hugo-use-embedded]: https://gohugo.io/configuration/markup/#renderhookslinkuseembedded
