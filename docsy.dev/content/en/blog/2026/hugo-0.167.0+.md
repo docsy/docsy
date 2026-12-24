@@ -25,44 +25,51 @@ section][0.19-upgrade] names the supported Hugo version.
 - **This guide is for you if** you're:
   - [Upgrading to Docsy 0.19][0.19-upgrade] from Hugo 0.166.x or older
   - Upgrading only Hugo, past 0.166.x
-- Review {{% _param BADGE BREAKING warning %}} changes:
+- Review the changes, above all the {{% _param BADGE BREAKING warning %}} ones:
   <a id="breaking-changes"></a>
-  - {{% _param BREAKING %}} [Security fixes](#security-fixes): templates lose
-    access to Hugo's internal types, and themes can't set `security`
-  - {{% _param BREAKING %}}
-    [Extended edition and LibSass removed](#extended-edition)
-  - {{% _param BREAKING %}}
-    [Link and image render hooks on by default](#render-hooks)
-  - {{% _param BREAKING %}}
-    [Deprecated names that now fail the build](#language-keys): language keys,
-    `.Site.Data`, mount options
-  - {{% _param BREAKING %}} [Security hardening](#security-hardening): linked
-    packages, Sass and JavaScript imports, shortcode output, themes
-  - {{% _param BREAKING %}} [Menu `pre` and `post` escaped](#menu-icons): navbar
-    icons set in front matter
-  - {{% _param BREAKING %}} [URL changes](#urls): section `slug`, `#` in paths,
-    aliases
-  - {{% _param BREAKING %}} [Template and function changes](#templates)
-  - {{% _param BREAKING %}}
-    [Flags, environment variables, `baseURL`, and segments](#build)
-- Review **deprecations**:
-  [configuration keys, reserved front-matter fields, and translation keys](#deprecations)
-- Optionally skim:
-  - [Output changes](#output)
-  - {{% _param NEW %}} [New features worth adopting](#new-features): a faster
-    minifier, built-in search, translated section URLs, and more
+  - [Security](#security-group):
+    - {{% _param BREAKING %}} [Security fixes](#security-fixes): templates lose
+      access to Hugo's internal types, and themes can't set `security`
+    - {{% _param BREAKING %}} [Security hardening](#security-hardening): linked
+      packages, Sass and JavaScript imports, shortcode output, themes
+  - [Build](#build-group):
+    - {{% _param BREAKING %}}
+      [Extended edition and LibSass removed](#extended-edition)
+    - {{% _param BREAKING %}}
+      [Flags, environment variables, base URL, and segments](#build)
+  - [Deprecations](#deprecations-group):
+    - {{% _param BREAKING %}}
+      [Deprecated names that now fail the build](#language-keys): language keys,
+      `.Site.Data`, mount options
+    - [Deprecated names that still work](#deprecations): configuration keys,
+      reserved front-matter fields, translation keys
+  - [Output](#output-group):
+    - {{% _param BREAKING %}}
+      [Link and image render hooks on by default](#render-hooks)
+    - {{% _param BREAKING %}} [URL changes](#urls): section `slug`, `#` in
+      paths, aliases
+    - {{% _param BREAKING %}} [HTML in menu entries escaped](#menu-icons):
+      navbar icons set in front matter
+    - {{% _param BREAKING %}} [Template and function changes](#templates)
+    - [Syntax highlighting and summaries](#output)
+- Optionally skim the {{% _param NEW %}} [New features](#new-features): a faster
+  minifier, built-in search, translated section URLs, and more
 - Where a step sets a [`security`][hugo-security] list, write the whole list:
   Hugo replaces a configured list rather than merging it with the default.
 - {{% _param FAS rocket primary %}} Jump to
   [Upgrade to Hugo {{% param hugoSupportedVers %}}](#upgrade) once you're ready.
 
-## {{% _param BREAKING %}} Security fixes (0.173.0-0.173.1) {#security-fixes}
+## Security {#security-group}
+
+These changes close security gaps and tighten what a build can read and write.
+They matter most to a site that builds with themes or modules it doesn't
+control, or that renders untrusted Markdown.
+
+### {{% _param BREAKING %}} Security fixes (0.173.0-0.173.1) {#security-fixes}
 
 Hugo [0.173.0][hugo-0.173.0] fixes four security advisories, two of them rated
 High. Go straight to [0.173.1][hugo-0.173.1], which completes two of the fixes
-and restricts what a theme can configure. The fixes matter most to a site that
-builds with themes or modules it doesn't control, or that renders untrusted
-Markdown:
+and restricts what a theme can configure:
 
 - **Internal types** (High): several template values exposed Hugo's internal
   objects and, through them, the host file system to a third-party theme or
@@ -84,7 +91,7 @@ Markdown:
   themes and modules, and accepts the two keys only at the root of yours.
   Docsy's theme configuration sets neither key and no language.
 
-### Actions {#security-fixes-actions}
+#### Actions {#security-fixes-actions}
 
 {{% _param BREAKING %}} **Applies if** a template or translation string of yours
 reaches an undocumented field or method of a Hugo object. The build stops with
@@ -108,122 +115,7 @@ themes.
 
 - Upgrade Hugo before you run it again.
 
-## {{% _param BREAKING %}} Extended edition and LibSass removed (0.170.0) {#extended-edition}
-
-Hugo [0.170.0][hugo-0.170.0] ends the extended edition: one binary has every
-feature of the former extended edition except LibSass. Dart Sass, which Docsy's
-styles already compile with, is the default and only Sass transpiler. For what
-Docsy itself requires of Hugo, see the [Docsy 0.19 release post][0.19].
-
-Three traces of the edition remain:
-
-- **Release archives**: the `hugo_extended_*` name survives only as an alias,
-  for the `linux-amd64` (`.tar.gz` and `.deb`), `Linux-64bit`, `linux-arm64`,
-  and `windows-amd64` archives. No macOS archive has one, and the
-  `extended_withdeploy` builds are gone.
-- **`module.hugoVersion.extended`**: the setting has no effect.
-- **`hugo.IsExtended`**: the function always returns `true` and logs a
-  deprecation notice. On 0.170.x it returns `false`.
-
-### Actions {#extended-edition-actions}
-
-{{% _param BREAKING %}} **Applies if** your CI or install script downloads a
-`hugo_extended_*` release archive. The download fails where the archive has no
-alias.
-
-- Download the standard archive: the same name without `extended_`.
-
-{{% _param BREAKING %}} **Applies if** a template of yours compiles Sass with
-`transpiler: libsass`. The `css.Sass` call fails.
-
-- Remove the option. For the compiler that Docsy sites already need, see
-  [Install Dart Sass][install-dart-sass].
-
-{{% _param CLEANUP %}} **Applies if** your site configuration sets
-`module.hugoVersion.extended`, as Docsy's configuration samples did.
-
-- Remove the setting.
-
-{{% _param CLEANUP %}} **Applies if** a template of yours branches on
-`hugo.IsExtended`. The call logs a deprecation notice.
-
-- Remove the branch.
-
-## {{% _param BREAKING %}} Link and image render hooks on by default (0.171.0) {#render-hooks}
-
-Hugo [0.171.0][hugo-0.171.0] turns on its embedded link and image render hooks,
-each for every project that has no hook of that kind. They were on only for
-multilingual single-host projects that leave `duplicateResourceFiles` off. The
-hooks resolve a Markdown destination to a page or resource of your site, so on a
-site new to them, `href` and `src` values change:
-
-- A link to a page takes that page's permalink.
-- A relative link resolves from the page's file, not from its URL: on the page
-  `/docs/folder/page/`, `[up](../)` leads to `/docs/`, where the browser read it
-  as `/docs/folder/`.
-- A same-page fragment, such as `#options`, gains its page's path. In a
-  section's print view, it leads back to that page.
-- An image `src` relative to its page becomes root-relative.
-
-A link checker doesn't catch a relative link that now leads to another page that
-exists.
-
-Docsy takes Hugo's default: the theme has no link or image hook and sets no
-`useEmbedded` value. For how Hugo resolves links, see [Links][ug-links] in the
-user guide.
-
-### Actions {#render-hooks-actions}
-
-{{% _param BREAKING %}} **Applies if** your project lacks a link or an image
-render hook of its own, and your site configuration has no `languages` key,
-gives each language its own `baseURL`, or sets `duplicateResourceFiles`.
-Destinations change without a warning.
-
-- Build your site twice, with and without [`useEmbedded`][hugo-use-embedded] set
-  to `never` under both `markup.goldmark.renderHooks.link` and
-  `markup.goldmark.renderHooks.image`, and compare the `href` and `src` values
-  of the two outputs.
-- Rewrite each link that moved to the wrong page as a path relative to the
-  page's file.
-- Or keep plain rendering, by keeping the two settings.
-
-## {{% _param BREAKING %}} Deprecated names that now fail the build (0.168.0-0.173.0) {#language-keys}
-
-Hugo turns a deprecated name into a build error with age, on its [deprecation
-timeline][hugo-deprecation]. Within this guide's range, the names that Hugo
-0.153.0 through 0.158.0 deprecated cross that line:
-
-| Fails the build                                                         | From Hugo               | Replacement                                                                                      |
-| ----------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------ |
-| `languageCode`, and per language `languageName` and `languageDirection` | [0.173.0][hugo-0.173.0] | `locale`, `label`, `direction`                                                                   |
-| The language methods, such as `.Site.LanguageCode`                      | 0.173.0                 | As the Hugo 0.158+ guide's [Language API actions](hugo-0.158.0+/#language-api-actions) list them |
-| `.Site.Data`                                                            | [0.171.0][hugo-0.171.0] | `hugo.Data`                                                                                      |
-| `.Site.Sites`, `.Page.Sites`, `.Site.Languages`                         | 0.171.0                 | `hugo.Sites`                                                                                     |
-| `.Site.AllPages`, `.Site.BuildDrafts`                                   | 0.171.0                 | None: the error links Hugo's note                                                                |
-| `cascade._target`                                                       | 0.171.0                 | `cascade.target`                                                                                 |
-| An image's `.Exif` method                                               | [0.170.0][hugo-0.170.0] | `.Meta`                                                                                          |
-| A mount's `includeFiles` and `excludeFiles`                             | [0.168.0][hugo-0.168.0] | `files`                                                                                          |
-| A mount's `lang`                                                        | 0.168.0                 | `sites.matrix`                                                                                   |
-| A segment's `lang`                                                      | 0.168.0                 | `sites`                                                                                          |
-
-Where the 0.158+ guide's table offers `.Sites`, call `hugo.Sites`. Docsy 0.19's
-own templates and configuration use none of these names.
-
-### Actions {#language-keys-actions}
-
-{{% _param BREAKING %}} **Applies if** your site configuration or front matter
-sets a key in the table above, such as `languageCode`, `cascade._target`, or a
-mount's `excludeFiles`. The build fails and names the key.
-
-- Rename or replace each key as the table gives.
-
-{{% _param BREAKING %}} **Applies if** a template of yours calls a method in the
-table above, such as `.Site.Data` or `.Site.LanguageCode`. The build fails and
-names the method.
-
-- Replace each call as the table gives.
-
-## {{% _param BREAKING %}} Security hardening (0.167.0-0.171.2) {#security-hardening}
+### {{% _param BREAKING %}} Security hardening (0.167.0-0.171.2) {#security-hardening}
 
 Hugo [0.167.0][hugo-0.167.0] through [0.171.2][hugo-0.171.2] harden the build
 further: they confine what a build reads, vendored modules included, and where
@@ -253,7 +145,7 @@ Some of these changes can ask something of a site:
   `resources` entry, and 0.168.0 ignores a theme's `module.replacements`. Docsy
   has none of these.
 
-### Actions {#security-hardening-actions}
+#### Actions {#security-hardening-actions}
 
 {{% _param BREAKING %}} **Applies if** a package that your site mounts from
 `node_modules` is a link that leaves your project. Docsy mounts Bootstrap and
@@ -289,145 +181,53 @@ symlinked configuration file or `resources` entry. Hugo skips the link.
 
 - Move the replacements to your project's configuration.
 
-## {{% _param BREAKING %}} Menu `pre` and `post` escaped (0.169.0) {#menu-icons}
+## Build {#build-group}
 
-Hugo [0.169.0][hugo-0.169.0] escapes the `pre` and `post` values of a menu entry
-that a page's front matter defines: front matter is content, which Hugo doesn't
-trust with raw HTML by default. Entries defined in the site configuration render
-as before. Docsy's navbar renders both values, and the user guide showed the
-front-matter form for navbar icons through Docsy 0.18.
+These changes affect how you install Hugo, and what its flags, environment
+variables, and defaults do.
 
-### Actions {#menu-icons-actions}
+### {{% _param BREAKING %}} Extended edition and LibSass removed (0.170.0) {#extended-edition}
 
-{{% _param BREAKING %}} **Applies if** a page's front matter gives a menu entry
-markup in `pre` or `post`, such as the icon `<i class='fa-solid fa-book'></i>`.
-The navbar shows the markup as text, and the build logs
-`warning-menu-pre-post-html-escaped`.
+Hugo [0.170.0][hugo-0.170.0] ends the extended edition: one binary has every
+feature of the former extended edition except LibSass. Dart Sass, which Docsy's
+styles already compile with, is the default and only Sass transpiler. For what
+Docsy itself requires of Hugo, see the [Docsy 0.19 release post][0.19].
 
-- Define the entry in your site configuration instead, as [Adding icons to the
-  navbar][ug-navbar-icons] describes.
-- Or set `security.allowContent` to the whole list without its `text/html`
-  denial, which also admits HTML content files.
+Three traces of the edition remain:
 
-## {{% _param BREAKING %}} URL changes (0.167.0-0.172.4) {#urls}
+- **Release archives**: the `hugo_extended_*` name survives only as an alias,
+  for the `linux-amd64` (`.tar.gz` and `.deb`), `Linux-64bit`, `linux-arm64`,
+  and `windows-amd64` archives. No macOS archive has one, and the
+  `extended_withdeploy` builds are gone.
+- **`module.hugoVersion.extended`**: the setting has no effect.
+- **`hugo.IsExtended`**: the function always returns `true` and logs a
+  deprecation notice. On 0.170.x it returns `false`.
 
-Three changes move published URLs or the redirects to them, and a fourth reports
-an alias that collides with a page:
+#### Actions {#extended-edition-actions}
 
-- **Section `slug`**: Hugo [0.167.0][hugo-0.167.0] honors `slug` on section,
-  taxonomy, and term pages, where it was ignored, and their descendants inherit
-  it. `content/help/_index.es.md` with `slug: ayuda` gives `/es/ayuda/` and
-  `/es/ayuda/avanzado/`.
-- **`#` in paths**: Hugo [0.171.0][hugo-0.171.0] drops a `#` from the published
-  path; earlier releases kept it and wrote `%23` in links. Two paths that differ
-  only by the `#`, such as the tags `C` and `C#`, now collide: one page
-  overwrites the other, and only `--printPathWarnings` reports it.
-- **Aliases under a path**: since Hugo [0.172.4][hugo-0.172.4], `.Aliases`
-  includes the `baseURL` path, as `RelPermalink` does.
-- **Alias collisions**: under `--printPathWarnings`, Hugo 0.171.0 warns of an
-  alias that equals another page's URL, where it wrote the redirect and the page
-  to one path without a word.
+{{% _param BREAKING %}} **Applies if** your CI or install script downloads a
+`hugo_extended_*` release archive. The download fails where the archive has no
+alias.
 
-### Actions {#urls-actions}
+- Download the standard archive: the same name without `extended_`.
 
-{{% _param BREAKING %}} **Applies if** an `_index.md` sets `slug`. The URLs of
-that page and its descendants move without a redirect.
+{{% _param BREAKING %}} **Applies if** a template of yours compiles Sass with
+`transpiler: libsass`. The `css.Sass` call fails.
 
-- Remove the `slug`, or keep it and add `aliases` for the old URLs.
+- Remove the option. For the compiler that Docsy sites already need, see
+  [Install Dart Sass][install-dart-sass].
 
-{{% _param BREAKING %}} **Applies if** a file or folder name, a slug, a taxonomy
-term, or a title that your `permalinks` use holds a `#`, as in `C#`. The URL of
-that page changes.
+{{% _param CLEANUP %}} **Applies if** your site configuration sets
+`module.hugoVersion.extended`, as Docsy's configuration samples did.
 
-- Update the links to it.
-- Rename one of two names that differ only by the `#`, and check the build with
-  `--printPathWarnings`.
+- Remove the setting.
 
-{{% _param BREAKING %}} **Applies if** your site is served under a path, as with
-a `baseURL` of `https://example.com/docs/`, and a template builds redirect rules
-from `.Aliases`, as docsy-example's `home.redirects` does. Each alias now
-carries the path.
+{{% _param CLEANUP %}} **Applies if** a template of yours branches on
+`hugo.IsExtended`. The call logs a deprecation notice.
 
-- Remove any workaround that added the path, and check the generated rules.
+- Remove the branch.
 
-{{% _param CLEANUP %}} **Applies if** your build passes `--printPathWarnings`
-and an alias equals another page's URL. The warning fails the update guide's
-[no-warnings check][check].
-
-- Fix the alias.
-
-## {{% _param BREAKING %}} Template and function changes (0.167.0-0.173.0) {#templates}
-
-Docsy's own templates need none of the actions. These changes reach a project's
-own templates, overrides of Docsy's included:
-
-- **Template lookup**: since Hugo [0.171.0][hugo-0.171.0], a template with no
-  output format in its name, such as `list.xml`, serves every format with that
-  suffix, where it served the first one only. Formats that share a media type
-  too, as Docsy's HTML and print do, see no change. Hugo also looks up the
-  sitemap, the sitemap index, and `robots.txt` by output format, so a catch-all
-  `all.txt` or `all.xml` no longer renders them.
-- **`errorf` and `erroridf`**: since Hugo [0.173.0][hugo-0.173.0], the first
-  call ends its template and the templates calling it, where they ran on and the
-  build failed at its end. An `erroridf` whose ID is in `ignoreLogs` still
-  continues.
-- **Times**: since Hugo [0.170.0][hugo-0.170.0], times keep their named zone and
-  compare by instant.
-- **`emojify` and `plainify`**: since Hugo [0.169.0][hugo-0.169.0], both return
-  a plain string unless given `template.HTML`.
-- **Numeric comparisons**: since Hugo [0.167.0][hugo-0.167.0], `eq`, `in`,
-  `where`, `sort`, and the set functions compare numbers exactly, so `eq 1 1.0`
-  is `true` and a negative `int` sorts before a `uint`.
-- **`append`**: since 0.167.0, appending an empty slice returns the destination
-  unchanged, where it widened the destination's type.
-- **Table render hook**: since 0.167.0, a project's `render-table.html` also
-  renders the tables of output formats other than HTML, where Hugo's embedded
-  hook did.
-
-### Actions {#templates-actions}
-
-{{% _param BREAKING %}} **Applies if** two of your output formats share a suffix
-but not a media type, as RSS and a custom Atom format do, or a catch-all
-`all.txt` or `all.xml` template stood in for `robots.txt` or the sitemap.
-
-- Name the output format in the template's file name, as Docsy's `all.llms.txt`
-  does.
-
-{{% _param BREAKING %}} **Applies if** a template of yours reports several
-problems in one build with `errorf` or `erroridf`, or a test expects more than
-one error from a build. Each page reports its first problem only.
-
-- Call `warnf` for the problems to collect.
-
-{{% _param BREAKING %}} **Applies if** a template of yours compares times with
-`eq`, `ne`, `in`, `uniq`, or `intersect`, or prints the zone of a parsed time.
-Results can change.
-
-- Review those templates for changed results.
-
-{{% _param BREAKING %}} **Applies if** a template of yours relies on `emojify`
-or `plainify` returning HTML. Their output is escaped.
-
-- Pipe output that you trust through `safeHTML`.
-
-{{% _param BREAKING %}} **Applies if** a template of yours compares numbers of
-different types. Truth values and sort order can change.
-
-- Review those comparisons for changed results.
-
-{{% _param BREAKING %}} **Applies if** a template of yours coerces a slice with
-`append slice`, so that an accumulator flattens it. The result nests.
-
-- Drop the coercion where the accumulator holds one element type. For a mixed
-  accumulator, `range` over the source and append each item.
-
-{{% _param BREAKING %}} **Applies if** your project has a table render hook,
-`render-table.html`, and publishes content in an output format other than HTML.
-The hook now renders the tables there.
-
-- Check the tables in those files.
-
-## {{% _param BREAKING %}} Flags, environment variables, `baseURL`, and segments (0.167.0-0.173.1) {#build}
+### {{% _param BREAKING %}} Flags, environment variables, base URL, and segments (0.167.0-0.173.1) {#build}
 
 Hugo [0.170.0][hugo-0.170.0] gives a command-line flag
 [precedence][hugo-precedence] over the matching `HUGO_*` environment variable,
@@ -438,7 +238,7 @@ Hugo [0.173.1][hugo-0.173.1] applies every filter of a [segment][hugo-segments].
 Earlier releases could ignore the filters that follow one with several
 conditions or a negated pattern.
 
-### Actions {#build-actions}
+#### Actions {#build-actions}
 
 {{% _param BREAKING %}} **Applies if** a build sets a `HUGO_*` variable and
 passes the matching flag, as in `HUGO_ENVIRONMENT=qa hugo build -e staging`. The
@@ -458,12 +258,50 @@ pattern. The set of pages that it renders can change.
 
 - Check which pages the segment renders.
 
-## Deprecations (0.167.0-0.173.0) {#deprecations}
+## Deprecations {#deprecations-group}
 
 Hugo raises a deprecation's log level with its age, from a notice to a warning
-to a build error, on its [deprecation timeline][hugo-deprecation]. A notice
-shows only under `--logLevel info`. A warning fails the update guide's
-[no-warnings check][check].
+to a build error, on its [deprecation timeline][hugo-deprecation].
+
+### {{% _param BREAKING %}} Deprecated names that now fail the build (0.168.0-0.173.0) {#language-keys}
+
+Within this guide's range, the names that Hugo 0.153.0 through 0.158.0
+deprecated reach the error level:
+
+| Fails the build                                                         | From Hugo               | Replacement                                                                                      |
+| ----------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------ |
+| `languageCode`, and per language `languageName` and `languageDirection` | [0.173.0][hugo-0.173.0] | `locale`, `label`, `direction`                                                                   |
+| The language methods, such as `.Site.LanguageCode`                      | 0.173.0                 | As the Hugo 0.158+ guide's [Language API actions](hugo-0.158.0+/#language-api-actions) list them |
+| `.Site.Data`                                                            | [0.171.0][hugo-0.171.0] | `hugo.Data`                                                                                      |
+| `.Site.Sites`, `.Page.Sites`, `.Site.Languages`                         | 0.171.0                 | `hugo.Sites`                                                                                     |
+| `.Site.AllPages`, `.Site.BuildDrafts`                                   | 0.171.0                 | None: the error links Hugo's note                                                                |
+| `cascade._target`                                                       | 0.171.0                 | `cascade.target`                                                                                 |
+| An image's `.Exif` method                                               | [0.170.0][hugo-0.170.0] | `.Meta`                                                                                          |
+| A mount's `includeFiles` and `excludeFiles`                             | [0.168.0][hugo-0.168.0] | `files`                                                                                          |
+| A mount's `lang`                                                        | 0.168.0                 | `sites.matrix`                                                                                   |
+| A segment's `lang`                                                      | 0.168.0                 | `sites`                                                                                          |
+
+Where the 0.158+ guide's table offers `.Sites`, call `hugo.Sites`. Docsy 0.19's
+own templates and configuration use none of these names.
+
+#### Actions {#language-keys-actions}
+
+{{% _param BREAKING %}} **Applies if** your site configuration or front matter
+sets a key in the table above, such as `languageCode`, `cascade._target`, or a
+mount's `excludeFiles`. The build fails and names the key.
+
+- Rename or replace each key as the table gives.
+
+{{% _param BREAKING %}} **Applies if** a template of yours calls a method in the
+table above, such as `.Site.Data` or `.Site.LanguageCode`. The build fails and
+names the method.
+
+- Replace each call as the table gives.
+
+### Deprecated names that still work (0.167.0-0.173.0) {#deprecations}
+
+Each of these logs a notice, which shows only under `--logLevel info`, or a
+warning, which fails the update guide's [no-warnings check][check].
 
 Hugo [0.169.0][hugo-0.169.0] deprecates reading a reserved [front-matter
 field][hugo-fm-fields], such as `title` or `description`, through `.Params`,
@@ -471,7 +309,7 @@ field][hugo-fm-fields], such as `title` or `description`, through `.Params`,
 set under front matter `params` is exempt. For a date field, the shortcode also
 prints the time in Go's default format, where it printed the front-matter value.
 
-### Actions {#deprecations-actions}
+#### Actions {#deprecations-actions}
 
 {{% _param CLEANUP %}} **Applies if** your site configuration sets
 `cleanDestinationDir` at its root. Deprecated in Hugo [0.167.0][hugo-0.167.0],
@@ -533,7 +371,188 @@ Deprecated in Hugo 0.173.0, the field logs a notice.
 
 - Call `.Path` instead.
 
-## Output changes (0.167.0, 0.173.0) {#output}
+## Output {#output-group}
+
+These changes can alter the pages and URLs that your site publishes, often
+without an error or a warning.
+
+### {{% _param BREAKING %}} Link and image render hooks on by default (0.171.0) {#render-hooks}
+
+Hugo [0.171.0][hugo-0.171.0] turns on its embedded link and image render hooks,
+each for every project that has no hook of that kind. They were on only for
+multilingual single-host projects that leave `duplicateResourceFiles` off. The
+hooks resolve a Markdown destination to a page or resource of your site, so on a
+site new to them, `href` and `src` values change:
+
+- A link to a page takes that page's permalink.
+- A relative link resolves from the page's file, not from its URL: on the page
+  `/docs/folder/page/`, `[up](../)` leads to `/docs/`, where the browser read it
+  as `/docs/folder/`.
+- A same-page fragment, such as `#options`, gains its page's path. In a
+  section's print view, it leads back to that page.
+- An image `src` relative to its page becomes root-relative.
+
+A link checker doesn't catch a relative link that now leads to another page that
+exists.
+
+Docsy takes Hugo's default: the theme has no link or image hook and sets no
+`useEmbedded` value. For how Hugo resolves links, see [Links][ug-links] in the
+user guide.
+
+#### Actions {#render-hooks-actions}
+
+{{% _param BREAKING %}} **Applies if** your project lacks a link or an image
+render hook of its own, and your site configuration has no `languages` key,
+gives each language its own `baseURL`, or sets `duplicateResourceFiles`.
+Destinations change without a warning.
+
+- Build your site twice, with and without [`useEmbedded`][hugo-use-embedded] set
+  to `never` under both `markup.goldmark.renderHooks.link` and
+  `markup.goldmark.renderHooks.image`, and compare the `href` and `src` values
+  of the two outputs.
+- Rewrite each link that moved to the wrong page as a path relative to the
+  page's file.
+- Or keep plain rendering, by keeping the two settings.
+
+### {{% _param BREAKING %}} URL changes (0.167.0-0.172.4) {#urls}
+
+Three changes move published URLs or the redirects to them, and a fourth reports
+an alias that collides with a page:
+
+- **Section `slug`**: Hugo [0.167.0][hugo-0.167.0] honors `slug` on section,
+  taxonomy, and term pages, where it was ignored, and their descendants inherit
+  it. `content/help/_index.es.md` with `slug: ayuda` gives `/es/ayuda/` and
+  `/es/ayuda/avanzado/`.
+- **`#` in paths**: Hugo [0.171.0][hugo-0.171.0] drops a `#` from the published
+  path; earlier releases kept it and wrote `%23` in links. Two paths that differ
+  only by the `#`, such as the tags `C` and `C#`, now collide: one page
+  overwrites the other, and only `--printPathWarnings` reports it.
+- **Aliases under a path**: since Hugo [0.172.4][hugo-0.172.4], `.Aliases`
+  includes the `baseURL` path, as `RelPermalink` does.
+- **Alias collisions**: under `--printPathWarnings`, Hugo 0.171.0 warns of an
+  alias that equals another page's URL, where it wrote the redirect and the page
+  to one path without a word.
+
+#### Actions {#urls-actions}
+
+{{% _param BREAKING %}} **Applies if** an `_index.md` sets `slug`. The URLs of
+that page and its descendants move without a redirect.
+
+- Remove the `slug`, or keep it and add `aliases` for the old URLs.
+
+{{% _param BREAKING %}} **Applies if** a file or folder name, a slug, a taxonomy
+term, or a title that your `permalinks` use holds a `#`, as in `C#`. The URL of
+that page changes.
+
+- Update the links to it.
+- Rename one of two names that differ only by the `#`, and check the build with
+  `--printPathWarnings`.
+
+{{% _param BREAKING %}} **Applies if** your site is served under a path, as with
+a `baseURL` of `https://example.com/docs/`, and a template builds redirect rules
+from `.Aliases`, as docsy-example's `home.redirects` does. Each alias now
+carries the path.
+
+- Remove any workaround that added the path, and check the generated rules.
+
+{{% _param CLEANUP %}} **Applies if** your build passes `--printPathWarnings`
+and an alias equals another page's URL. The warning fails the update guide's
+[no-warnings check][check].
+
+- Fix the alias.
+
+### {{% _param BREAKING %}} HTML in menu entries escaped (0.169.0) {#menu-icons}
+
+Hugo [0.169.0][hugo-0.169.0] escapes the `pre` and `post` values of a menu entry
+that a page's front matter defines: front matter is content, which Hugo doesn't
+trust with raw HTML by default. Entries defined in the site configuration render
+as before. Docsy's navbar renders both values, and the user guide showed the
+front-matter form for navbar icons through Docsy 0.18.
+
+#### Actions {#menu-icons-actions}
+
+{{% _param BREAKING %}} **Applies if** a page's front matter gives a menu entry
+markup in `pre` or `post`, such as the icon `<i class='fa-solid fa-book'></i>`.
+The navbar shows the markup as text, and the build logs
+`warning-menu-pre-post-html-escaped`.
+
+- Define the entry in your site configuration instead, as [Adding icons to the
+  navbar][ug-navbar-icons] describes.
+- Or set `security.allowContent` to the whole list without its `text/html`
+  denial, which also admits HTML content files.
+
+### {{% _param BREAKING %}} Template and function changes (0.167.0-0.173.0) {#templates}
+
+Docsy's own templates need none of the actions. These changes reach a project's
+own templates, overrides of Docsy's included:
+
+- **Template lookup**: since Hugo [0.171.0][hugo-0.171.0], a template with no
+  output format in its name, such as `list.xml`, serves every format with that
+  suffix, where it served the first one only. Formats that share a media type
+  too, as Docsy's HTML and print do, see no change. Hugo also looks up the
+  sitemap, the sitemap index, and `robots.txt` by output format, so a catch-all
+  `all.txt` or `all.xml` no longer renders them.
+- **`errorf` and `erroridf`**: since Hugo [0.173.0][hugo-0.173.0], the first
+  call ends its template and the templates calling it, where they ran on and the
+  build failed at its end. An `erroridf` whose ID is in `ignoreLogs` still
+  continues.
+- **Times**: since Hugo [0.170.0][hugo-0.170.0], times keep their named zone and
+  compare by instant.
+- **`emojify` and `plainify`**: since Hugo [0.169.0][hugo-0.169.0], both return
+  a plain string unless given `template.HTML`.
+- **Numeric comparisons**: since Hugo [0.167.0][hugo-0.167.0], `eq`, `in`,
+  `where`, `sort`, and the set functions compare numbers exactly, so `eq 1 1.0`
+  is `true` and a negative `int` sorts before a `uint`.
+- **`append`**: since 0.167.0, appending an empty slice returns the destination
+  unchanged, where it widened the destination's type.
+- **Table render hook**: since 0.167.0, a project's `render-table.html` also
+  renders the tables of output formats other than HTML, where Hugo's embedded
+  hook did.
+
+#### Actions {#templates-actions}
+
+{{% _param BREAKING %}} **Applies if** two of your output formats share a suffix
+but not a media type, as RSS and a custom Atom format do, or a catch-all
+`all.txt` or `all.xml` template stood in for `robots.txt` or the sitemap.
+
+- Name the output format in the template's file name, as Docsy's `all.llms.txt`
+  does.
+
+{{% _param BREAKING %}} **Applies if** a template of yours reports several
+problems in one build with `errorf` or `erroridf`, or a test expects more than
+one error from a build. Each page reports its first problem only.
+
+- Call `warnf` for the problems to collect.
+
+{{% _param BREAKING %}} **Applies if** a template of yours compares times with
+`eq`, `ne`, `in`, `uniq`, or `intersect`, or prints the zone of a parsed time.
+Results can change.
+
+- Review those templates for changed results.
+
+{{% _param BREAKING %}} **Applies if** a template of yours relies on `emojify`
+or `plainify` returning HTML. Their output is escaped.
+
+- Pipe output that you trust through `safeHTML`.
+
+{{% _param BREAKING %}} **Applies if** a template of yours compares numbers of
+different types. Truth values and sort order can change.
+
+- Review those comparisons for changed results.
+
+{{% _param BREAKING %}} **Applies if** a template of yours coerces a slice with
+`append slice`, so that an accumulator flattens it. The result nests.
+
+- Drop the coercion where the accumulator holds one element type. For a mixed
+  accumulator, `range` over the source and append each item.
+
+{{% _param BREAKING %}} **Applies if** your project has a table render hook,
+`render-table.html`, and publishes content in an output format other than HTML.
+The hook now renders the tables there.
+
+- Check the tables in those files.
+
+### Syntax highlighting and summaries (0.167.0, 0.173.0) {#output}
 
 Expect differences in built output, and in any committed copy or test golden of
 it, such as:
@@ -547,14 +566,14 @@ it, such as:
   this reaches the meta description of a page that sets no `description`, and
   the item descriptions of RSS feeds.
 
-### Actions {#output-actions}
+#### Actions {#output-actions}
 
 {{% _param CLEANUP %}} **Applies if** your project commits a stylesheet
 generated by `hugo gen chromastyles`.
 
 - Regenerate it with Hugo {{% param hugoSupportedVers %}} and review the diff.
 
-## {{% _param NEW %}} New features worth adopting (0.167.0-0.173.0) {#new-features}
+## {{% _param NEW %}} New features
 
 These features are opt-in: your site builds without them. All of them are in
 Hugo {{% param hugoSupportedVers %}}.
