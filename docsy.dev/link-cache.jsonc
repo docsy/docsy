@@ -549,6 +549,11 @@
     "when": "2026-12-14T04:31:43Z",
     "via": "lychee",
   },
+  "https://getbootstrap.com/docs/5.3/components/breadcrumb/#dividers": {
+    "result": 200,
+    "when": "2026-12-24T13:48:43Z",
+    "via": "lychee",
+  },
   "https://getbootstrap.com/docs/5.3/components/scrollspy/": {
     "result": 200,
     "when": "2026-12-07T04:27:03Z",
