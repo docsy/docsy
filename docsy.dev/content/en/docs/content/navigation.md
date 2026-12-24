@@ -521,7 +521,7 @@ project:
   contains only breadcrumbs for the home-page link and the current page:
 
   ```scss
-  .td-breadcrumbs--for-top-level-page {
+  .td-breadcrumbs--top-level-page {
     display: none;
   }
   ```
@@ -617,7 +617,7 @@ The breadcrumb markup carries Docsy [semantic classes][]: `td-breadcrumbs` on
 the `<nav>`, containing a `td-breadcrumbs__list` of `td-breadcrumbs__item`
 entries, with `aria-current="page"` marking the current page's item, and
 `td-breadcrumbs__item--home` the home page's. On a top-level page, the `<nav>`
-also carries `td-breadcrumbs--for-top-level-page`. Target these classes and the
+also carries `td-breadcrumbs--top-level-page`. Target these classes and the
 attribute to restyle it. In taxonomy results pages, breadcrumbs render without
 ARIA attributes: no current-item styling applies in that summary context.
 

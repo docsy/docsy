@@ -4,7 +4,7 @@
   {{ $isTopLevel = .IsHome -}}
 {{ end -}}
 <nav aria-label="breadcrumb" class="td-breadcrumbs
-    {{- if $isTopLevel }} td-breadcrumbs--for-top-level-page {{- end }}">
+    {{- if $isTopLevel }} td-breadcrumbs--top-level-page {{- end }}">
   <ol class="td-breadcrumbs__list">
     {{- template "breadcrumbnav" (dict "p1" . "p2" .) }}
   </ol>

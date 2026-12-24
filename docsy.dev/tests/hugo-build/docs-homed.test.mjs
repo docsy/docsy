@@ -129,7 +129,7 @@ for (const mode of ['full', 'shared']) {
       const topLevel = breadcrumb(`${home}get-started/`);
       assert.match(
         topLevel,
-        /class="td-breadcrumbs td-breadcrumbs--for-top-level-page"/,
+        /class="td-breadcrumbs td-breadcrumbs--top-level-page"/,
         `breadcrumb of ${home}get-started/ is marked as a top-level page's`,
       );
       assert.match(
