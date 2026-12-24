@@ -495,8 +495,8 @@ details, see [ScrollSpy][].
 ## Breadcrumb navigation
 
 [Breadcrumb navigation][] appears at the top of each page by default. It starts
-with a link to the home page, shown as a house icon. To hide parts of it, add a
-[style override][] to your project:
+with a link to the home page, shown as a house icon. To change it, add a [style
+override][] to your project:
 
 - To hide the breadcrumb of top-level pages such as `/docs/`, which holds only
   the home-page link and the page itself:
@@ -514,6 +514,17 @@ with a link to the home page, shown as a house icon. To hide parts of it, add a
     display: none;
   }
   ```
+
+- To separate items with a slash, or another divider, in place of the chevron:
+
+  ```scss
+  .td-breadcrumbs {
+    --bs-breadcrumb-divider: '/';
+  }
+  ```
+
+  For a divider that differs in right-to-left languages, set Bootstrap's
+  `$breadcrumb-divider` and `$breadcrumb-divider-flipped` variables instead.
 
 [Breadcrumb navigation]: https://en.wikipedia.org/wiki/Breadcrumb_navigation
 [style override]: /docs/content/lookandfeel/#project-style-files
@@ -584,10 +595,6 @@ entries, with `aria-current="page"` marking the current page's item, and
 classes and the attribute to restyle it. In taxonomy results pages, breadcrumbs
 render without ARIA attributes: no current-item styling applies in that summary
 context.
-
-Items are separated by a chevron. To use another divider, set Bootstrap's
-`$breadcrumb-divider` variable, and `$breadcrumb-divider-flipped` for
-right-to-left languages, in your [project variables file][style override].
 
 [semantic classes]: /docs/content/lookandfeel/#semantic-classes
 
