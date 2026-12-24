@@ -168,10 +168,10 @@ history since 0.18.1][].
 
 [**Breaking changes**](#breaking-change):
 
-- Raised the theme's minimum Hugo version to **[0.173.0][hugo-0.173.0]** (was
-  0.160.1), for that release's security fixes. On an older Hugo, a build logs
-  Hugo's module-compatibility warning, and fails under `--panicOnWarning`
-  ([#2987][]).
+- Raised the theme's minimum Hugo version to **[0.173.1][hugo-0.173.1]** (was
+  0.160.1), for the security fixes of 0.173.0 and 0.173.1. On an older Hugo, a
+  build logs Hugo's module-compatibility warning, and fails under
+  `--panicOnWarning` ([#2987][]).
 - **[`toc_hide`][ug-hide-sidebar-entries]**: changed the parameter to also leave
   a page out of its section's [index][ug-section-index] and Markdown version,
   unless the page sets `hide_summary: false`. This is a step towards Hugo's
@@ -206,7 +206,7 @@ history since 0.18.1][].
   0.173.0: in a code block with table line numbers, the highlight on a line's
   number now fills the line's height ([#2984][]).
 - Upgraded Bootstrap to [5.3.9][bootstrap-5.3.9] (was 5.3.8) ([#2997][]).
-- Upgraded the project's Hugo build to [0.173.0][hugo-0.173.0] ([#2980][],
+- Upgraded the project's Hugo build to [0.173.1][hugo-0.173.1] ([#2980][],
   [#2984][]).
 
 [**Experimental**](#experimental):
@@ -252,7 +252,7 @@ history since 0.18.1][].
 [bootstrap-5.3.9]: https://github.com/twbs/bootstrap/releases/tag/v5.3.9
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
-[hugo-0.173.0]: https://github.com/gohugoio/hugo/releases/tag/v0.173.0
+[hugo-0.173.1]: https://github.com/gohugoio/hugo/releases/tag/v0.173.1
 [ug-breadcrumbs]: /docs/content/navigation/#breadcrumb-navigation
 [ug-code-styles]: /docs/content/lookandfeel/#lightdark-code-styles
 [ug-docs-homed]: /docs/content/adding-content/#docs-homed-site
