@@ -165,29 +165,19 @@ destinations:
 Destinations change without a warning, and a link checker misses a relative link
 that now leads to another page that exists.
 
-- Build your site twice, with and without the setting below, and compare the
-  `href` and `src` values of the two outputs.
+- Build your site twice, with and without [`useEmbedded`][hugo-use-embedded] set
+  to `never` under both `markup.goldmark.renderHooks.link` and
+  `markup.goldmark.renderHooks.image`, and compare the `href` and `src` values
+  of the two outputs.
 - Rewrite each link that moved to the wrong page as a path relative to the
   page's file.
-- Or keep plain rendering, by keeping the setting:
-
-  ```yaml
-  markup:
-    goldmark:
-      renderHooks:
-        image:
-          useEmbedded: never
-        link:
-          useEmbedded: never
-  ```
+- Or keep plain rendering, by keeping the two settings.
 
 ## {{% _param BREAKING %}} Language keys from 0.158.0 fail the build (0.173.0) {#language-keys}
 
-Hugo [0.173.0][hugo-0.173.0] turns the use of three language keys that
-[0.158.0 deprecated](hugo-0.158.0+/#language-apis) into a build error:
-`languageCode`, `languageName`, and `languageDirection`, with their template
-methods. Docsy's own templates call none of those methods. For how Hugo raises a
-deprecation's level with its age, see [Deprecations](#deprecations).
+Hugo [0.173.0][hugo-0.173.0] turns the language keys and template methods that
+[0.158.0 deprecated](hugo-0.158.0+/#language-apis) into build errors. Docsy's
+own templates call none of those methods.
 
 ### Actions {#language-keys-actions}
 
@@ -207,12 +197,11 @@ method, such as `.Site.LanguageCode`.
 ## {{% _param BREAKING %}} Security hardening (0.167.0-0.171.2) {#security-hardening}
 
 Hugo [0.167.0][hugo-0.167.0] through [0.171.2][hugo-0.171.2] harden the build
-further. They confine what a build reads: Sass and JavaScript imports, linked
-`node_modules` packages, a theme's files, and vendored modules. Where raw HTML
-is off, they escape more of what a build writes, such as shortcode output inside
-HTML tags and passthrough content. Explicit heading IDs are escaped in the table
-of contents, a resource named for a role is published for that role only, and
-[0.168.0][hugo-0.168.0] brings Go and minifier fixes for inline JavaScript.
+further: they confine what a build reads, vendored modules included, and where
+raw HTML is off, they escape more of what it writes. Explicit heading IDs are
+escaped in the table of contents, a resource named for a role is published for
+that role only, and [0.168.0][hugo-0.168.0] brings Go and minifier fixes for
+inline JavaScript.
 
 Five of these changes can ask something of a site:
 
@@ -411,10 +400,10 @@ different types. Truth values and sort order can change.
 
 ## {{% _param BREAKING %}} Flags, environment variables, and `baseURL` (0.167.0, 0.170.0) {#build}
 
-Hugo [0.170.0][hugo-0.170.0] gives a command-line flag precedence over the
-matching `HUGO_*` environment variable, where the variable won. The order is now
-default, configuration file, environment, flag. Hugo [0.167.0][hugo-0.167.0]
-sets the default `baseURL` to `https://example.org/`, where it was empty.
+Hugo [0.170.0][hugo-0.170.0] gives a command-line flag
+[precedence][hugo-precedence] over the matching `HUGO_*` environment variable,
+where the variable won. Hugo [0.167.0][hugo-0.167.0] sets the default `baseURL`
+to `https://example.org/`, where it was empty.
 
 ### Actions {#build-actions}
 
@@ -432,18 +421,16 @@ where the empty default gave relative ones.
 
 ## Deprecations (0.167.0-0.173.0) {#deprecations}
 
-Hugo raises a deprecation's log level with its age: a notice at first, a warning
-three minor releases later, and a build error fifteen releases later. A notice
+Hugo raises a deprecation's log level with its age, from a notice to a warning
+to a build error, on its [deprecation timeline][hugo-deprecation]. A notice
 shows only under `--logLevel info`. A warning fails the update guide's
 [no-warnings check][check].
 
-Hugo [0.169.0][hugo-0.169.0] deprecates reading a reserved front-matter field
-through `.Params`, `ByParam`, or `where`, and through Hugo's `param` shortcode.
-The reserved fields are `date`, `description`, `draft`, `expirydate`,
-`keywords`, `lastmod`, `layout`, `linktitle`, `publishdate`, `slug`, `summary`,
-`title`, `translationkey`, `type`, and `weight`. A field set under front matter
-`params` is exempt. For a date field, the shortcode also prints the time in Go's
-default format, where it printed the front-matter value.
+Hugo [0.169.0][hugo-0.169.0] deprecates reading a reserved [front-matter
+field][hugo-fm-fields], such as `title` or `description`, through `.Params`,
+`ByParam`, or `where`, and through Hugo's `param` shortcode. A field set under
+front matter `params` is exempt. For a date field, the shortcode also prints the
+time in Go's default format, where it printed the front-matter value.
 
 ### Actions {#deprecations-actions}
 
@@ -558,9 +545,13 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-0.172.0]: https://github.com/gohugoio/hugo/releases/tag/v0.172.0
 [hugo-0.172.4]: https://github.com/gohugoio/hugo/releases/tag/v0.172.4
 [hugo-0.173.0]: https://github.com/gohugoio/hugo/releases/tag/v0.173.0
+[hugo-deprecation]: https://gohugo.io/troubleshooting/deprecation/
+[hugo-fm-fields]: https://gohugo.io/content-management/front-matter/#fields
+[hugo-precedence]: https://gohugo.io/configuration/introduction/#order-of-precedence
 [hugo-security]: https://gohugo.io/configuration/security/
 [hugo-supported-version]: <https://github.com/gohugoio/hugo/releases/tag/v{{% param hugoSupportedVers %}}>
 [hugo-translations]: https://gohugo.io/content-management/content-dimensions/#translations
+[hugo-use-embedded]: https://gohugo.io/configuration/markup/#renderhookslinkuseembedded
 [install-dart-sass]: /docs/get-started/docsy-as-module/installation-prerequisites/#install-dart-sass
 [ug-languages]: /docs/language/#content-and-configuration
 [ug-links]: /docs/content/adding-content/#links

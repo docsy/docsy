@@ -3876,6 +3876,11 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/introduction/#order-of-precedence": {
+    "result": 200,
+    "when": "2026-12-24T17:27:31Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/markup/#extensions": {
     "result": 200,
     "when": "2026-12-14T04:31:43Z",
@@ -3884,6 +3889,11 @@
   "https://gohugo.io/configuration/markup/#parserautoheadingid": {
     "result": 200,
     "when": "2026-12-14T04:31:43Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/configuration/markup/#renderhookslinkuseembedded": {
+    "result": 200,
+    "when": "2026-12-24T17:27:31Z",
     "via": "lychee",
   },
   "https://gohugo.io/configuration/menus/": {
@@ -3949,6 +3959,11 @@
   "https://gohugo.io/content-management/front-matter/#cascade-1": {
     "result": 200,
     "when": "2026-12-14T04:31:43Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/content-management/front-matter/#fields": {
+    "result": 200,
+    "when": "2026-12-24T17:27:31Z",
     "via": "lychee",
   },
   "https://gohugo.io/content-management/front-matter/#parameters": {
@@ -4359,6 +4374,11 @@
   "https://gohugo.io/themes/": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/troubleshooting/deprecation/": {
+    "result": 200,
+    "when": "2026-12-24T17:27:31Z",
     "via": "lychee",
   },
   "https://graphviz.org/": {
