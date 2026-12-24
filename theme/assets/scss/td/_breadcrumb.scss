@@ -26,19 +26,23 @@
   &__item {
     // BS mirror: _breadcrumb.scss .breadcrumb-item + .breadcrumb-item, with the
     // divider after its item, so that hiding an item hides its divider.
-    &:not(:last-child)::after {
-      padding: 0 var(--#{$prefix}breadcrumb-item-padding-x);
-      color: var(--#{$prefix}breadcrumb-divider-color);
-      content: var(
-          --#{$prefix}breadcrumb-divider,
-          escape-svg($breadcrumb-divider)
-        )
-        #{'/* rtl:'}
-        var(
-          --#{$prefix}breadcrumb-divider,
-          escape-svg($breadcrumb-divider-flipped)
-        )
-        #{'*/'};
+    &:not(:last-child) {
+      padding-right: var(--#{$prefix}breadcrumb-item-padding-x);
+
+      &::after {
+        padding-left: var(--#{$prefix}breadcrumb-item-padding-x);
+        color: var(--#{$prefix}breadcrumb-divider-color);
+        content: var(
+            --#{$prefix}breadcrumb-divider,
+            escape-svg($breadcrumb-divider)
+          )
+          #{'/* rtl:'}
+          var(
+            --#{$prefix}breadcrumb-divider,
+            escape-svg($breadcrumb-divider-flipped)
+          )
+          #{'*/'};
+      }
     }
 
     // BS mirror: _breadcrumb.scss .breadcrumb-item.active
