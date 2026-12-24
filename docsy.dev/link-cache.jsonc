@@ -2019,6 +2019,11 @@
     "when": "2026-12-07T04:27:12Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/issues/new?title=Hugo%200.167.0-0.173.0%20upgrade%20guide": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/issues/new?title=Hugo%20Content%20Tips": {
     "result": 200,
     "when": "2026-12-03T02:41:23Z",
@@ -3431,9 +3436,49 @@
     "when": "2026-12-07T04:27:02Z",
     "via": "lychee",
   },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.167.0": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.168.0": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
   "https://github.com/gohugoio/hugo/releases/tag/v0.169.0": {
     "result": 200,
     "when": "2026-12-22T23:50:04Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.170.0": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.171.0": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.171.1": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.171.2": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.172.0": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.172.4": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
     "via": "lychee",
   },
   "https://github.com/gohugoio/hugo/releases/tag/v0.173.0": {
@@ -3884,6 +3929,11 @@
   "https://gohugo.io/content-management/build-options/#list": {
     "result": 200,
     "when": "2026-12-23T17:23:45Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/content-management/content-dimensions/#translations": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
     "via": "lychee",
   },
   "https://gohugo.io/content-management/formats/": {
@@ -4490,6 +4540,12 @@
     "result": 200,
     "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
+  },
+  "https://main--docsydocs.netlify.app/blog/2026/hugo-0.167.0+/": {
+    "result": 206,
+    "when": "2026-12-24T04:07:17Z",
+    "via": "manual",
+    "expires": "2026-12-24",
   },
   "https://main--docsydocs.netlify.app/community/": {
     "result": 200,
@@ -5309,6 +5365,13 @@
     "result": 200,
     "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
+  },
+  // Live when the 0.19.0 post is published.
+  "https://www.docsy.dev/blog/2026/hugo-0.167.0+/": {
+    "result": 206,
+    "when": "2026-12-24T04:07:17Z",
+    "via": "manual",
+    "expires": "2027-01-03",
   },
   "https://www.docsy.dev/community/": {
     "result": 200,
