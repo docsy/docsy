@@ -3856,6 +3856,11 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/imaging/#meta": {
+    "result": 200,
+    "when": "2026-12-24T18:56:10Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/introduction/": {
     "result": 200,
     "when": "2026-12-14T04:31:42Z",
