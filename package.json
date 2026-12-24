@@ -21,7 +21,7 @@
     "theme"
   ],
   "config": {
-    "hugo": "0.173.0"
+    "hugo": "0.173.1"
   },
   "scripts": {
     "__spv": "node scripts/set-package-version/index.mjs",

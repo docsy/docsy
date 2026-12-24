@@ -2969,6 +2969,11 @@
     "when": "2026-12-24T13:12:17Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/pull/2999": {
+    "result": 200,
+    "when": "2026-12-24T19:33:01Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/pull/941": {
     "result": 200,
     "when": "2026-12-07T04:27:11Z",
@@ -3459,6 +3464,11 @@
   "https://github.com/gohugoio/hugo/releases/tag/v0.173.0": {
     "result": 200,
     "when": "2026-12-23T13:07:53Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.173.1": {
+    "result": 200,
+    "when": "2026-12-24T19:29:38Z",
     "via": "lychee",
   },
   "https://github.com/gohugoio/hugoThemesSiteBuilder#theme-configuration": {
