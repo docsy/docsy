@@ -148,16 +148,6 @@ Docsy takes Hugo's default: the theme has no link or image hook and sets no
 `useEmbedded` value. For how Hugo resolves links, see [Links][ug-links] in the
 user guide.
 
-In the first releases with this default, the embedded hooks mangle some
-destinations:
-
-- 0.171.0 through [0.171.2][hugo-0.171.2] write a non-web link, such as `tel:`
-  or `sms:`, as `#ZgotmplZ`.
-- 0.171.0 decodes the percent-escapes of a fragment, and empties a bare `#`
-  destination.
-- 0.171.0 through [0.172.0][hugo-0.172.0] resolve a protocol-relative URL, such
-  as `//example.com/x`, as a page or resource of your site.
-
 ### Actions {#render-hooks-actions}
 
 {{% _param BREAKING %}} **Applies if** your site configuration has no
@@ -518,8 +508,7 @@ Beyond its fixes, the upgrade brings:
 Upgrading only Hugo, and can't reach {{% param hugoSupportedVers %}} yet? Stop
 no earlier than [0.172.4][hugo-0.172.4]. It lacks the
 [security fixes](#security-fixes), and the releases before it carry defects that
-later ones repair, such as [render hooks](#render-hooks) that mangle some
-destinations.
+later ones repair, such as render hooks that mangle some destinations.
 
 ### {{% _param FAS square-check primary %}} Sanity checks
 
