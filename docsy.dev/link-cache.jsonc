@@ -2949,6 +2949,11 @@
     "when": "2026-12-23T17:21:19Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/pull/2989": {
+    "result": 200,
+    "when": "2026-12-24T02:22:17Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/pull/941": {
     "result": 200,
     "when": "2026-12-07T04:27:11Z",
