@@ -527,6 +527,15 @@ change it, add a [style override][] to your project:
   A top-level page's breadcrumb is then a single item, which the previous rule
   hides.
 
+- To show another solid [Font Awesome icon][] in place of the house, set the
+  icon's Unicode value:
+
+  ```scss
+  .td-breadcrumbs__item--home .fa-house {
+    --fa: '\f0ac'; // fa-globe
+  }
+  ```
+
 - To separate items with a slash, or another divider, in place of the chevron:
 
   ```scss
@@ -545,6 +554,7 @@ change it, add a [style override][] to your project:
   ```
 
 [Breadcrumb navigation]: https://en.wikipedia.org/wiki/Breadcrumb_navigation
+[Font Awesome icon]: https://fontawesome.com/icons/
 [style override]: /docs/content/lookandfeel/#project-style-files
 
 Breadcrumb navigation is also shown for each item in the taxonomy results page
