@@ -3736,6 +3736,11 @@
     "when": "2026-12-14T04:31:38Z",
     "via": "lychee",
   },
+  "https://github.com/twbs/bootstrap/releases/tag/v5.3.9": {
+    "result": 200,
+    "when": "2026-12-24T13:01:45Z",
+    "via": "lychee",
+  },
   "https://github.com/vsoch": {
     "result": 200,
     "when": "2026-12-21T04:24:52Z",
