@@ -1,9 +1,11 @@
-{{ $isSingle := true -}}
-{{ with .Parent -}}
-  {{ $isSingle = .IsHome -}}
+{{ $modifier := "" -}}
+{{ if .IsHome -}}
+  {{ $modifier = "td-breadcrumbs--single" -}}
+{{ else if or (not .Parent) .Parent.IsHome -}}
+  {{ $modifier = "td-breadcrumbs--home-single" -}}
 {{ end -}}
 <nav aria-label="breadcrumb" class="td-breadcrumbs
-    {{- if $isSingle }} td-breadcrumbs--single {{- end }}">
+    {{- with $modifier }} {{ . }} {{- end }}">
   <ol class="td-breadcrumbs__list">
     {{- template "breadcrumbnav" (dict "p1" . "p2" .) }}
   </ol>
@@ -11,18 +13,19 @@
 
 {{- define "breadcrumbnav" -}}
   {{ if .p1.Parent -}}
-    {{ if not .p1.Parent.IsHome -}}
-      {{ template "breadcrumbnav" (dict "p1" .p1.Parent "p2" .p2 )  -}}
-    {{ end -}}
+    {{ template "breadcrumbnav" (dict "p1" .p1.Parent "p2" .p2 )  -}}
   {{ else if not .p1.IsHome -}}
     {{ template "breadcrumbnav" (dict "p1" .p1.Site.Home "p2" .p2 )  -}}
   {{ end -}}
   {{ $isActive :=  eq .p1 .p2 }}
-  <li class="td-breadcrumbs__item"
+  <li class="td-breadcrumbs__item
+      {{- if .p1.IsHome }} td-breadcrumbs__item--home {{- end }}"
       {{- if $isActive }} aria-current="page"{{ end }}>
     {{ if $isActive -}}
       {{ .p1.LinkTitle -}}
-    {{ else -}}
+    {{ else if .p1.IsHome -}}
+      <a href="{{ .p1.RelPermalink }}" title="{{ .p1.LinkTitle }}"><i class="fa-solid fa-house"></i></a>
+    {{- else -}}
       <a href="{{ .p1.RelPermalink }}">{{ .p1.LinkTitle }}</a>
     {{- end -}}
   </li>

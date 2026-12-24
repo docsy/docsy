@@ -39,9 +39,7 @@ const viewports = {
   mobile: { width: 375, height: 667 },
 };
 
-// One entry per golden-tracked region; grows with the migration. The
-// single-crumb variant is display:none (no element box), so the home of
-// its visual proof is the docs/ page shot.
+// One entry per golden-tracked region; grows with the migration.
 const regions = [
   {
     name: 'breadcrumb',
@@ -54,7 +52,7 @@ const regions = [
     selector: 'nav[aria-label="breadcrumb"]',
   },
   { name: 'page', path: 'docs/getting-started/install/' },
-  { name: 'page-single', path: 'docs/' },
+  { name: 'page-home-single', path: 'docs/' },
   // Term page: _taxonomy.scss couples article-teaser styling to breadcrumb
   // classes; only a term shot can see that mapping regress.
   { name: 'page-term', path: 'tags/setup/' },

@@ -117,6 +117,29 @@ for (const mode of ['full', 'shared']) {
     }
   });
 
+  test(`${mode} mode: breadcrumbs start with the home page's crumb`, () => {
+    const breadcrumb = (url) =>
+      page(url).match(/<nav aria-label="breadcrumb"[\s\S]*?<\/nav>/)[0];
+    for (const home of ['/', '/fr/']) {
+      assert.match(
+        breadcrumb(home),
+        /class="td-breadcrumbs td-breadcrumbs--single"/,
+        `breadcrumb of ${home} is a single crumb`,
+      );
+      const topLevel = breadcrumb(`${home}get-started/`);
+      assert.match(
+        topLevel,
+        /class="td-breadcrumbs td-breadcrumbs--home-single"/,
+        `breadcrumb of ${home}get-started/ is the home crumb and the page`,
+      );
+      assert.match(
+        topLevel,
+        new RegExp(`<li class="[^"]*__item--home">\\s*<a href="${home}"`),
+        `first crumb of ${home}get-started/ links ${home}`,
+      );
+    }
+  });
+
   test(`${mode} mode: pages have their title and content`, () => {
     for (const [url, title, headingId] of [
       ['/', 'Welcome to Docsy', 'what-is-docsy'],
