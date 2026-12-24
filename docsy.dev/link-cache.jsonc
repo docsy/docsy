@@ -1789,6 +1789,11 @@
     "when": "2026-12-18T23:05:56Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/issues/2996": {
+    "result": 200,
+    "when": "2026-12-24T14:03:21Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/issues/331": {
     "result": 200,
     "when": "2026-12-03T02:39:18Z",

@@ -199,8 +199,7 @@ history since 0.18.1][].
 - Updated the Chroma styles of [`td/code-dark`][ug-code-styles] to those of Hugo
   0.173.0: in a code block with table line numbers, the highlight on a line's
   number now fills the line's height ([#2984][]).
-- Upgraded Bootstrap to [5.3.9][bootstrap-5.3.9] (was 5.3.8), a patch release of
-  CSS and JavaScript fixes ([#2997][]).
+- Upgraded Bootstrap to [5.3.9][bootstrap-5.3.9] (was 5.3.8) ([#2997][]).
 - Upgraded the project's Hugo build to [0.173.0][hugo-0.173.0] ([#2980][],
   [#2984][]).
 
