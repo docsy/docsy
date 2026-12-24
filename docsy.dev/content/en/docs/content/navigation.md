@@ -547,14 +547,9 @@ project:
   }
   ```
 
-  That divider is used in every language. For one that is mirrored in
-  right-to-left languages, as the chevron is, set Bootstrap's variables in your
-  [project variables file][style overrides] instead:
-
-  ```scss
-  $breadcrumb-divider: '>';
-  $breadcrumb-divider-flipped: '<';
-  ```
+  For a divider that is mirrored in right-to-left languages, as the chevron is,
+  set Bootstrap's `$breadcrumb-divider` and `$breadcrumb-divider-flipped` in
+  your [project variables file][style overrides] instead.
 
 [Breadcrumb navigation]: https://en.wikipedia.org/wiki/Breadcrumb_navigation
 [Font Awesome icon]: https://fontawesome.com/icons/

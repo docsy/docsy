@@ -50,9 +50,5 @@ $td-navbar__main-min-height-mobile: 2.5rem !default;
 
 // Breadcrumb
 
-// As in Bootstrap, a project that sets the divider alone gets it for
-// right-to-left languages too.
-$breadcrumb-divider: null !default;
-$breadcrumb-divider-flipped: $breadcrumb-divider !default;
 $breadcrumb-divider: '›' !default;
 $breadcrumb-divider-flipped: '‹' !default;
