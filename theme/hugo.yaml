@@ -38,7 +38,7 @@ mediaTypes:
 
 module:
   hugoVersion:
-    min: 0.173.0
+    min: 0.173.1
   mounts:
     - source: assets
       target: assets
