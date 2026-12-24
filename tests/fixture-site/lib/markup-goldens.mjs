@@ -69,7 +69,7 @@ params:
 // hook), which silently no-ops if the partial's attribute emission changes
 // without the caller following.
 export const regions = [
-  { name: 'breadcrumb-single', page: 'docs/index.html' },
+  { name: 'breadcrumb-top-level', page: 'docs/index.html' },
   { name: 'breadcrumb-mid', page: 'docs/getting-started/index.html' },
   { name: 'breadcrumb-deep', page: 'docs/getting-started/install/index.html' },
   {

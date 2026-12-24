@@ -1,9 +1,9 @@
 <div class="section-index">
     {{ $page := .Page -}}
     {{ $pages := where $page.Pages ".Params.hide_summary" "!=" true }}
-    {{/* A page hidden from the sidebar is left out too, unless it sets hide_summary to false. */}}
-    {{ $tocHidden := where (where $pages ".Params.toc_hide" true) ".Params.hide_summary" "!=" false }}
-    {{ $pages = complement $tocHidden $pages }}
+    {{/* A page hidden from the sidebar is left out too, unless it sets hide_summary to false. */ -}}
+    {{ $tocHidden := where (where $pages ".Params.toc_hide" true) ".Params.hide_summary" "!=" false -}}
+    {{ $pages = complement $tocHidden $pages -}}
     {{ if or $page.Params.no_list (eq (len $pages) 0) -}}
     {{/* If no_list is true or we don't have subpages we don't show a list of subpages */}}
     {{ else if $page.Params.simple_list -}}

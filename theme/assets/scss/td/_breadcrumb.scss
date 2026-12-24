@@ -1,11 +1,9 @@
+@use 'support/fa';
+
 // Breadcrumb
 
 .td-breadcrumbs {
   @media print {
-    display: none;
-  }
-
-  &--single {
     display: none;
   }
 
@@ -30,5 +28,14 @@
     &[aria-current='page'] {
       color: var(--#{$prefix}breadcrumb-item-active-color);
     }
+  }
+
+  // The icon takes Font Awesome's fixed-width box, so that the items after it
+  // stay put when the font arrives. Its empty alternative text keeps the glyph
+  // out of the link's accessible name, which is the link's title.
+  &__item--home a::before {
+    @extend .fa-solid;
+    content: fa.fa-content(fa.$var-house);
+    content: fa.fa-content(fa.$var-house) / '';
   }
 }
