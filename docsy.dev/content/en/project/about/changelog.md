@@ -179,7 +179,7 @@ history since 0.18.1][].
 - **[Breadcrumbs][ug-breadcrumbs]**: changed them to start with a link to the
   home page, shown as a house icon, and to show on top-level pages, whose
   `<nav>` now carries `td-breadcrumbs--home-and-next`, not
-  `td-breadcrumbs--single`. Each can be hidden with CSS.
+  `td-breadcrumbs--single`. Each can be hidden with CSS ([#2989][]).
 
 **New**:
 
@@ -189,7 +189,7 @@ history since 0.18.1][].
 
 - Changed the divider of [breadcrumbs][ug-breadcrumbs] from a slash to a
   chevron, drawn after each item, in its `::after`, where it was before each, in
-  its `::before`.
+  its `::before` ([#2989][]).
 - Changed the [section index][ug-section-index] to list a page's direct
   children, including `build.list: local` and `type: search` pages, a home's
   top-level sections, and the children of a section without `_index.md`
@@ -246,6 +246,7 @@ history since 0.18.1][].
 [#2984]: https://github.com/docsy/docsy/pull/2984
 [#2986]: https://github.com/docsy/docsy/pull/2986
 [#2987]: https://github.com/docsy/docsy/pull/2987
+[#2989]: https://github.com/docsy/docsy/pull/2989
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
