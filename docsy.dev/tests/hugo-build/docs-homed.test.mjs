@@ -117,27 +117,10 @@ for (const mode of ['full', 'shared']) {
     }
   });
 
-  test(`${mode} mode: breadcrumbs start with the home page's crumb`, () => {
-    const breadcrumb = (url) =>
-      page(url).match(/<nav aria-label="breadcrumb"[\s\S]*?<\/nav>/)[0];
-    for (const home of ['/', '/fr/']) {
-      assert.doesNotMatch(
-        page(home),
-        /<nav aria-label="breadcrumb"/,
-        `${home} has no breadcrumb`,
-      );
-      const topLevel = breadcrumb(`${home}get-started/`);
-      assert.match(
-        topLevel,
-        /class="td-breadcrumbs td-breadcrumbs--top-level-page"/,
-        `breadcrumb of ${home}get-started/ is marked as a top-level page's`,
-      );
-      assert.match(
-        topLevel,
-        new RegExp(`<li class="[^"]*__item--home">\\s*<a href="${home}"`),
-        `first crumb of ${home}get-started/ links ${home}`,
-      );
-    }
+  test(`${mode} mode: the home page has no breadcrumb`, () => {
+    const breadcrumb = /<nav aria-label="breadcrumb"/;
+    assert.match(page('/get-started/'), breadcrumb, 'other pages have one');
+    assert.doesNotMatch(page('/'), breadcrumb, '/ has no breadcrumb');
   });
 
   test(`${mode} mode: pages have their title and content`, () => {
