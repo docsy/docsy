@@ -502,7 +502,7 @@ with a link to the home page, shown as a house icon. To hide parts of it, add a
   the home-page link and the page itself:
 
   ```scss
-  .td-breadcrumbs--home-single {
+  .td-breadcrumbs--home-and-next {
     display: none;
   }
   ```
@@ -587,11 +587,12 @@ The breadcrumb markup carries Docsy [semantic classes][]: `td-breadcrumbs` on
 the `<nav>`, containing a `td-breadcrumbs__list` of `td-breadcrumbs__item`
 entries, with `aria-current="page"` marking the current page's item, and
 `td-breadcrumbs__item--home` the home page's. The `<nav>` also carries
-`td-breadcrumbs--home-single` on a top-level page, and `td-breadcrumbs--single`
-on a home page that has a breadcrumb, such as that of a [docs-homed site][]:
-this single-element list is hidden by default. Target these classes and the
-attribute to restyle it. In taxonomy results pages, breadcrumbs render without
-ARIA attributes: no current-item styling applies in that summary context.
+`td-breadcrumbs--home-and-next` on a top-level page, and
+`td-breadcrumbs--single` on a home page that has a breadcrumb, such as that of a
+[docs-homed site][]: this single-element list is hidden by default. Target these
+classes and the attribute to restyle it. In taxonomy results pages, breadcrumbs
+render without ARIA attributes: no current-item styling applies in that summary
+context.
 
 Items are separated by a chevron. To use another divider, set Bootstrap's
 `$breadcrumb-divider` variable, and `$breadcrumb-divider-flipped` for

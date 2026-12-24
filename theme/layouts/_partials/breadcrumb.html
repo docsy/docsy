@@ -2,7 +2,7 @@
 {{ if .IsHome -}}
   {{ $modifier = "td-breadcrumbs--single" -}}
 {{ else if or (not .Parent) .Parent.IsHome -}}
-  {{ $modifier = "td-breadcrumbs--home-single" -}}
+  {{ $modifier = "td-breadcrumbs--home-and-next" -}}
 {{ end -}}
 <nav aria-label="breadcrumb" class="td-breadcrumbs
     {{- with $modifier }} {{ . }} {{- end }}">
