@@ -1,11 +1,11 @@
 diff --git a/config/_default/hugo.yaml b/config/docs-homed/hugo.yaml
-index 63c437381c08d7ca443114db8a6caa8e2679eb50..3a5ca1507b59dac182bb70053bdaf6745da03a1c 100644
+index 4bb268e3838cbcf2d37a6505cafd04849bf8fb86..103a71408dde9c366212a919c8adefcd4aefb323 100644
 --- a/config/_default/hugo.yaml
 +++ b/config/docs-homed/hugo.yaml
 @@ -48,2 +48,3 @@ markup:
  params:
 +  path_base_for_github_subdir: tmp/docs-homed/
-   hugoMinVersion: &hugoMinVersion 0.173.0
+   hugoMinVersion: &hugoMinVersion 0.173.1
 @@ -105,3 +106,3 @@ params:
        - name: Contributing
 -        url: /docs/contributing/

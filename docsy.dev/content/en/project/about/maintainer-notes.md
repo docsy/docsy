@@ -380,6 +380,7 @@ npm run test:build-equivalence -- --base REF
   checkout's, uncommitted changes included. The checkout's theme is built with
   the dependencies it has installed: when its lock has changed, run
   `npm run install:theme-deps` first.
+- Builds without minification, so that a change in whitespace alone shows.
 - Fails when any published file differs, and names the files. It ignores the two
   differences that two builds of one theme show: the order of a sitemap's
   `hreflang` links, and the build time on the project page.

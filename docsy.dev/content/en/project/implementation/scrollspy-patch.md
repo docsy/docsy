@@ -40,8 +40,9 @@ and updates the runtime patch file. If the Bootstrap method code has changed to
 a degree that the patch no longer works, CI will fail, indicating that the patch
 file needs manual review and updates.
 
-Until the [upstream ScrollSpy fix][] is released in a future Bootstrap version,
-this patch ensures that active TOC entry tracking works reliably for all pages.
+The [upstream ScrollSpy fix][] for Bootstrap 5 was closed without being merged,
+so the patch stays. Whether Bootstrap 6 lets Docsy drop it is tracked in
+[#2996][].
 
 ## References
 
@@ -54,6 +55,7 @@ this patch ensures that active TOC entry tracking works reliably for all pages.
 [#2329]: https://github.com/docsy/docsy/issues/2329
 [#2382]: https://github.com/docsy/docsy/pull/2382
 [#2383]: https://github.com/docsy/docsy/pull/2383
+[#2996]: https://github.com/docsy/docsy/issues/2996
 [Active TOC entry tracking with ScrollSpy]:
   /docs/content/navigation/#toc-entry-tracking
 [CI/CD `scrollspy-patch` details]:

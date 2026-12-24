@@ -1,7 +1,7 @@
 // Build-equivalence control, theme-swap form: does docsy.dev publish the same
-// files under two themes? Production builds in both chrome modes, every file
-// compared by content hash. One site against two themes, so it is blind to
-// site content by design.
+// files under two themes? Unminified production builds in both chrome modes,
+// every file compared by content hash. One site against two themes, so it is
+// blind to site content by design.
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -99,9 +99,11 @@ function build(theme, chrome, dest) {
     ),
     `${dest}: Hugo mounts the theme ${theme}`,
   );
+  // Minified builds would hide a change in whitespace alone. The flag comes
+  // after the script's own `--minify`, and wins.
   const { status, stdout, stderr } = hugo(
     'build:production',
-    ...['--destination', dest],
+    ...['--minify=false', '--destination', dest],
   );
   const log = stdout + stderr;
   writeFileSync(`${dest}.log`, log);
