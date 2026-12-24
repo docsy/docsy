@@ -461,9 +461,9 @@ details, see [ScrollSpy][].
 
 ## Breadcrumb navigation
 
-[Breadcrumb navigation][] appears at the top of each page by default, other than
-the home page. It starts with a breadcrumb linking to the home page, shown as a
-house icon.
+[Breadcrumb navigation][] appears at the top of each `docs` and `blog` page by
+default, other than the home page. It starts with a breadcrumb linking to the
+home page, shown as a house icon.
 
 Customize the breadcrumb navigation by adding [style overrides][] to your
 project:
@@ -493,8 +493,8 @@ project:
   }
   ```
 
-- To show another solid [Font Awesome icon][] in place of the house, set the
-  icon's Unicode value:
+- To show another solid [Font Awesome icon][icons] in place of the house, set
+  the icon's Unicode value:
 
   ```scss
   .td-breadcrumbs__item--home a::before {
@@ -503,7 +503,7 @@ project:
   ```
 
   Keep the trailing `/ ''`: it gives the icon empty alternative text, so that
-  screen readers name the link by the home page's title.
+  screen readers name the link by the home page's link title.
 
 - To separate breadcrumbs with a slash, or another divider, in place of the
   chevron:
@@ -514,10 +514,8 @@ project:
   }
   ```
 
-  For a divider that is mirrored in right-to-left languages, as the chevron is,
-  set Bootstrap's `$breadcrumb-divider` and `$breadcrumb-divider-flipped` in
-  your [project variables file][style overrides] instead. For details, see
-  Bootstrap's [breadcrumb dividers][].
+  Browsers mirror a character such as the chevron in right-to-left languages.
+  For other dividers, such as an SVG, see Bootstrap's [breadcrumb dividers][].
 
 Breadcrumb navigation is also shown for each item in the taxonomy results page
 &mdash; that is, when you click one of the taxonomy labels such as _Categories_
@@ -673,7 +671,6 @@ For details, see [scroll styles][].
 [docs section landing page]: /docs/content/adding-content/#docs-section-landing-pages
 [docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [experimental]: /project/about/changelog/#experimental
-[Font Awesome icon]: https://fontawesome.com/icons/
 [fragment]: https://gohugo.io/quick-reference/glossary/#fragment
 [heading IDs are auto-generated]: https://gohugo.io/configuration/markup/#parserautoheadingid
 [hook]: https://gohugo.io/templates/render-hooks/

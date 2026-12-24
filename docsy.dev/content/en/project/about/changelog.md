@@ -179,7 +179,7 @@ history since 0.18.1][].
 - **[Breadcrumbs][ug-breadcrumbs]**: changed them to start with a link to the
   home page, shown as a house icon, and to show on top-level pages, where a new
   class, `td-breadcrumbs--top-level-page`, replaces `td-breadcrumbs--single`.
-  Each can be hidden with CSS ([#2989][]).
+  Each change can be undone with CSS ([#2989][]).
 
 **New**:
 

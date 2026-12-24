@@ -24,7 +24,8 @@
     {{ if $isActive -}}
       {{ .p1.LinkTitle -}}
     {{ else if .p1.IsHome -}}
-      <a href="{{ .p1.RelPermalink }}" title="{{ .p1.LinkTitle }}"></a>
+      {{/* Named by title: term.html strips ARIA attributes. */ -}}
+      <a href="{{ .p1.RelPermalink }}" title="{{ .p1.LinkTitle | default .p1.Site.Title }}"></a>
     {{- else -}}
       <a href="{{ .p1.RelPermalink }}">{{ .p1.LinkTitle }}</a>
     {{- end -}}
