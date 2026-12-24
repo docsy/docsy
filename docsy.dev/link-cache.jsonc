@@ -2029,9 +2029,9 @@
     "when": "2026-12-07T04:27:12Z",
     "via": "lychee",
   },
-  "https://github.com/docsy/docsy/issues/new?title=Hugo%200.167.0-0.173.0%20upgrade%20guide": {
+  "https://github.com/docsy/docsy/issues/new?title=Hugo%200.167.0-0.173.1%20upgrade%20guide": {
     "result": 200,
-    "when": "2026-12-24T04:06:15Z",
+    "when": "2026-12-24T20:10:10Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/new?title=Hugo%20Content%20Tips": {
@@ -3891,6 +3891,11 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/cascade/#target": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/imaging/#meta": {
     "result": 200,
     "when": "2026-12-24T18:56:10Z",
@@ -3941,6 +3946,11 @@
     "when": "2026-12-23T03:32:53Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/minify/#minifier": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/module/#files": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
@@ -3971,9 +3981,19 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/search/": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/security/": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/configuration/segments/": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
     "via": "lychee",
   },
   "https://gohugo.io/content-management/build-options/#list": {
@@ -4126,9 +4146,19 @@
     "when": "2026-12-14T04:31:43Z",
     "via": "lychee",
   },
+  "https://gohugo.io/functions/images/meta/": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/functions/js/build/": {
     "result": 200,
     "when": "2026-12-14T04:31:43Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/functions/partials/include/": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
     "via": "lychee",
   },
   "https://gohugo.io/functions/relref/": {
@@ -4259,6 +4289,11 @@
   "https://gohugo.io/methods/site/params/": {
     "result": 200,
     "when": "2026-12-14T04:31:42Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/methods/site/searchclient/": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
     "via": "lychee",
   },
   "https://gohugo.io/quick-reference/emojis/": {
