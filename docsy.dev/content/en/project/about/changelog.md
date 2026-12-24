@@ -176,6 +176,10 @@ history since 0.18.1][].
   a page out of its section's [index][ug-section-index] and Markdown version,
   unless the page sets `hide_summary: false`. This is a step towards Hugo's
   `build.list`, which sets a page's membership of lists ([#2971][]).
+- **[Breadcrumbs][ug-breadcrumbs]**: changed them to start with a link to the
+  home page, shown as a house icon, and to show on top-level pages, whose
+  `<nav>` now carries `td-breadcrumbs--home-single`, not
+  `td-breadcrumbs--single`. Each can be hidden with CSS.
 
 **New**:
 
@@ -243,6 +247,7 @@ history since 0.18.1][].
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
 [hugo-0.173.0]: https://github.com/gohugoio/hugo/releases/tag/v0.173.0
+[ug-breadcrumbs]: /docs/content/navigation/#breadcrumb-navigation
 [ug-code-styles]: /docs/content/lookandfeel/#lightdark-code-styles
 [ug-docs-homed]: /docs/content/adding-content/#docs-homed-site
 [ug-hide-sidebar-entries]: /docs/content/navigation/#hide-sidebar-entries
