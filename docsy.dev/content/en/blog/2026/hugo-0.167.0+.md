@@ -65,28 +65,9 @@ control, or that renders untrusted Markdown.
 ### {{% _param BREAKING %}} Security fixes (0.173.0-0.173.1) {#security-fixes}
 
 Hugo [0.173.0][hugo-0.173.0] fixes four security advisories, two of them rated
-High. Go straight to [0.173.1][hugo-0.173.1], which completes two of the fixes
-and restricts what a theme can configure:
-
-- **Internal types** (High): several template values exposed Hugo's internal
-  objects and, through them, the host file system to a third-party theme or
-  module. Template execution now refuses field and method access on internal,
-  file system, exec, template, and reflection types, in translation strings too.
-  Docsy's own templates reach none of them.
-- **Git metadata** (High): with `enableGitInfo` on, as docsy-example has it, a
-  malicious module or module proxy could write arbitrary files. Docsy, taken as
-  a Hugo module, requires no other module.
-- **`hugo mod get ./...`** (Medium): the command loaded the configuration of
-  each nested directory, which could set `module.auth`, run by Go as `GOAUTH`,
-  the module proxy, or the location of Go's module cache.
-- **Dangerous URLs** (Medium): where `markup.goldmark.renderer.unsafe` is
-  `false`, a `javascript:` URL could be assembled across text and shortcodes.
-  The check now covers the whole attribute value.
-- **Theme configuration** (no advisory): a theme or module could add a language
-  to a site that configures none, and with it a `security` policy of its own.
-  Hugo now ignores `security` and `newContentEditor` in the configuration of
-  themes and modules, and accepts the two keys only at the root of yours.
-  Docsy's theme configuration sets neither key and no language.
+High; its release notes describe each. Go straight to [0.173.1][hugo-0.173.1],
+which completes two of the fixes and stops a theme or module from setting
+`security`. Docsy itself needs no change for any of them.
 
 #### Actions {#security-fixes-actions}
 
