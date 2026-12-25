@@ -563,9 +563,9 @@ Hugo {{% param hugoSupportedVers %}}.
 
 ## {{% _param FAS rocket primary %}} Upgrade to Hugo {{% param hugoSupportedVers %}} {#upgrade}
 
-After addressing the actions that apply to your site, [upgrade
-Hugo][update-hugo] to [{{% param hugoSupportedVers %}}][hugo-supported-version].
-Beyond its fixes, the upgrade brings:
+[Upgrade Hugo][update-hugo] to
+[{{% param hugoSupportedVers %}}][hugo-supported-version], addressing the
+actions that apply to your site as you do. Beyond its fixes, the upgrade brings:
 
 - Shorter builds on large sites. Hugo [0.166.0][hugo-0.166.0] through
   [0.170.0][hugo-0.170.0] read a partial's template file again at each `return`,
