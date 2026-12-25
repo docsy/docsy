@@ -337,11 +337,10 @@ and an alias equals another page's URL. The warning fails the update guide's
 
 ### {{% _param BREAKING %}} HTML in menu entries escaped (0.169.0) {#menu-icons}
 
-Hugo [0.169.0][hugo-0.169.0] escapes the `pre` and `post` values of a menu entry
-that a page's front matter defines: front matter is content, which Hugo doesn't
-trust with raw HTML by default. Entries defined in the site configuration render
-as before. Docsy's navbar renders both values, and the user guide showed the
-front-matter form for navbar icons through Docsy 0.18.
+Hugo [0.169.0][hugo-0.169.0] escapes the [`pre` and `post`][hugo-menu-pre]
+values of a menu entry that a page's front matter defines, the form that Docsy's
+user guide showed for navbar icons through 0.18. Entries defined in the site
+configuration render as before.
 
 #### Actions {#menu-icons-actions}
 
@@ -551,6 +550,7 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-imaging-meta]: https://gohugo.io/configuration/imaging/#meta
 [hugo-link-hook]: <https://github.com/gohugoio/hugo/blob/v{{% param hugoSupportedVers %}}/tpl/tplimpl/embedded/templates/_markup/render-link.html>
 [hugo-link-hooks]: https://gohugo.io/render-hooks/links/
+[hugo-menu-pre]: https://gohugo.io/methods/menu-entry/pre/
 [hugo-minify]: https://gohugo.io/configuration/minify/#minifier
 [hugo-mount-files]: https://gohugo.io/configuration/module/#files
 [hugo-mount-sites]: https://gohugo.io/configuration/module/#sites
