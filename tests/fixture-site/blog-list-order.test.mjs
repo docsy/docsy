@@ -23,8 +23,8 @@ test('blog list and sidebar order posts alike, across list pages', () => {
     files: {
       'content/blog/_index.md': frontMatter({ title: 'Blog' }),
       'content/blog/a.md': post('A', '2026-02-02'),
-      'content/blog/b.md': post('B', '2026-02-02T09:00:00Z'),
-      'content/blog/c.md': post('C', '2026-02-02T09:00:00Z'),
+      'content/blog/b.md': post('B', '2026-02-02 00:00:01'),
+      'content/blog/c.md': post('C', '2026-02-02 00:00:01'),
       'content/blog/old.md': post('Old', '2025-01-01'),
       'content/blog/weighted.md': post('Weighted', '2026-01-15', { weight: 1 }),
     },
