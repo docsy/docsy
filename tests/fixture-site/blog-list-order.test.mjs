@@ -23,8 +23,8 @@ test('blog list and sidebar order posts alike, across list pages', () => {
     files: {
       'content/blog/_index.md': frontMatter({ title: 'Blog' }),
       'content/blog/a.md': post('A', '2026-02-02'),
-      'content/blog/b.md': post('B', '2026-02-02'),
-      'content/blog/c.md': post('C', '2026-01-01'),
+      'content/blog/b.md': post('B', '2026-02-02T09:00:00Z'),
+      'content/blog/c.md': post('C', '2026-02-02T09:00:00Z'),
       'content/blog/old.md': post('Old', '2025-01-01'),
       'content/blog/weighted.md': post('Weighted', '2026-01-15', { weight: 1 }),
     },
@@ -32,15 +32,15 @@ test('blog list and sidebar order posts alike, across list pages', () => {
   assert.deepEqual(
     ['', 'page/2/', 'page/3/'].map((p) => listed(site, `blog/${p}index.html`)),
     [
-      ['Posts in 2026', '/blog/weighted/', '/blog/a/'],
-      ['Posts in 2026', '/blog/b/', '/blog/c/'],
+      ['Posts in 2026', '/blog/weighted/', '/blog/b/'],
+      ['Posts in 2026', '/blog/c/', '/blog/a/'],
       ['Posts in 2025', '/blog/old/'],
     ],
     'years run newest first, each in default page order',
   );
   assert.deepEqual(
     navLinks(site.publicFile('blog/index.html')),
-    ['', 'weighted/', 'a/', 'b/', 'c/', 'old/'].map((p) => `/blog/${p}`),
+    ['', 'weighted/', 'b/', 'c/', 'a/', 'old/'].map((p) => `/blog/${p}`),
     'sidebar has the same order',
   );
 });
