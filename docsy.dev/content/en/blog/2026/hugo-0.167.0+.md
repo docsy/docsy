@@ -339,11 +339,11 @@ render hook for some or all of its pages, and your site configuration has no
 
 - Build your site twice, with and without [`useEmbedded`][hugo-use-embedded] set
   to `never` under both `markup.goldmark.renderHooks.link` and
-  `markup.goldmark.renderHooks.image`, and compare the `href` and `src` values
-  of the two outputs.
+  `markup.goldmark.renderHooks.image`, except where you already set a value, and
+  compare the `href` and `src` values of the two outputs.
 - Rewrite each link that moved to the wrong page as a path relative to the
   page's file.
-- Or keep plain rendering, by keeping the two settings.
+- Or keep plain rendering, by keeping those settings.
 
 {{% _param CLEANUP %}} **Applies if** your project has a link or an image render
 hook of its own. Yours still takes precedence over Hugo's.
@@ -462,8 +462,8 @@ but not a media type, as RSS and a custom Atom format do, or a catch-all
 problems in one build with `errorf` or `erroridf`. Each page reports its first
 problem only.
 
-- To report several problems in one build, call `warnf`, as Hugo suggests. A
-  warning doesn't fail the build, so end with an `errorf` where it should.
+- To report several problems in one build, call `warnf`, as Hugo suggests.
+  Unlike `errorf`, it doesn't fail the build.
 
 {{% _param BREAKING %}} **Applies if** a template of yours compares times with
 `eq`, `ne`, `in`, `uniq`, or `intersect`, or prints the zone of a parsed time.
