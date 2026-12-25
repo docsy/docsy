@@ -429,8 +429,8 @@ weight: 20
 
 Docsy's `blog` layout also gives you a left nav menu (like the `docs` layout),
 and a list-type index page for your blog that's applied to `/blog/_index.md` and
-automatically displays snippets of all your recent posts in reverse
-chronological order.
+automatically displays snippets of all your recent posts, newest first. To place
+a post ahead of the others from its year, set its `weight`.
 
 To create different blog categories to organize your posts, create subfolders in
 `blog/`. For instance, in our
