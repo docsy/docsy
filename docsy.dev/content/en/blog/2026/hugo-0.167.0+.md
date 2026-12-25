@@ -293,9 +293,13 @@ Hugo release given.
 | `disableDefaultLanguageRedirect`                                                                   |   ℹ️   | [0.172.0][hugo-0.172.0] | `disableDefaultSiteRedirect`                                                                      |
 | `hugo.IsExtended`                                                                                  |   ℹ️   | 0.171.0                 | Nothing: it's always `true`                                                                       |
 | `.Params.title`, or another reserved field read through `.Params`, `.Param`, `ByParam`, or `where` |   ℹ️   | [0.169.0][hugo-0.169.0] | The [page method][hugo-fm-fields], such as `.Title`; for `summary`, `.RawSummary`                 |
-| `{{%/* param description */%}}`, or another reserved field                                         |   ℹ️   | 0.169.0                 | A shortcode of your own that calls the page method, as in `{{ .Page.Description }}`               |
+| `{{%/* param description */%}}`, or another reserved field                                         |   ℹ️   | 0.169.0                 | A shortcode of your own that calls the page method, as in `{{ .Page.Description }}`[^_param]      |
 | `cleanDestinationDir`, at the root of your configuration                                           |   ℹ️   | [0.167.0][hugo-0.167.0] | `build.cleanDestinationDir.enable`                                                                |
 | `resources.PostProcess`                                                                            |   ℹ️   | [0.164.0][hugo-0.164.0] | [`templates.Defer`][hugo-defer]                                                                   |
+
+[^_param]:
+    For `description`, Docsy 0.19 also has an experimental shortcode:
+    `{{%/* _param description */%}}`.
 
 ## Output {#output-group}
 
