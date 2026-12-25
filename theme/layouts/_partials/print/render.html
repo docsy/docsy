@@ -1,7 +1,7 @@
 {{ define "recurse-toc" }}
   {{ $s := .section }}
   {{ $psid := .psid }}
-  {{ $pages := (union $s.Pages $s.Sections).ByWeight }}
+  {{ $pages := $s.Pages }}
   {{ $subSection := 1 }}
 
   {{ range where $pages ".Params.no_print" "!=" true }}
@@ -19,7 +19,7 @@
 {{ define "recurse-content" }}
   {{ $s := .section }}
   {{ $psid := .psid }}
-  {{ $pages := (union $s.Pages $s.Sections).ByWeight }}
+  {{ $pages := $s.Pages }}
   {{ $subSection := 1 }}
 
   {{ $breakOnWordCount := default 50 ($s.Site.Param "print.section_break_wordcount") }}
