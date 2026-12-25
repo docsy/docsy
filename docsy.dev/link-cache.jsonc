@@ -3336,6 +3336,16 @@
     "when": "2026-12-07T04:27:11Z",
     "via": "lychee",
   },
+  "https://github.com/gohugoio/hugo/blob/v0.173.1/tpl/tplimpl/embedded/templates/_markup/render-image.html": {
+    "result": 200,
+    "when": "2026-12-25T01:31:07Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/blob/v0.173.1/tpl/tplimpl/embedded/templates/_markup/render-link.html": {
+    "result": 200,
+    "when": "2026-12-25T01:31:07Z",
+    "via": "lychee",
+  },
   "https://github.com/gohugoio/hugo/issues/14361": {
     "result": 200,
     "when": "2026-12-04T15:29:43Z",

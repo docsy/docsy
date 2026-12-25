@@ -309,7 +309,7 @@ without an error or a warning.
 ### {{% _param BREAKING %}} Link and image render hooks on by default (0.171.0) {#render-hooks}
 
 Hugo [0.171.0][hugo-0.171.0] turns on its embedded link and image render hooks,
-each for every project that has no hook of that kind. They were on only for
+each wherever your project has no hook of that kind. They were on only for
 multilingual single-host projects that leave `duplicateResourceFiles` off. The
 hooks resolve a Markdown destination to a page or resource of your site, so on a
 site new to them, `href` and `src` values change:
@@ -332,9 +332,9 @@ user guide.
 #### Actions {#render-hooks-actions}
 
 {{% _param BREAKING %}} **Applies if** your project lacks a link or an image
-render hook of its own, and your site configuration has no `languages` key,
-gives each language its own `baseURL`, or sets `duplicateResourceFiles`.
-Destinations change without a warning.
+render hook for some or all of its pages, and your site configuration has no
+`languages` key, gives each language its own `baseURL`, or sets
+`duplicateResourceFiles`. Destinations change without a warning.
 
 - Build your site twice, with and without [`useEmbedded`][hugo-use-embedded] set
   to `never` under both `markup.goldmark.renderHooks.link` and
@@ -343,6 +343,13 @@ Destinations change without a warning.
 - Rewrite each link that moved to the wrong page as a path relative to the
   page's file.
 - Or keep plain rendering, by keeping the two settings.
+
+{{% _param CLEANUP %}} **Applies if** your project has a link or an image render
+hook of its own. Yours still takes precedence over Hugo's.
+
+- Diff your hook against Hugo's [link hook][hugo-link-hook] or [image
+  hook][hugo-image-hook]. Then drop yours if you no longer need it, or port the
+  parts of Hugo's that yours lacks.
 
 ### {{% _param BREAKING %}} URL changes (0.167.0-0.172.4) {#urls}
 
@@ -597,9 +604,11 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-defer]: https://gohugo.io/functions/templates/defer/
 [hugo-deprecation]: https://gohugo.io/troubleshooting/deprecation/
 [hugo-fm-fields]: https://gohugo.io/content-management/front-matter/#fields
+[hugo-image-hook]: <https://github.com/gohugoio/hugo/blob/v{{% param hugoSupportedVers %}}/tpl/tplimpl/embedded/templates/_markup/render-image.html>
 [hugo-image-meta]: https://gohugo.io/methods/resource/meta/
 [hugo-images-meta]: https://gohugo.io/functions/images/meta/
 [hugo-imaging-meta]: https://gohugo.io/configuration/imaging/#meta
+[hugo-link-hook]: <https://github.com/gohugoio/hugo/blob/v{{% param hugoSupportedVers %}}/tpl/tplimpl/embedded/templates/_markup/render-link.html>
 [hugo-minify]: https://gohugo.io/configuration/minify/#minifier
 [hugo-mount-files]: https://gohugo.io/configuration/module/#files
 [hugo-mount-sites]: https://gohugo.io/configuration/module/#sites
