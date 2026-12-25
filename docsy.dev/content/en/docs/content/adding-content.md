@@ -429,8 +429,14 @@ weight: 20
 
 Docsy's `blog` layout also gives you a left nav menu (like the `docs` layout),
 and a list-type index page for your blog that's applied to `/blog/_index.md` and
-automatically displays snippets of all your recent posts in reverse
-chronological order.
+automatically displays snippets of all your recent posts, newest first.
+
+> [!TIP] Change the order of posts
+>
+> - To order posts published on the same day, add a time to their `date`, such
+>   as `2026-02-02 00:00:01`: the latest comes first.
+> - To place posts ahead of the others from their year, give them a nonzero
+>   `weight`: the lowest comes first.
 
 To create different blog categories to organize your posts, create subfolders in
 `blog/`. For instance, in our
