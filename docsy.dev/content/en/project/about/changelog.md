@@ -198,6 +198,8 @@ history since 0.18.1][].
   `params` no longer shows ([#2980][]).
 - Fixed blog lists to sort each year's posts as the sidebar does: by `weight`
   first, and with same-date posts no longer reversed ([#1197][]).
+- Fixed relative and same-page links in a page's `description`: under Hugo's
+  link hook, they resolved from the home page.
 - Fixed the home page's navbar entry, if any, showing as active on every page:
   it is active only where no other entry is ([#2983][]).
 - Fixed false warnings of truncated sidebar entries when
