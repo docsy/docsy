@@ -152,14 +152,6 @@ feature of the former extended edition except LibSass. Dart Sass, which Docsy's
 styles already compile with, is the default and only Sass transpiler. For what
 Docsy itself requires of Hugo, see the [Docsy 0.19 release post][0.19].
 
-Two traces of the edition remain:
-
-- **Release archives**: the `hugo_extended_*` name survives only as an alias,
-  for the `linux-amd64` (`.tar.gz` and `.deb`), `Linux-64bit`, `linux-arm64`,
-  and `windows-amd64` archives. No macOS archive has one, and the
-  `extended_withdeploy` builds are gone.
-- **`module.hugoVersion.extended`**: the setting has no effect.
-
 #### Actions {#extended-edition-actions}
 
 {{% _param BREAKING %}} **Applies if** your CI or install script downloads a
@@ -175,7 +167,8 @@ alias.
   [Install Dart Sass][install-dart-sass].
 
 {{% _param CLEANUP %}} **Applies if** your site configuration sets
-`module.hugoVersion.extended`, as Docsy's configuration samples did.
+`module.hugoVersion.extended`, as Docsy's configuration samples did. It has no
+effect.
 
 - Remove the setting.
 
