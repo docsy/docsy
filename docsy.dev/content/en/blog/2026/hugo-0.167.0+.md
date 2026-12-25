@@ -181,12 +181,8 @@ Hugo's extended edition, as docsy-example's contribution guidelines did.
 
 Hugo [0.170.0][hugo-0.170.0] gives a command-line flag
 [precedence][hugo-precedence] over the matching `HUGO_*` environment variable,
-where the variable won. Hugo [0.167.0][hugo-0.167.0] sets the default `baseURL`
-to `https://example.org/`, where it was empty.
-
-Hugo [0.173.1][hugo-0.173.1] applies every filter of a [segment][hugo-segments].
-Earlier releases could ignore the filters that follow one with several
-conditions or a negated pattern.
+[0.167.0][hugo-0.167.0] sets a default `baseURL`, and [0.173.1][hugo-0.173.1]
+applies every filter of a [segment][hugo-segments].
 
 #### Actions {#build-actions}
 
