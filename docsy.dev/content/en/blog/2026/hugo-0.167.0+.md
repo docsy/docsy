@@ -102,10 +102,14 @@ or `newContentEditor` under a language. The build fails and names the key.
 - Move the key to the root of your configuration.
 
 {{% _param BREAKING %}} **Applies if** your site takes `security` settings from
-a theme or module through `_merge`, or publishes a language that only a theme
-defines. Hugo drops them without a warning.
+a theme or module through `_merge`. Hugo drops them without a warning.
 
-- Set them in your project's configuration.
+- Set them at the root of your project's configuration.
+
+{{% _param BREAKING %}} **Applies if** your site publishes a language that only
+a theme or module defines. By default, Hugo drops it without a warning.
+
+- Define the language in your project's configuration.
 
 **Applies if** you run `hugo mod get ./...` over a tree that holds third-party
 themes.
