@@ -1,7 +1,7 @@
 ---
 title: Hugo 0.158.0-0.164.x upgrade guide
 linkTitle: Hugo 0.158+
-date: 2026-07-28
+date: 2026-07-29
 lastmod: 2026-07-29
 description: >-
   What changed in Hugo 0.158.0 through 0.164.x for Docsy sites: breaking
