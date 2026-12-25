@@ -15,6 +15,7 @@ tags: [hugo, upgrade]
 params:
   docsyReleaseVers: 0.19.0
   hugoSupportedVers: 0.173.1
+cSpell:ignore: avanzado ayuda chromastyles exif GOAUTH linux withdeploy
 ---
 
 This post is a companion to the [Docsy 0.19 release post][0.19], whose [upgrade
@@ -347,10 +348,10 @@ render hook for some or all of its pages, and your site configuration has no
 {{% _param CLEANUP %}} **Applies if** your project has a link or an image render
 hook of its own. Yours still takes precedence over Hugo's.
 
-- Diff your hook against Hugo's [link hook
+- Compare your hook to Hugo's [link hook
   (v{{% param hugoSupportedVers %}})][hugo-link-hook] or [image hook
-  (v{{% param hugoSupportedVers %}})][hugo-image-hook]. Then drop yours if you
-  no longer need it, or port the parts of Hugo's that yours lacks.
+  (v{{% param hugoSupportedVers %}})][hugo-image-hook]. Drop yours if Hugo's is
+  suitable, or port the parts you need.
 
 ### {{% _param BREAKING %}} URL changes (0.167.0-0.172.4) {#urls}
 
