@@ -511,6 +511,8 @@ it, such as:
   past `summaryLength` to close an open list or blockquote. On a Docsy site,
   this reaches the meta description of a page that sets no `description`, and
   the item descriptions of RSS feeds.
+- **Images**: since Hugo 0.167.0, an image cropped or filled with the `smart`
+  anchor, the default of Docsy's cover block, has a new file name.
 
 #### Actions {#output-actions}
 
