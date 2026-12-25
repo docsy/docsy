@@ -266,33 +266,21 @@ without an error or a warning.
 
 ### {{% _param BREAKING %}} Link and image render hooks on by default (0.171.0) {#render-hooks}
 
-Hugo [0.171.0][hugo-0.171.0] turns on its embedded link and image render hooks,
-each wherever your project has no hook of that kind. They were on only for
-multilingual single-host projects that leave `duplicateResourceFiles` off. The
-hooks resolve a Markdown destination to a page or resource of your site, so on a
-site new to them, `href` and `src` values change:
-
-- A link to a page takes that page's permalink.
-- A relative link resolves from the page's file, not from its URL: on the page
-  `/docs/folder/page/`, `[up](../)` leads to `/docs/`, where the browser read it
-  as `/docs/folder/`.
-- A same-page fragment, such as `#options`, gains its page's path. In a
-  section's print view, it leads back to that page.
-- An image `src` that points to a page resource becomes root-relative.
-
-A link checker doesn't catch a relative link that now leads to another page that
-exists.
-
-Docsy takes Hugo's default: the theme has no link or image hook and sets no
-`useEmbedded` value. For how Hugo resolves links, see [Links][ug-links] in the
-user guide.
+Hugo [0.171.0][hugo-0.171.0] turns on its embedded [link render
+hook][hugo-link-hooks] and [image render hook][hugo-image-hooks], each wherever
+your project has no hook of that kind. The hooks resolve a Markdown destination
+to a page or resource of your site, so on a site new to them, `href` and `src`
+values change. Among them, a same-page fragment such as `#options` gains its
+page's path: in a section's print view, it leads back to that page. For how
+links resolve, see [Links][ug-links] in the user guide.
 
 #### Actions {#render-hooks-actions}
 
 {{% _param BREAKING %}} **Applies if** your project lacks a link or an image
 render hook for some or all of its pages, and your site configuration has no
 `languages` key, gives each language its own `baseURL`, or sets
-`duplicateResourceFiles` to `true`. Destinations change without a warning.
+`duplicateResourceFiles` to `true`. Destinations change without a warning, and a
+link checker misses a link that now leads to another page that exists.
 
 - Build your site twice, with and without [`useEmbedded`][hugo-use-embedded] set
   to `never` under both `markup.goldmark.renderHooks.link` and
@@ -567,10 +555,12 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-deprecation]: https://gohugo.io/troubleshooting/deprecation/
 [hugo-fm-fields]: https://gohugo.io/content-management/front-matter/#fields
 [hugo-image-hook]: <https://github.com/gohugoio/hugo/blob/v{{% param hugoSupportedVers %}}/tpl/tplimpl/embedded/templates/_markup/render-image.html>
+[hugo-image-hooks]: https://gohugo.io/render-hooks/images/
 [hugo-image-meta]: https://gohugo.io/methods/resource/meta/
 [hugo-images-meta]: https://gohugo.io/functions/images/meta/
 [hugo-imaging-meta]: https://gohugo.io/configuration/imaging/#meta
 [hugo-link-hook]: <https://github.com/gohugoio/hugo/blob/v{{% param hugoSupportedVers %}}/tpl/tplimpl/embedded/templates/_markup/render-link.html>
+[hugo-link-hooks]: https://gohugo.io/render-hooks/links/
 [hugo-minify]: https://gohugo.io/configuration/minify/#minifier
 [hugo-mount-files]: https://gohugo.io/configuration/module/#files
 [hugo-mount-sites]: https://gohugo.io/configuration/module/#sites
