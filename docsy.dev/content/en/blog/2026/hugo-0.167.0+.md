@@ -264,7 +264,8 @@ build.
 {{% _param BREAKING %}} **Applies if** your build uses a deprecated name. Hugo
 logs each one as an `ERROR`, which fails the build, or as a `WARN` or an `INFO`.
 
-- List the names with Hugo {{% param hugoSupportedVers %}}:
+- List the names with Hugo {{% param hugoSupportedVers %}}, run the way your
+  site runs it:
 
   ```sh
   hugo --logLevel info 2>&1 | grep deprecated | sort -u
