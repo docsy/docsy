@@ -3916,6 +3916,11 @@
     "when": "2026-12-24T20:10:10Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/front-matter/#settings": {
+    "result": 200,
+    "when": "2026-12-25T14:36:10Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/imaging/#meta": {
     "result": 200,
     "when": "2026-12-24T18:56:10Z",
