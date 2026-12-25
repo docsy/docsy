@@ -300,22 +300,11 @@ render hook of its own. Yours still takes precedence over Hugo's.
 
 ### {{% _param BREAKING %}} URL changes (0.167.0-0.172.4) {#urls}
 
-Three changes move published URLs or the redirects to them, and a fourth reports
-an alias that collides with a page:
-
-- **Section `slug`**: Hugo [0.167.0][hugo-0.167.0] honors `slug` on section,
-  taxonomy, and term pages, where it was ignored, and their descendants inherit
-  it. `content/help/_index.es.md` with `slug: ayuda` gives `/es/ayuda/` and
-  `/es/ayuda/avanzado/`.
-- **`#` in paths**: Hugo [0.171.0][hugo-0.171.0] drops a `#` from the published
-  path; earlier releases kept it and wrote `%23` in links. Two paths that differ
-  only by the `#`, such as the tags `C` and `C#`, now collide: one page
-  overwrites the other, and only `--printPathWarnings` reports it.
-- **Aliases under a path**: since Hugo [0.172.4][hugo-0.172.4], `.Aliases`
-  includes the `baseURL` path, as `RelPermalink` does.
-- **Alias collisions**: under `--printPathWarnings`, Hugo 0.171.0 warns of an
-  alias that equals another page's URL, where it wrote the redirect and the page
-  to one path without a word.
+Hugo [0.167.0][hugo-0.167.0] applies a section's [`slug`][hugo-slug] to the URLs
+under it, and [0.171.0][hugo-0.171.0] drops a `#` from a page's path. Since
+[0.172.4][hugo-0.172.4], [`.Aliases`][hugo-aliases] includes the `baseURL` path.
+Under `--printPathWarnings`, Hugo 0.171.0 also reports an alias that equals
+another page's URL.
 
 #### Actions {#urls-actions}
 
@@ -550,6 +539,7 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-0.172.4]: https://github.com/gohugoio/hugo/releases/tag/v0.172.4
 [hugo-0.173.0]: https://github.com/gohugoio/hugo/releases/tag/v0.173.0
 [hugo-0.173.1]: https://github.com/gohugoio/hugo/releases/tag/v0.173.1
+[hugo-aliases]: https://gohugo.io/methods/page/aliases/
 [hugo-cascade]: https://gohugo.io/configuration/cascade/#target
 [hugo-defer]: https://gohugo.io/functions/templates/defer/
 [hugo-deprecation]: https://gohugo.io/troubleshooting/deprecation/
@@ -570,6 +560,7 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-search-client]: https://gohugo.io/methods/site/searchclient/
 [hugo-security]: https://gohugo.io/configuration/security/
 [hugo-segments]: https://gohugo.io/configuration/segments/
+[hugo-slug]: https://gohugo.io/content-management/urls/#slug
 [hugo-supported-version]: <https://github.com/gohugoio/hugo/releases/tag/v{{% param hugoSupportedVers %}}>
 [hugo-symlinks]: https://gohugo.io/getting-started/directory-structure/#symbolic-links
 [hugo-translations]: https://gohugo.io/content-management/content-dimensions/#translations
