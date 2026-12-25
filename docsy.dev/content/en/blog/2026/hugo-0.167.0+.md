@@ -377,7 +377,8 @@ an alias that collides with a page:
 {{% _param BREAKING %}} **Applies if** an `_index.md` sets `slug`. The URLs of
 that page and its descendants move without a redirect.
 
-- Remove the `slug`, or keep it and add `aliases` for the old URLs.
+- Remove the `slug`, or keep it and give each moved page an alias for its old
+  URL.
 
 {{% _param BREAKING %}} **Applies if** a file or folder name, a slug, a taxonomy
 term, or a title that your `permalinks` use holds a `#`, as in `C#`. The URL of
