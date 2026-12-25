@@ -196,9 +196,8 @@ history since 0.18.1][].
 - Changed the theme to show a page's description from its `description` field
   alone: no deprecation notice under Hugo 0.169.0, and a `description` set under
   `params` no longer shows ([#2980][]).
-- Fixed the order of posts in blog lists to match the sidebar's: within a year,
-  posts with a `weight` come first, and same-date posts are no longer reversed
-  ([#1197][]).
+- Fixed blog lists to sort each year's posts as the sidebar does: by `weight`
+  first, and with same-date posts no longer reversed ([#1197][]).
 - Fixed the home page's navbar entry, if any, showing as active on every page:
   it is active only where no other entry is ([#2983][]).
 - Fixed false warnings of truncated sidebar entries when

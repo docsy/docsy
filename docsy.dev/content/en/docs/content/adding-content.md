@@ -435,7 +435,8 @@ automatically displays snippets of all your recent posts, newest first.
 >
 > - To order posts published on the same day, add a time to their `date`, such
 >   as `2026-02-02 00:00:01`: the latest comes first.
-> - To place a post ahead of the others from its year, set its `weight`.
+> - To place posts ahead of the others from their year, give them a nonzero
+>   `weight`: the lowest comes first.
 
 To create different blog categories to organize your posts, create subfolders in
 `blog/`. For instance, in our
