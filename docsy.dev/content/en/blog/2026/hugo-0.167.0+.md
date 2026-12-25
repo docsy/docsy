@@ -221,6 +221,11 @@ alias.
 
 - Remove the setting.
 
+{{% _param CLEANUP %}} **Applies if** your README or contributing guide asks for
+Hugo's extended edition, as docsy-example's contribution guidelines did.
+
+- Drop the requirement.
+
 ### {{% _param BREAKING %}} Flags, environment variables, base URL, and segments (0.167.0-0.173.1) {#build}
 
 Hugo [0.170.0][hugo-0.170.0] gives a command-line flag
