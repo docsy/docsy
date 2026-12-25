@@ -343,14 +343,14 @@ render hook for some or all of its pages, and your site configuration has no
 
 - Build your site twice, with and without [`useEmbedded`][hugo-use-embedded] set
   to `never` under both `markup.goldmark.renderHooks.link` and
-  `markup.goldmark.renderHooks.image`, except where you already set a value, and
-  compare the `href` and `src` values of the two outputs.
+  `markup.goldmark.renderHooks.image`, except where you already set a value
+  other than `auto`, and compare the `href` and `src` values of the two outputs.
 - Rewrite each link that moved to the wrong page as a path relative to the
   page's file.
 - Or keep plain rendering, by keeping those settings.
 
-{{% _param CLEANUP %}} **Applies if** your project has a link or an image render
-hook of its own. Yours still takes precedence over Hugo's.
+{{% _param CLEANUP %}} **Applies if** your project uses a link or an image
+render hook of its own. Yours still takes precedence over Hugo's.
 
 - Compare your hook to Hugo's [link hook
   (v{{% param hugoSupportedVers %}})][hugo-link-hook] or [image hook
