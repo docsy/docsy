@@ -217,9 +217,10 @@ Two dependencies need more than the version line:
   engine, so check the KaTeX version that the
   [transform.ToMath docs](https://gohugo.io/functions/transform/tomath/) pair
   with the current Hugo, and verify a math-bearing page renders cleanly.
-- `redoc` 3.x: Redoc 3 moves the CDN script from `bundles/redoc.standalone.js`
-  to `bundle/redoc.js`, so when Renovate proposes 3.x, the `redoc` shortcode's
-  URL change is part of that review.
+- `redoc` 3.x: Redoc 3's script is an ES module, so with the version bump alone
+  the `redoc` shortcode renders blank. Its script tag needs `type="module"`,
+  which breaks 2.x. No docsy.dev page uses the shortcode, so a green build
+  doesn't test the bump: render a page that does.
 
 An emergency security bump (an advisory landing between releases) is a manual
 edit to the same line, shipped as a [patch on `release`][], not with the next

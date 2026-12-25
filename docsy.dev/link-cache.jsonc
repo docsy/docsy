@@ -1364,6 +1364,11 @@
     "when": "2026-12-14T04:31:39Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/issues/1197": {
+    "result": 200,
+    "when": "2026-12-25T13:55:27Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/issues/1369": {
     "result": 200,
     "when": "2026-12-14T04:31:38Z",
@@ -3939,6 +3944,11 @@
   "https://gohugo.io/configuration/cascade/#target": {
     "result": 200,
     "when": "2026-12-24T20:10:10Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/configuration/front-matter/#settings": {
+    "result": 200,
+    "when": "2026-12-25T14:36:10Z",
     "via": "lychee",
   },
   "https://gohugo.io/configuration/imaging/#meta": {
