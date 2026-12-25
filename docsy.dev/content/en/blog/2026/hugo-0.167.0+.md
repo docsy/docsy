@@ -37,12 +37,8 @@ section][0.19-upgrade] names the supported Hugo version.
       [Extended edition and LibSass removed](#extended-edition)
     - {{% _param BREAKING %}}
       [Flags, environment variables, base URL, and segments](#build)
-  - [Deprecations](#deprecations-group):
-    - {{% _param BREAKING %}}
-      [Deprecated names that now fail the build](#language-keys): language keys,
-      `.Site.Data`, mount options
-    - [Deprecated names that still work](#deprecations): configuration keys,
-      reserved front-matter fields, translation keys
+  - {{% _param BREAKING %}} [Deprecations](#deprecations): language keys,
+    `.Site.Data`, mount options, and more
   - [Output](#output-group):
     - {{% _param BREAKING %}}
       [Link and image render hooks on by default](#render-hooks)
@@ -193,15 +189,13 @@ feature of the former extended edition except LibSass. Dart Sass, which Docsy's
 styles already compile with, is the default and only Sass transpiler. For what
 Docsy itself requires of Hugo, see the [Docsy 0.19 release post][0.19].
 
-Three traces of the edition remain:
+Two traces of the edition remain:
 
 - **Release archives**: the `hugo_extended_*` name survives only as an alias,
   for the `linux-amd64` (`.tar.gz` and `.deb`), `Linux-64bit`, `linux-arm64`,
   and `windows-amd64` archives. No macOS archive has one, and the
   `extended_withdeploy` builds are gone.
 - **`module.hugoVersion.extended`**: the setting has no effect.
-- **`hugo.IsExtended`**: the function always returns `true` and logs a
-  deprecation notice. On 0.170.x it returns `false`.
 
 #### Actions {#extended-edition-actions}
 
@@ -221,11 +215,6 @@ alias.
 `module.hugoVersion.extended`, as Docsy's configuration samples did.
 
 - Remove the setting.
-
-{{% _param CLEANUP %}} **Applies if** a template of yours branches on
-`hugo.IsExtended`. The call logs a deprecation notice.
-
-- Remove the branch.
 
 ### {{% _param BREAKING %}} Flags, environment variables, base URL, and segments (0.167.0-0.173.1) {#build}
 
@@ -258,118 +247,54 @@ pattern. The set of pages that it renders can change.
 
 - Check which pages the segment renders.
 
-## Deprecations {#deprecations-group}
+## {{% _param BREAKING %}} Deprecations
 
 Hugo raises a deprecation's log level with its age, from a notice to a warning
-to a build error, on its [deprecation timeline][hugo-deprecation].
+to a build error, on its [deprecation timeline][hugo-deprecation]. Docsy 0.19
+uses no deprecated names. Docsy 0.18's templates do, and log a warning on each
+build.
 
-### {{% _param BREAKING %}} Deprecated names that now fail the build (0.168.0-0.173.0) {#language-keys}
+### Actions {#deprecations-actions}
 
-Within this guide's range, the names that Hugo 0.153.0 through 0.158.0
-deprecated reach the error level:
+{{% _param BREAKING %}} **Applies if** your build uses a deprecated name. Hugo
+logs each one as an `ERROR`, which fails the build, or as a `WARN` or an `INFO`.
 
-| Fails the build                                                         | From Hugo               | Replacement                                                                                      |
-| ----------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------ |
-| `languageCode`, and per language `languageName` and `languageDirection` | [0.173.0][hugo-0.173.0] | `locale`, `label`, `direction`                                                                   |
-| The language methods, such as `.Site.LanguageCode`                      | 0.173.0                 | As the Hugo 0.158+ guide's [Language API actions](hugo-0.158.0+/#language-api-actions) list them |
-| `.Site.Data`                                                            | [0.171.0][hugo-0.171.0] | `hugo.Data`                                                                                      |
-| `.Site.Sites`, `.Page.Sites`, `.Site.Languages`                         | 0.171.0                 | `hugo.Sites`                                                                                     |
-| `.Site.AllPages`, `.Site.BuildDrafts`                                   | 0.171.0                 | None: the error links Hugo's note                                                                |
-| `cascade._target`                                                       | 0.171.0                 | `cascade.target`                                                                                 |
-| An image's `.Exif` method                                               | [0.170.0][hugo-0.170.0] | `.Meta`                                                                                          |
-| A mount's `includeFiles` and `excludeFiles`                             | [0.168.0][hugo-0.168.0] | `files`                                                                                          |
-| A mount's `lang`                                                        | 0.168.0                 | `sites.matrix`                                                                                   |
-| A segment's `lang`                                                      | 0.168.0                 | `sites`                                                                                          |
+- List the names with Hugo {{% param hugoSupportedVers %}}:
 
-Where the 0.158+ guide's table offers `.Sites`, call `hugo.Sites`. Docsy 0.19's
-own templates and configuration use none of these names.
+  ```sh
+  hugo --logLevel info 2>&1 | grep deprecated | sort -u
+  ```
 
-#### Actions {#language-keys-actions}
+- Apply the replacements that Hugo suggests, as necessary.
 
-{{% _param BREAKING %}} **Applies if** your site configuration or front matter
-sets a key in the table above, such as `languageCode`, `cascade._target`, or a
-mount's `excludeFiles`. The build fails and names the key.
+The following table is a convenient summary, with a note where Hugo's message
+leaves something out. Hugo's messages are authoritative. A name marked ⚠️ fails
+the build, and a name marked ℹ️ still works.
 
-- Rename or replace each key as the table gives.
-
-{{% _param BREAKING %}} **Applies if** a template of yours calls a method in the
-table above, such as `.Site.Data` or `.Site.LanguageCode`. The build fails and
-names the method.
-
-- Replace each call as the table gives.
-
-### Deprecated names that still work (0.167.0-0.173.0) {#deprecations}
-
-Each of these logs a notice, which shows only under `--logLevel info`, or a
-warning, which fails the update guide's [no-warnings check][check].
-
-Hugo [0.169.0][hugo-0.169.0] deprecates reading a reserved [front-matter
-field][hugo-fm-fields], such as `title` or `description`, through `.Params`,
-`.Param`, `ByParam`, or `where`, and through Hugo's `param` shortcode. A field
-set under front matter `params` is exempt. For a date field, the shortcode also
-prints the time in Go's default format, where it printed the front-matter value.
-
-#### Actions {#deprecations-actions}
-
-{{% _param CLEANUP %}} **Applies if** your site configuration sets
-`cleanDestinationDir` at its root. Deprecated in Hugo [0.167.0][hugo-0.167.0],
-the key now logs a warning.
-
-- Set `build.cleanDestinationDir.enable` instead. The `--cleanDestinationDir`
-  flag needs no change.
-
-{{% _param CLEANUP %}} **Applies if** a template of yours calls
-`resources.PostProcess`. Deprecated in Hugo 0.164.0, the call now logs a
-warning.
-
-- Call `templates.Defer` instead, as the Hugo 0.158+ guide's
-  [0.164.0 actions](hugo-0.158.0+/#hugo-0-164-0-actions) have it.
-
-{{% _param CLEANUP %}} **Applies if** a template of yours reads a reserved
-front-matter field through `.Params`, as in `.Params.title`, or with `.Param`,
-`ByParam`, or `where`. The read logs a warning.
-
-- Call the page method, such as `.Title` or `.Description`. For `summary`, call
-  `.RawSummary`.
-
-{{% _param CLEANUP %}} **Applies if** your content calls Hugo's `param`
-shortcode with a reserved field, as in `{{%/* param description */%}}`. The call
-logs the same warning.
-
-- For `description`, call the experimental `_param` shortcode of Docsy 0.19:
-  `{{%/* _param description */%}}`.
-- For another field, call a shortcode of your own that reads the page method, or
-  set the value under `params`.
-
-{{% _param CLEANUP %}} **Applies if** you're upgrading only Hugo and your site
-uses Docsy 0.18. The theme's own templates read `.Params.description`, so every
-build logs the warning.
-
-- [Upgrade to Docsy 0.19][0.19-upgrade], which clears it.
-
-{{% _param CLEANUP %}} **Applies if** your site configuration sets
-`disableDefaultLanguageRedirect`. Deprecated in Hugo [0.172.0][hugo-0.172.0],
-the key logs a notice.
-
-- Rename it to `disableDefaultSiteRedirect`.
-
-{{% _param CLEANUP %}} **Applies if** your site configuration sets
-`imaging.exif`. Deprecated in Hugo [0.173.0][hugo-0.173.0], the key logs a
-notice.
-
-- Move its settings to [`imaging.meta`][hugo-imaging-meta], whose keys differ.
-  Hugo accepts the old keys there and ignores them.
-
-{{% _param CLEANUP %}} **Applies if** your content sets `translationKey`.
-Deprecated in Hugo 0.173.0, the field logs a notice.
-
-- Give a page's translations [one logical path][hugo-translations], with `slug`
-  to translate the URL.
-
-{{% _param CLEANUP %}} **Applies if** a template of yours calls
-`.TranslationKey`. The call logs the same notice.
-
-- Call `.Path` instead.
+| If your site uses                                                                                  | Effect | Replace with                                                                                               |
+| -------------------------------------------------------------------------------------------------- | :----: | ---------------------------------------------------------------------------------------------------------- |
+| `languageCode`                                                                                     |   ⚠️   | `locale`                                                                                                   |
+| `languageName`, `languageDirection`                                                                |   ⚠️   | `label`, `direction`                                                                                       |
+| `.Site.LanguageCode` and the other language methods                                                |   ⚠️   | The [methods that the Hugo 0.158+ guide lists](hugo-0.158.0+/#language-api-actions)                        |
+| `.Site.Data`                                                                                       |   ⚠️   | `hugo.Data`                                                                                                |
+| `.Site.Sites`, `.Page.Sites`                                                                       |   ⚠️   | `hugo.Sites`                                                                                               |
+| `.Site.Languages`                                                                                  |   ⚠️   | `.Rotate "language"`, as in [Hugo's note][hugo-0.156-note], with `.Label` for its `.LanguageName`          |
+| `.Site.AllPages`                                                                                   |   ⚠️   | The `.Pages` of each site in `hugo.Sites`, as in [Hugo's note][hugo-0.156-note]                            |
+| `.Site.BuildDrafts`                                                                                |   ⚠️   | A page's `.Draft`                                                                                          |
+| `cascade._target`                                                                                  |   ⚠️   | `cascade.target`                                                                                           |
+| An image's `.Exif`                                                                                 |   ⚠️   | [`.Meta`][hugo-image-meta]                                                                                 |
+| A mount's `includeFiles`, `excludeFiles`                                                           |   ⚠️   | [`files`][hugo-mount-files]                                                                                |
+| A mount's `lang`                                                                                   |   ⚠️   | [`sites.matrix`][hugo-mount-sites]                                                                         |
+| A segment's `lang`                                                                                 |   ⚠️   | [`sites`][hugo-segments]                                                                                   |
+| `cleanDestinationDir`, at the root of your configuration                                           |   ℹ️   | `build.cleanDestinationDir.enable`                                                                         |
+| `disableDefaultLanguageRedirect`                                                                   |   ℹ️   | `disableDefaultSiteRedirect`                                                                               |
+| `imaging.exif`                                                                                     |   ℹ️   | [`imaging.meta`][hugo-imaging-meta], whose keys differ: Hugo ignores the old ones there                    |
+| `translationKey`                                                                                   |   ℹ️   | [One logical path][hugo-translations] for a page's translations, with `slug` to translate the URL          |
+| `.TranslationKey`                                                                                  |   ℹ️   | `.Path`                                                                                                    |
+| `resources.PostProcess`                                                                            |   ℹ️   | [`templates.Defer`][hugo-defer]                                                                            |
+| `.Params.title`, or another reserved field read through `.Params`, `.Param`, `ByParam`, or `where` |   ℹ️   | The [page method][hugo-fm-fields], such as `.Title`; for `summary`, `.RawSummary`                          |
+| `param description`, or another reserved field, in a page's content                                |   ℹ️   | Docsy 0.19's experimental `_param description`; for another field, a value set under front matter `params` |
+| `hugo.IsExtended`                                                                                  |   ℹ️   | Nothing: it's always `true`                                                                                |
 
 ## Output {#output-group}
 
@@ -649,6 +574,7 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [0.19-upgrade]: <{{% param docsyReleaseVers %}}/#upgrade>
 [check]: /docs/update/#check
 [every action]: #upgrade-summary
+[hugo-0.156-note]: https://discourse.gohugo.io/t/deprecations-in-v0-156-0/56732
 [hugo-0.166.0]: https://github.com/gohugoio/hugo/releases/tag/v0.166.0
 [hugo-0.167.0]: https://github.com/gohugoio/hugo/releases/tag/v0.167.0
 [hugo-0.168.0]: https://github.com/gohugoio/hugo/releases/tag/v0.168.0
@@ -662,11 +588,15 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-0.173.0]: https://github.com/gohugoio/hugo/releases/tag/v0.173.0
 [hugo-0.173.1]: https://github.com/gohugoio/hugo/releases/tag/v0.173.1
 [hugo-cascade]: https://gohugo.io/configuration/cascade/#target
+[hugo-defer]: https://gohugo.io/functions/templates/defer/
 [hugo-deprecation]: https://gohugo.io/troubleshooting/deprecation/
 [hugo-fm-fields]: https://gohugo.io/content-management/front-matter/#fields
+[hugo-image-meta]: https://gohugo.io/methods/resource/meta/
 [hugo-images-meta]: https://gohugo.io/functions/images/meta/
 [hugo-imaging-meta]: https://gohugo.io/configuration/imaging/#meta
 [hugo-minify]: https://gohugo.io/configuration/minify/#minifier
+[hugo-mount-files]: https://gohugo.io/configuration/module/#files
+[hugo-mount-sites]: https://gohugo.io/configuration/module/#sites
 [hugo-partial]: https://gohugo.io/functions/partials/include/
 [hugo-precedence]: https://gohugo.io/configuration/introduction/#order-of-precedence
 [hugo-search]: https://gohugo.io/configuration/search/
