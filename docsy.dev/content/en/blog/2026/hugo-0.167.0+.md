@@ -273,30 +273,30 @@ leaves something out. Hugo's messages are authoritative. A name marked ⚠️ fa
 the build, and a name marked ℹ️ still works but is deprecated, each from the
 Hugo release given.
 
-| If your site uses                                                                                  | Effect | From Hugo               | Replace with                                                                                      |
-| -------------------------------------------------------------------------------------------------- | :----: | ----------------------- | ------------------------------------------------------------------------------------------------- |
-| `languageCode`                                                                                     |   ⚠️   | [0.173.0][hugo-0.173.0] | `locale`                                                                                          |
-| `languageName`, `languageDirection`                                                                |   ⚠️   | 0.173.0                 | `label`, `direction`                                                                              |
-| `.Site.LanguageCode` and the other language methods                                                |   ⚠️   | 0.173.0                 | The [methods that the Hugo 0.158+ guide lists](hugo-0.158.0+/#language-api-actions)               |
-| `.Site.Data`                                                                                       |   ⚠️   | [0.171.0][hugo-0.171.0] | `hugo.Data`                                                                                       |
-| `.Site.Sites`, `.Page.Sites`                                                                       |   ⚠️   | 0.171.0                 | `hugo.Sites`                                                                                      |
-| `.Site.Languages`                                                                                  |   ⚠️   | 0.171.0                 | `.Rotate "language"`, as in [Hugo's note][hugo-0.156-note], with `.Label` for its `.LanguageName` |
-| `.Site.AllPages`                                                                                   |   ⚠️   | 0.171.0                 | The `.Pages` of each site in `hugo.Sites`, as in [Hugo's note][hugo-0.156-note]                   |
-| `.Site.BuildDrafts`                                                                                |   ⚠️   | 0.171.0                 | A page's `.Draft`                                                                                 |
-| `cascade._target`                                                                                  |   ⚠️   | 0.171.0                 | `cascade.target`                                                                                  |
-| An image's `.Exif`                                                                                 |   ⚠️   | [0.170.0][hugo-0.170.0] | [`.Meta`][hugo-image-meta]                                                                        |
-| A mount's `includeFiles`, `excludeFiles`                                                           |   ⚠️   | [0.168.0][hugo-0.168.0] | [`files`][hugo-mount-files]                                                                       |
-| A mount's `lang`                                                                                   |   ⚠️   | 0.168.0                 | [`sites.matrix`][hugo-mount-sites]                                                                |
-| A segment's `lang`                                                                                 |   ⚠️   | 0.168.0                 | [`sites`][hugo-segments]                                                                          |
-| `imaging.exif`                                                                                     |   ℹ️   | 0.173.0                 | [`imaging.meta`][hugo-imaging-meta], whose keys differ: Hugo ignores the old ones there           |
-| `translationKey`                                                                                   |   ℹ️   | 0.173.0                 | [One logical path][hugo-translations] for a page's translations, with `slug` to translate the URL |
-| `.TranslationKey`                                                                                  |   ℹ️   | 0.173.0                 | `.Path`                                                                                           |
-| `disableDefaultLanguageRedirect`                                                                   |   ℹ️   | [0.172.0][hugo-0.172.0] | `disableDefaultSiteRedirect`                                                                      |
-| `hugo.IsExtended`                                                                                  |   ℹ️   | 0.171.0                 | Nothing: it's always `true`                                                                       |
-| `.Params.title`, or another reserved field read through `.Params`, `.Param`, `ByParam`, or `where` |   ℹ️   | [0.169.0][hugo-0.169.0] | The [page method][hugo-fm-fields], such as `.Title`; for `summary`, `.RawSummary`                 |
-| `{{%/* param description */%}}`, or another reserved field                                         |   ℹ️   | 0.169.0                 | A shortcode of your own that calls the page method, as in `{{ .Page.Description }}`[^_param]      |
-| `cleanDestinationDir`, at the root of your configuration                                           |   ℹ️   | [0.167.0][hugo-0.167.0] | `build.cleanDestinationDir.enable`                                                                |
-| `resources.PostProcess`                                                                            |   ℹ️   | [0.164.0][hugo-0.164.0] | [`templates.Defer`][hugo-defer]                                                                   |
+| If your site uses                                                                                  | Effect | From Hugo               | Replace with                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------- | :----: | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `languageCode`                                                                                     |   ⚠️   | [0.173.0][hugo-0.173.0] | `locale`                                                                                                                                                      |
+| `languageName`, `languageDirection`                                                                |   ⚠️   | 0.173.0                 | `label`, `direction`                                                                                                                                          |
+| `.Site.LanguageCode` and the other language methods                                                |   ⚠️   | 0.173.0                 | The [methods that the Hugo 0.158+ guide lists](hugo-0.158.0+/#language-api-actions)                                                                           |
+| `.Site.Data`                                                                                       |   ⚠️   | [0.171.0][hugo-0.171.0] | `hugo.Data`                                                                                                                                                   |
+| `.Site.Sites`, `.Page.Sites`                                                                       |   ⚠️   | 0.171.0                 | `hugo.Sites`                                                                                                                                                  |
+| `.Site.Languages`                                                                                  |   ⚠️   | 0.171.0                 | `hugo.Sites` for every language; for a page's translations, `.Rotate "language"`, as in [Hugo's note][hugo-0.156-note], with `.Label` for its `.LanguageName` |
+| `.Site.AllPages`                                                                                   |   ⚠️   | 0.171.0                 | The `.Pages` of each site in `hugo.Sites`, as in [Hugo's note][hugo-0.156-note]                                                                               |
+| `.Site.BuildDrafts`                                                                                |   ⚠️   | 0.171.0                 | `.Draft`, for one page; Hugo has no replacement for the whole build                                                                                           |
+| `cascade._target`                                                                                  |   ⚠️   | 0.171.0                 | `cascade.target`                                                                                                                                              |
+| An image's `.Exif`                                                                                 |   ⚠️   | [0.170.0][hugo-0.170.0] | [`.Meta`][hugo-image-meta]                                                                                                                                    |
+| A mount's `includeFiles`, `excludeFiles`                                                           |   ⚠️   | [0.168.0][hugo-0.168.0] | [`files`][hugo-mount-files]                                                                                                                                   |
+| A mount's `lang`                                                                                   |   ⚠️   | 0.168.0                 | [`sites.matrix`][hugo-mount-sites]                                                                                                                            |
+| A segment's `lang`                                                                                 |   ⚠️   | 0.168.0                 | [`sites`][hugo-segments]                                                                                                                                      |
+| `imaging.exif`                                                                                     |   ℹ️   | 0.173.0                 | [`imaging.meta`][hugo-imaging-meta], whose keys differ: Hugo ignores the old ones there                                                                       |
+| `translationKey`                                                                                   |   ℹ️   | 0.173.0                 | [One logical path][hugo-translations] for a page's translations, with `slug` to translate the URL                                                             |
+| `.TranslationKey`                                                                                  |   ℹ️   | 0.173.0                 | `.Path`                                                                                                                                                       |
+| `disableDefaultLanguageRedirect`                                                                   |   ℹ️   | [0.172.0][hugo-0.172.0] | `disableDefaultSiteRedirect`                                                                                                                                  |
+| `hugo.IsExtended`                                                                                  |   ℹ️   | 0.171.0                 | Nothing: it's always `true`                                                                                                                                   |
+| `.Params.title`, or another reserved field read through `.Params`, `.Param`, `ByParam`, or `where` |   ℹ️   | [0.169.0][hugo-0.169.0] | The [page method][hugo-fm-fields], such as `.Title`; for `summary`, `.RawSummary`                                                                             |
+| `{{%/* param description */%}}`, or another reserved field                                         |   ℹ️   | 0.169.0                 | A shortcode of your own that calls the page method, as in `{{ .Page.Description }}`[^_param]                                                                  |
+| `cleanDestinationDir`, at the root of your configuration                                           |   ℹ️   | [0.167.0][hugo-0.167.0] | `build.cleanDestinationDir.enable`                                                                                                                            |
+| `resources.PostProcess`                                                                            |   ℹ️   | [0.164.0][hugo-0.164.0] | [`templates.Defer`][hugo-defer]                                                                                                                               |
 
 [^_param]:
     For `description`, Docsy 0.19 also has an experimental shortcode:
@@ -321,7 +321,7 @@ site new to them, `href` and `src` values change:
   as `/docs/folder/`.
 - A same-page fragment, such as `#options`, gains its page's path. In a
   section's print view, it leads back to that page.
-- An image `src` relative to its page becomes root-relative.
+- An image `src` that points to a page resource becomes root-relative.
 
 A link checker doesn't catch a relative link that now leads to another page that
 exists.
@@ -335,7 +335,7 @@ user guide.
 {{% _param BREAKING %}} **Applies if** your project lacks a link or an image
 render hook for some or all of its pages, and your site configuration has no
 `languages` key, gives each language its own `baseURL`, or sets
-`duplicateResourceFiles`. Destinations change without a warning.
+`duplicateResourceFiles` to `true`. Destinations change without a warning.
 
 - Build your site twice, with and without [`useEmbedded`][hugo-use-embedded] set
   to `never` under both `markup.goldmark.renderHooks.link` and
@@ -458,10 +458,11 @@ but not a media type, as RSS and a custom Atom format do, or a catch-all
   does.
 
 {{% _param BREAKING %}} **Applies if** a template of yours reports several
-problems in one build with `errorf` or `erroridf`, or a test expects more than
-one error from a build. Each page reports its first problem only.
+problems in one build with `errorf` or `erroridf`. Each page reports its first
+problem only.
 
-- Call `warnf` for the problems to collect.
+- To report several problems in one build, call `warnf`, as Hugo suggests. A
+  warning doesn't fail the build, so end with an `errorf` where it should.
 
 {{% _param BREAKING %}} **Applies if** a template of yours compares times with
 `eq`, `ne`, `in`, `uniq`, or `intersect`, or prints the zone of a parsed time.
