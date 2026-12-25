@@ -414,10 +414,11 @@ it, such as:
   token classes of some existing languages shift, so a few tokens change color,
   and Astro, MDX, Pkl, and TypeSpec gain lexers. The styles that Docsy provides
   come regenerated with the theme.
-- **Summaries**: since Hugo [0.167.0][hugo-0.167.0], an automatic summary runs
-  past `summaryLength` to close an open list, blockquote, or other container. On
-  a Docsy site, this reaches the meta description of a page that sets no
-  `description`, and the item descriptions of RSS feeds.
+- **Summaries**: since Hugo [0.167.0][hugo-0.167.0], an [automatic
+  summary][hugo-summaries] runs past `summaryLength` to close an open list,
+  blockquote, or other container. On a Docsy site, this reaches the meta
+  description of a page that sets no `description`, and the item descriptions of
+  RSS feeds.
 - **Images**: since Hugo 0.167.0, an image cropped or filled with the `smart`
   anchor, the default of Docsy's cover block, has a new file name.
 
@@ -540,6 +541,7 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-security]: https://gohugo.io/configuration/security/
 [hugo-segments]: https://gohugo.io/configuration/segments/
 [hugo-slug]: https://gohugo.io/content-management/urls/#slug
+[hugo-summaries]: https://gohugo.io/content-management/summaries/#automatic-summary
 [hugo-supported-version]: <https://github.com/gohugoio/hugo/releases/tag/v{{% param hugoSupportedVers %}}>
 [hugo-symlinks]: https://gohugo.io/getting-started/directory-structure/#symbolic-links
 [hugo-translations]: https://gohugo.io/content-management/content-dimensions/#translations
