@@ -2304,6 +2304,11 @@
     "when": "2026-12-21T04:24:48Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/milestone/31": {
+    "result": 200,
+    "when": "2026-12-24T04:05:14Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/milestones": {
     "result": 200,
     "when": "2026-12-07T04:26:59Z",
@@ -2927,6 +2932,21 @@
   "https://github.com/docsy/docsy/pull/2912": {
     "result": 200,
     "when": "2026-12-07T04:27:02Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/pull/2952": {
+    "result": 200,
+    "when": "2026-12-24T04:05:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/pull/2954": {
+    "result": 200,
+    "when": "2026-12-24T04:05:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/pull/2964": {
+    "result": 200,
+    "when": "2026-12-24T04:05:15Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/pull/2975": {
@@ -3829,6 +3849,11 @@
   "https://github.com/twbs/bootstrap/pull/41726": {
     "result": 200,
     "when": "2026-12-14T04:31:43Z",
+    "via": "lychee",
+  },
+  "https://github.com/twbs/bootstrap/pull/43319": {
+    "result": 200,
+    "when": "2026-12-24T18:37:00Z",
     "via": "lychee",
   },
   "https://github.com/twbs/bootstrap/releases/tag/v4.6.2": {

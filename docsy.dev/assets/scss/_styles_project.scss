@@ -24,7 +24,7 @@
   }
 }
 
-.td-checkbox-list-wrapper > ul,
+.td-checkbox-list-wrapper ul:has(> li > input),
 ul.td-checkbox-list {
   list-style: none;
   > li {
