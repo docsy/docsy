@@ -5,9 +5,8 @@
 {{ else -}}
 {{ $break := cond .DoPageBreak "page-break-before: always" "" -}}
 <div class="td-content" style="{{ $break }}">
-    {{ $break := cond .DoPageBreak "page-break-before: always" "" }}
 	<h1 id="pg-{{ .Page.File.UniqueID }}">{{ .PageNum }} - {{ .Page.Title }}</h1>
-    {{ with .Page.Description }}<div class="lead">{{ . | markdownify }}</div>{{ end }}
+    {{ with .Page.Description }}<div class="lead">{{ . | $.Page.RenderString (dict "markup" "markdown") }}</div>{{ end }}
 	{{ .Page.Content }}
 </div>
 {{ end }}

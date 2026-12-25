@@ -195,6 +195,8 @@ full list of changes, see the [0.19.0][] release page or the [git history since
   `params` no longer shows ([#2980][]).
 - Fixed blog lists to sort each year's posts as the sidebar does: by `weight`
   first, and with same-date posts no longer reversed ([#1197][]).
+- Fixed relative and same-page links in a page's `description`: under Hugo's
+  link hook, they resolved from the home page ([#3007][]).
 - Fixed the home page's navbar entry, if any, showing as active on every page:
   it is active only where no other entry is ([#2983][]).
 - Fixed false warnings of truncated sidebar entries when
@@ -257,6 +259,7 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [#2989]: https://github.com/docsy/docsy/pull/2989
 [#2997]: https://github.com/docsy/docsy/pull/2997
 [#2999]: https://github.com/docsy/docsy/pull/2999
+[#3007]: https://github.com/docsy/docsy/pull/3007
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [0.19 release report]: /blog/2026/0.19.0/
 [0.19.0-blog-breadcrumbs]: /blog/2026/0.19.0/#breadcrumbs
