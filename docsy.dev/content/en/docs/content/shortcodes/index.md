@@ -469,9 +469,9 @@ The `redoc` shortcode uses the open-source
 documentation from an OpenAPI YAML or JSON file. Docsy loads the Redoc script
 from the jsDelivr CDN at page load, at the
 [pinned version](/docs/content/diagrams-and-formulae/#script-dep-versions),
-currently {{% param redoc.version %}}; to use a different one, set
-`params.redoc.version`. The OpenAPI file can be hosted anywhere you like, for
-example in your site's root
+currently {{% param redoc.version %}}; to use a different 2.x version, set
+`params.redoc.version`. The shortcode doesn't work with Redoc 3. The OpenAPI
+file can be hosted anywhere you like, for example in your site's root
 [`/static` folder](/docs/content/adding-content/#adding-static-content), but you
 can use a URL as well, for example:
 

@@ -20,7 +20,7 @@ uncached build, so your site's rendering could change or break without any
 change on your part (for example, when an upstream major ships).
 
 To use a different version of KaTeX or Redoc, set `params.`_`PACKAGE`_`.version`
-in your configuration file, where _`PACKAGE`_ is `katex` or `redoc`:
+in your configuration file, where _`PACKAGE`_ is `katex` or `redoc` (2.x only):
 
 <!-- markdownlint-disable no-shortcut-ref-link -->
 <!-- prettier-ignore-start -->
