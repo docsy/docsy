@@ -4156,6 +4156,11 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://gohugo.io/content-management/summaries/#automatic-summary": {
+    "result": 200,
+    "when": "2026-12-25T22:19:19Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/content-management/syntax-highlighting/": {
     "result": 200,
     "when": "2026-12-14T04:31:43Z",
@@ -4184,6 +4189,11 @@
   "https://gohugo.io/content-management/urls/#aliases": {
     "result": 200,
     "when": "2026-12-21T04:24:50Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/content-management/urls/#slug": {
+    "result": 200,
+    "when": "2026-12-25T22:19:19Z",
     "via": "lychee",
   },
   "https://gohugo.io/documentation/": {
@@ -4256,6 +4266,11 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://gohugo.io/getting-started/directory-structure/#symbolic-links": {
+    "result": 200,
+    "when": "2026-12-25T22:19:19Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/getting-started/directory-structure/#theme-skeleton": {
     "result": 200,
     "when": "2026-12-14T04:31:43Z",
@@ -4319,6 +4334,11 @@
   "https://gohugo.io/methods/menu-entry/pre/": {
     "result": 200,
     "when": "2026-12-23T00:43:28Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/methods/page/aliases/": {
+    "result": 200,
+    "when": "2026-12-25T22:19:19Z",
     "via": "lychee",
   },
   "https://gohugo.io/methods/page/outputformats/": {
@@ -4441,9 +4461,19 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://gohugo.io/render-hooks/images/": {
+    "result": 200,
+    "when": "2026-12-25T22:19:19Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/render-hooks/introduction/": {
     "result": 200,
     "when": "2026-12-14T04:31:42Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/render-hooks/links/": {
+    "result": 200,
+    "when": "2026-12-25T22:19:19Z",
     "via": "lychee",
   },
   "https://gohugo.io/render-hooks/passthrough/": {
