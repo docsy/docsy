@@ -4,17 +4,16 @@
 <h1>{{ .Title }}</h1>
 {{ with .Content }}{{ . }}{{ end -}}
 </div>
+{{ $pages := .Pages -}}
 {{ if (and .Parent .Parent.IsHome) -}}
-  {{ $.Scratch.Set "blog-pages" (where .Site.RegularPages "Section" .Section) -}}
-{{ else -}}
-  {{$.Scratch.Set "blog-pages" .Pages -}}
+  {{ $pages = where .Site.RegularPages "Section" .Section -}}
 {{ end -}}
 
 {{ if .Pages -}}
 <div class="td-blog-posts">
   {{/* GroupByDate ignores weights and reverses same-date posts: restore the default order, the sidebar's. */ -}}
   {{ $groups := slice -}}
-  {{ range ($.Scratch.Get "blog-pages").GroupByDate "2006" -}}
+  {{ range $pages.GroupByDate "2006" -}}
     {{ $groups = $groups | append (.Pages.ByWeight | group .Key) -}}
   {{ end -}}
   {{ $pager := .Paginate $groups -}}
