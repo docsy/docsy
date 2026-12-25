@@ -108,6 +108,10 @@ Entries follow Hugo's [default sort order][]: by page `weight`, then by `date`,
 newest first. An entry's text is the page's `linkTitle`, or its `title` when it
 has none. A section's pages appear as a submenu under its entry.
 
+For alphabetical order, leave both `weight` and `date` out of your pages' front
+matter. Leave out `lastmod` and `publishDate` too: Hugo sorts by them when a
+page has no `date`.
+
 [^formerly_section_menu]: Formerly named the "section menu".
 
 ### Hide entries from the sidebar {#hide-sidebar-entries}
