@@ -196,6 +196,9 @@ history since 0.18.1][].
 - Changed the theme to show a page's description from its `description` field
   alone: no deprecation notice under Hugo 0.169.0, and a `description` set under
   `params` no longer shows ([#2980][]).
+- Fixed the order of posts in blog lists to match the sidebar's: within a year,
+  posts with a `weight` come first, and same-date posts are no longer reversed
+  ([#1197][]).
 - Fixed the home page's navbar entry, if any, showing as active on every page:
   it is active only where no other entry is ([#2983][]).
 - Fixed false warnings of truncated sidebar entries when
@@ -232,6 +235,7 @@ history since 0.18.1][].
 - Removed the committed macOS visual goldens: a local run on macOS skips the
   golden comparisons unless a local baseline exists ([#2981][]).
 
+[#1197]: https://github.com/docsy/docsy/issues/1197
 [#2410]: https://github.com/docsy/docsy/issues/2410
 [#2449]: https://github.com/docsy/docsy/issues/2449
 [#2898]: https://github.com/docsy/docsy/issues/2898
