@@ -100,32 +100,9 @@ themes.
 ### {{% _param BREAKING %}} Security hardening (0.167.0-0.171.2) {#security-hardening}
 
 Hugo [0.167.0][hugo-0.167.0] through [0.171.2][hugo-0.171.2] harden the build
-further: they confine what a build reads, vendored modules included, and where
-raw HTML is off, they escape more of what it writes. Explicit heading IDs are
-escaped in the table of contents, a resource named for a role is published for
-that role only, and [0.168.0][hugo-0.168.0] brings Go and minifier fixes for
-inline JavaScript. Where raw HTML is off, Hugo [0.170.0][hugo-0.170.0] also
-HTML-escapes passthrough content that no render hook handles; a browser decodes
-it back, so client-side math renders as before.
-
-Some of these changes can ask something of a site:
-
-- **Linked packages**: Hugo 0.171.2 ignores a `node_modules` mount whose package
-  is a link that leaves the project, such as one installed by `npm link` or from
-  a package store above the site directory. It counts a Windows directory
-  junction as a link. A link whose target stays inside the working directory
-  mounts.
-- **Sass and JavaScript imports**: since 0.167.0, Hugo resolves an import itself
-  and refuses a path outside the ones that `security.node.permissions.allowRead`
-  allows. Docsy's own imports stay inside its mounts.
-- **Shortcode output**: where `markup.goldmark.renderer.unsafe` is `false`,
-  Hugo's default, Hugo [0.171.1][hugo-0.171.1] escapes the output of a shortcode
-  called with the `{{</* */>}}` notation inside an HTML tag or a link
-  destination, as in `[text]({{</* relref "x" */>}})`, and writes a dangerous
-  URL as `#ZgotmplZ`. docsy-example sets `unsafe` to `true`.
-- **Themes**: Hugo 0.171.1 skips a theme's symlinked configuration file or
-  `resources` entry, and 0.168.0 ignores a theme's `module.replacements`. Docsy
-  has none of these.
+further: they confine what a build reads, [symbolic links][hugo-symlinks] and
+Sass and JavaScript imports included, and where raw HTML is off, they escape
+more of what it writes.
 
 #### Actions {#security-hardening-actions}
 
@@ -591,7 +568,6 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-0.169.0]: https://github.com/gohugoio/hugo/releases/tag/v0.169.0
 [hugo-0.170.0]: https://github.com/gohugoio/hugo/releases/tag/v0.170.0
 [hugo-0.171.0]: https://github.com/gohugoio/hugo/releases/tag/v0.171.0
-[hugo-0.171.1]: https://github.com/gohugoio/hugo/releases/tag/v0.171.1
 [hugo-0.171.2]: https://github.com/gohugoio/hugo/releases/tag/v0.171.2
 [hugo-0.172.0]: https://github.com/gohugoio/hugo/releases/tag/v0.172.0
 [hugo-0.172.4]: https://github.com/gohugoio/hugo/releases/tag/v0.172.4
@@ -616,6 +592,7 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-security]: https://gohugo.io/configuration/security/
 [hugo-segments]: https://gohugo.io/configuration/segments/
 [hugo-supported-version]: <https://github.com/gohugoio/hugo/releases/tag/v{{% param hugoSupportedVers %}}>
+[hugo-symlinks]: https://gohugo.io/getting-started/directory-structure/#symbolic-links
 [hugo-translations]: https://gohugo.io/content-management/content-dimensions/#translations
 [hugo-use-embedded]: https://gohugo.io/configuration/markup/#renderhookslinkuseembedded
 [install-dart-sass]: /docs/get-started/docsy-as-module/installation-prerequisites/#install-dart-sass
