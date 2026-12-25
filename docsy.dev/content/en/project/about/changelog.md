@@ -199,7 +199,7 @@ history since 0.18.1][].
 - Fixed blog lists to sort each year's posts as the sidebar does: by `weight`
   first, and with same-date posts no longer reversed ([#1197][]).
 - Fixed relative and same-page links in a page's `description`: under Hugo's
-  link hook, they resolved from the home page.
+  link hook, they resolved from the home page ([#3007][]).
 - Fixed the home page's navbar entry, if any, showing as active on every page:
   it is active only where no other entry is ([#2983][]).
 - Fixed false warnings of truncated sidebar entries when
@@ -254,6 +254,7 @@ history since 0.18.1][].
 [#2989]: https://github.com/docsy/docsy/pull/2989
 [#2997]: https://github.com/docsy/docsy/pull/2997
 [#2999]: https://github.com/docsy/docsy/pull/2999
+[#3007]: https://github.com/docsy/docsy/pull/3007
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [bootstrap-5.3.9]: https://github.com/twbs/bootstrap/releases/tag/v5.3.9
 [git history since 0.18.1]:
