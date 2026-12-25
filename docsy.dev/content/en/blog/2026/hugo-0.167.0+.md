@@ -448,15 +448,7 @@ Hugo {{% param hugoSupportedVers %}}.
 
 [Upgrade Hugo][update-hugo] to
 [{{% param hugoSupportedVers %}}][hugo-supported-version], addressing the
-actions that apply to your site as you do. Beyond its fixes, the upgrade brings:
-
-- Shorter builds on large sites. Hugo [0.166.0][hugo-0.166.0] through
-  [0.170.0][hugo-0.170.0] read a partial's template file again at each `return`,
-  a cost that grows with page count and that reaches every Docsy site, since the
-  theme's partials use `return`.
-- Project strings that reliably override the theme's. A module's translations
-  could win over a project's `i18n/` files once the module graph held more than
-  12 translation files, and Docsy has 31.
+actions that apply to your site as you do.
 
 Upgrading only Hugo, and can't reach {{% param hugoSupportedVers %}} yet? Stop
 no earlier than [0.172.4][hugo-0.172.4]. It lacks the
@@ -479,7 +471,6 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [every action]: #upgrade-summary
 [hugo-0.156-note]: https://discourse.gohugo.io/t/deprecations-in-v0-156-0/56732
 [hugo-0.164.0]: https://github.com/gohugoio/hugo/releases/tag/v0.164.0
-[hugo-0.166.0]: https://github.com/gohugoio/hugo/releases/tag/v0.166.0
 [hugo-0.167.0]: https://github.com/gohugoio/hugo/releases/tag/v0.167.0
 [hugo-0.168.0]: https://github.com/gohugoio/hugo/releases/tag/v0.168.0
 [hugo-0.169.0]: https://github.com/gohugoio/hugo/releases/tag/v0.169.0
