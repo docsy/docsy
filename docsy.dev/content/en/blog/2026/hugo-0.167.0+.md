@@ -15,7 +15,7 @@ tags: [hugo, upgrade]
 params:
   docsyReleaseVers: 0.19.0
   hugoSupportedVers: 0.173.1
-cSpell:ignore: avanzado ayuda chromastyles exif GOAUTH linux withdeploy
+cSpell:ignore: chromastyles exif
 ---
 
 This post is a companion to the [Docsy 0.19 release post][0.19], whose [upgrade
