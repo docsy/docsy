@@ -167,81 +167,59 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 
 - **[Minimum Hugo][0.19.0-blog-hugo]**: raised the theme's minimum Hugo version
   to **[0.173.1][hugo-0.173.1]** (was 0.160.1), for the security fixes of
-  0.173.0 and 0.173.1. On an older Hugo, a build logs Hugo's
-  module-compatibility warning, and fails under `--panicOnWarning` ([#2987][],
-  [#2999][]).
-- **[`toc_hide`][0.19.0-blog-toc-hide]**: changed the
-  [parameter][ug-hide-sidebar-entries] to also leave a page out of its section's
-  [index][ug-section-index] and Markdown version, unless the page sets
-  `hide_summary: false`. This is a step towards Hugo's `build.list`, which sets
-  a page's membership of lists ([#2971][]).
-- **[Breadcrumbs][0.19.0-blog-breadcrumbs]**: changed [them][ug-breadcrumbs] to
-  start with a link to the home page, shown as a house icon, and to show on
-  top-level pages, where a new class, `td-breadcrumbs--top-level-page`, replaces
-  `td-breadcrumbs--single` ([#2989][]).
+  0.173.0 and 0.173.1 ([#2987][], [#2999][]).
+- **[Breadcrumbs][0.19.0-blog-breadcrumbs]**: changed them to start with a link
+  to the home page and to show on top-level pages; the divider became a chevron
+  ([#2989][]).
+- **[`toc_hide`][0.19.0-blog-toc-hide]**: changed the parameter to also leave a
+  page out of its section's index and Markdown version, unless the page sets
+  `hide_summary: false` ([#2971][]).
 
 **Other changes**:
 
 - Dropped the theme's requirement of Hugo's [extended edition][0.19.0-blog-hugo]
   ([#2954][]).
-- Changed the divider of [breadcrumbs][ug-breadcrumbs] from a slash to a chevron
-  ([#2989][]).
-- Changed the [section index][0.19.0-blog-section-index] to list a page's direct
-  children, including `build.list: local` and `type: search` pages, a home's
-  top-level sections, and the children of a section without `_index.md`
+- Changed the [section index][0.19.0-blog-section-index] to take its list from a
+  page's direct children: it builds faster, and a few lists gain or lose entries
   ([#2926][], [#2449][]).
-- Changed the theme to show a page's description from its `description` field
-  alone: no deprecation notice under Hugo 0.169.0, and a `description` set under
-  `params` no longer shows ([#2980][]).
-- Fixed blog lists to sort each year's posts as the sidebar does: by `weight`
-  first, and with same-date posts no longer reversed ([#1197][]).
+- Changed [page descriptions][0.19.0-blog-other] to come from a page's
+  `description` field alone: one set under `params` no longer shows ([#2980][]).
 - Fixed relative and same-page links in a page's `description`: under Hugo's
   link hook, they resolved from the home page ([#3007][]).
-- Fixed the home page's navbar entry, if any, showing as active on every page:
-  it is active only where no other entry is ([#2983][]).
-- Fixed false warnings of truncated sidebar entries when
-  `params.ui.sidebar_menu_truncate` is set in YAML ([#2898][]).
+- Fixed blog lists to sort each year's posts as the sidebar does: by `weight`
+  first, and with same-date posts no longer reversed ([#1197][]).
+- Fixed the home page's navbar entry, if any, showing as active on every page
+  ([#2983][]).
 - Fixed the version menu marking entries without a `version` as active on sites
-  that set none, and headings on sites whose `baseURL` is `/` ([#2986][]).
-- Updated the Chroma styles of [`td/code-dark`][ug-code-styles] to those of Hugo
-  0.173.0: in a code block with table line numbers, the highlight on a line's
-  number now fills the line's height ([#2984][]).
-- Raised the supported Node.js version to LTS 26 (was LTS 24) ([#2924][]).
-- Upgraded Bootstrap to [5.3.9][bootstrap-5.3.9] (was 5.3.8) ([#2997][]).
-- Upgraded the project's Hugo build to [0.173.1][hugo-0.173.1] ([#2980][],
-  [#2984][], [#2999][]).
+  that set none ([#2986][]).
+- Raised the supported versions of Hugo (0.173.1), Node.js (LTS 26) and
+  Bootstrap (5.3.9), among others: see the [version table][0.19.0-blog-upgrade].
 
 [**Experimental**](#experimental):
 
-- **[Docs-homed sites][ug-docs-homed]**: added their documentation index in
-  [`llms.txt`][ug-llms-txt], and their sidebar, rooted at the home page unless a
-  top-level section sets `toc_hide`, which also leaves the section out of the
-  home page's section index and Markdown version ([#2971][]).
-- **`toc_root`**: the parameter, unsupported since 0.15.0, has no defined effect
-  ([#2410][]).
-- **[Doc-rooted sites][0.19.0-blog-docs-homed]**: removed support for the
-  [`permalinks` setup][0.15.0-blog-doc-rooted] of 0.15 through 0.18, replaced by
-  [docs-homed sites][ug-docs-homed], and removed its `td/root-page.html` partial
-  ([#2977][]).
+- **[Docs-homed sites][0.19.0-blog-docs-homed]**: added their sidebar, rooted at
+  the home page, and their documentation index in [`llms.txt`][ug-llms-txt]
+  ([#2971][]).
+- **Doc-rooted sites**: removed the `permalinks` setup of 0.15 through 0.18 and
+  its `td/root-page.html` partial; [docs-homed
+  sites][0.19.0-blog-docs-homed-actions] replace it ([#2977][]).
+- **`toc_root`**: removed the parameter, unsupported since 0.15.0 ([#2410][]).
 - **[`llms.txt`][ug-llms-txt]**: added the pages directly under `/docs` to the
   documentation index, which listed only sections ([#2982][]).
-- **`_param` shortcode**: changed `_param description` to log no deprecation
-  notice under Hugo 0.169.0 ([#2980][]).
 
 **For maintainers**:
 
-- Replaced the `hugo-extended` npm package with [hugo-gh-installer][], which
-  installs the [pinned Hugo][project-pinned-hugo] from Hugo's GitHub releases
-  ([#2952][], [#2964][]).
+- Replaced the `hugo-extended` npm package with
+  [`@docsy/hugo-gh-installer`][hugo-gh-installer] to install the [pinned
+  Hugo][project-pinned-hugo] ([#2952][], [#2964][]).
 - Added a build of docsy.dev as a docs-homed site, and its tests ([#2975][]).
 - Removed the committed macOS visual goldens: a local run on macOS skips the
   golden comparisons unless a local baseline exists ([#2981][]).
 
+<!-- prettier-ignore-start -->
 [#1197]: https://github.com/docsy/docsy/issues/1197
 [#2410]: https://github.com/docsy/docsy/issues/2410
 [#2449]: https://github.com/docsy/docsy/issues/2449
-[#2898]: https://github.com/docsy/docsy/issues/2898
-[#2924]: https://github.com/docsy/docsy/pull/2924
 [#2926]: https://github.com/docsy/docsy/issues/2926
 [#2952]: https://github.com/docsy/docsy/pull/2952
 [#2954]: https://github.com/docsy/docsy/pull/2954
@@ -253,32 +231,27 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [#2981]: https://github.com/docsy/docsy/pull/2981
 [#2982]: https://github.com/docsy/docsy/pull/2982
 [#2983]: https://github.com/docsy/docsy/pull/2983
-[#2984]: https://github.com/docsy/docsy/pull/2984
 [#2986]: https://github.com/docsy/docsy/pull/2986
 [#2987]: https://github.com/docsy/docsy/pull/2987
 [#2989]: https://github.com/docsy/docsy/pull/2989
-[#2997]: https://github.com/docsy/docsy/pull/2997
 [#2999]: https://github.com/docsy/docsy/pull/2999
 [#3007]: https://github.com/docsy/docsy/pull/3007
-[0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [0.19 release report]: /blog/2026/0.19.0/
+[0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [0.19.0-blog-breadcrumbs]: /blog/2026/0.19.0/#breadcrumbs
 [0.19.0-blog-docs-homed]: /blog/2026/0.19.0/#docs-homed
+[0.19.0-blog-docs-homed-actions]: /blog/2026/0.19.0/#docs-homed-actions
 [0.19.0-blog-hugo]: /blog/2026/0.19.0/#hugo
+[0.19.0-blog-other]: /blog/2026/0.19.0/#other-notable-changes
 [0.19.0-blog-section-index]: /blog/2026/0.19.0/#section-index
 [0.19.0-blog-toc-hide]: /blog/2026/0.19.0/#toc-hide
-[bootstrap-5.3.9]: https://github.com/twbs/bootstrap/releases/tag/v5.3.9
-[git history since 0.18.1]:
-  https://github.com/docsy/docsy/compare/v0.18.1...main
-[hugo-0.173.1]: https://github.com/gohugoio/hugo/releases/tag/v0.173.1
+[0.19.0-blog-upgrade]: /blog/2026/0.19.0/#upgrade
 [Hugo 0.167+ upgrade guide]: /blog/2026/hugo-0.167.0+/
+[git history since 0.18.1]: https://github.com/docsy/docsy/compare/v0.18.1...main
+[hugo-0.173.1]: https://github.com/gohugoio/hugo/releases/tag/v0.173.1
 [hugo-gh-installer]: https://github.com/docsy/hugo-gh-installer
 [project-pinned-hugo]: /project/build/hugo/
-[ug-breadcrumbs]: /docs/content/navigation/#breadcrumb-navigation
-[ug-code-styles]: /docs/content/lookandfeel/#lightdark-code-styles
-[ug-docs-homed]: /docs/content/adding-content/#docs-homed-site
-[ug-hide-sidebar-entries]: /docs/content/navigation/#hide-sidebar-entries
-[ug-section-index]: /docs/content/adding-content/#docs-section-landing-pages
+<!-- prettier-ignore-end -->
 
 ## v0.18.1 {#v0.18.1}
 
