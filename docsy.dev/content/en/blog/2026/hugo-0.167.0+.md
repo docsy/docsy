@@ -371,15 +371,16 @@ no longer renders those files.
   does.
 
 {{% _param BREAKING %}} **Applies if** a template of yours reports several
-problems in one build with `errorf` or `erroridf`. Each page reports its first
-problem only.
+problems in one build with `errorf` or `erroridf`. Since Hugo
+[0.173.0][hugo-0.173.0], each page reports its first problem only.
 
 - To report several problems in one build, call `warnf`, as Hugo suggests.
   Unlike `errorf`, it doesn't fail the build.
 
 {{% _param BREAKING %}} **Applies if** a template of yours compares times with
 `eq`, `ne`, `in`, `uniq`, or `intersect`, or prints the zone of a parsed time.
-Results can change.
+Since Hugo [0.170.0][hugo-0.170.0], times compare by instant and keep their
+named zone, so results can change.
 
 - Review those templates for changed results.
 
@@ -389,7 +390,9 @@ or `plainify` returning HTML. Their output is escaped.
 - Pipe output that you trust through `safeHTML`.
 
 {{% _param BREAKING %}} **Applies if** a template of yours compares numbers of
-different types. Truth values and sort order can change.
+different types. Since Hugo [0.167.0][hugo-0.167.0], numbers compare by value
+whatever their type, as in `eq 1 1.0`, which is `true`, so truth values and sort
+order can change.
 
 - Review those comparisons for changed results.
 
