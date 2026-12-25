@@ -171,6 +171,9 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 - **[Breadcrumbs][0.19.0-blog-breadcrumbs]**: changed them to start with a link
   to the home page and to show on top-level pages; the divider became a chevron
   ([#2989][]).
+- **[Sidebar][0.19.0-blog-docs-homed-actions]**: changed a site whose home page
+  has `type: docs` to root every page's sidebar at the home page, as a
+  docs-homed site; `toc_hide` gives a top-level section its own ([#2971][]).
 - **[`toc_hide`][0.19.0-blog-toc-hide]**: changed the parameter to also leave a
   page out of its section's index and Markdown version, unless the page sets
   `hide_summary: false` ([#2971][]).
@@ -184,14 +187,15 @@ full list of changes, see the [0.19.0][] release page or the [git history since
   ([#2926][], [#2449][]).
 - Changed [page descriptions][0.19.0-blog-other] to come from a page's
   `description` field alone: one set under `params` no longer shows ([#2980][]).
-- Fixed relative and same-page links in a page's `description`: under Hugo's
-  link hook, they resolved from the home page ([#3007][]).
+- Fixed relative and same-page [links in a page's
+  `description`][0.19.0-blog-other]: under Hugo's link hook, they resolved from
+  the home page ([#3007][]).
 - Fixed blog lists to sort each year's posts as the sidebar does: by `weight`
   first, and with same-date posts no longer reversed ([#1197][]).
 - Fixed the home page's navbar entry, if any, showing as active on every page
   ([#2983][]).
-- Fixed the version menu marking entries without a `version` as active on sites
-  that set none ([#2986][]).
+- Fixed the [version menu][0.19.0-blog-other] marking entries without a
+  `version` as active on sites that set no `version` parameter ([#2986][]).
 - Raised the supported versions of Hugo (0.173.1), Node.js (LTS 26) and
   Bootstrap (5.3.9), among others: see the [version table][0.19.0-blog-upgrade].
 
@@ -205,7 +209,8 @@ full list of changes, see the [0.19.0][] release page or the [git history since
   sites][0.19.0-blog-docs-homed-actions] replace it ([#2977][]).
 - **`toc_root`**: removed the parameter, unsupported since 0.15.0 ([#2410][]).
 - **[`llms.txt`][ug-llms-txt]**: added the pages directly under `/docs` to the
-  documentation index, which listed only sections ([#2982][]).
+  documentation [index][0.19.0-blog-other], which listed only sections
+  ([#2982][]).
 
 **For maintainers**:
 
