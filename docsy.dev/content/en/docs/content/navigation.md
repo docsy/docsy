@@ -109,9 +109,9 @@ newest first, then alphabetically. An entry's text is the page's `linkTitle`, or
 its `title` when it has none. A section's pages appear as a submenu under its
 entry.
 
-For alphabetical order, leave weights and dates out of your pages' front matter.
-For the fields that set a page's date, and how to change them, see [Configure
-front matter][].
+For alphabetical order, leave weights and all dates out of your pages' front
+matter. For the fields that set a page's date, and how to change them, see
+[Configure front matter][].
 
 [^formerly_section_menu]: Formerly named the "section menu".
 
@@ -672,7 +672,7 @@ For details, see [scroll styles][].
 [build-list]: https://gohugo.io/content-management/build-options/#list
 [cascade]: https://gohugo.io/content-management/front-matter/#cascade-1
 [configuration file]: https://gohugo.io/configuration/introduction/#configuration-file
-[Configure front matter]: https://gohugo.io/configuration/front-matter/#date
+[Configure front matter]: https://gohugo.io/configuration/front-matter/#settings
 [default sort order]: https://gohugo.io/quick-reference/glossary/#default-sort-order
 [Doc versioning]: /docs/content/versioning/
 [docs section landing page]: /docs/content/adding-content/#docs-section-landing-pages
