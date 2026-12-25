@@ -25,7 +25,9 @@
     "docsets",
     "docsy",
     "Docsy",
+    "emojify",
     "errorf",
+    "erroridf",
     "favicons",
     "fontawesome",
     "fortawesome",
@@ -42,6 +44,7 @@
     "isset",
     "katex",
     "lastmod",
+    "libsass",
     "llms",
     "lockfiles",
     "magick",
@@ -49,6 +52,7 @@
     "markmap",
     "mentees",
     "mktemp",
+    "myminify",
     "navbars",
     "nguyen",
     "nvmrc",
@@ -60,6 +64,7 @@
     "pchalin",
     "pexels",
     "pipefail",
+    "plainify",
     "prereq",
     "prereqs",
     "quang",
@@ -74,6 +79,7 @@
     "submatch",
     "substep",
     "tabpane",
+    "tplimpl",
     "unmarshal",
     "unreviewed",
     "unselectable",
@@ -85,6 +91,7 @@
     "warnidf",
     "webfonts",
     "worktree",
-    "wrapup"
+    "wrapup",
+    "ZgotmplZ"
   ]
 }

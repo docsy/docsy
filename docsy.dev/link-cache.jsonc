@@ -194,6 +194,11 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://discourse.gohugo.io/t/deprecations-in-v0-156-0/56732": {
+    "result": 200,
+    "when": "2026-12-25T00:35:40Z",
+    "via": "lychee",
+  },
   "https://discourse.gohugo.io/t/hugo-building-slowly-from-release-0-128-0/57314/21": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
@@ -2029,6 +2034,11 @@
     "when": "2026-12-07T04:27:12Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/issues/new?title=Hugo%200.167.0-0.173.1%20upgrade%20guide": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/issues/new?title=Hugo%20Content%20Tips": {
     "result": 200,
     "when": "2026-12-03T02:41:23Z",
@@ -2994,6 +3004,11 @@
     "when": "2026-12-24T13:12:17Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/pull/2999": {
+    "result": 200,
+    "when": "2026-12-24T19:33:01Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/pull/941": {
     "result": 200,
     "when": "2026-12-07T04:27:11Z",
@@ -3346,6 +3361,16 @@
     "when": "2026-12-07T04:27:11Z",
     "via": "lychee",
   },
+  "https://github.com/gohugoio/hugo/blob/v0.173.1/tpl/tplimpl/embedded/templates/_markup/render-image.html": {
+    "result": 200,
+    "when": "2026-12-25T01:31:07Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/blob/v0.173.1/tpl/tplimpl/embedded/templates/_markup/render-link.html": {
+    "result": 200,
+    "when": "2026-12-25T01:31:07Z",
+    "via": "lychee",
+  },
   "https://github.com/gohugoio/hugo/issues/14361": {
     "result": 200,
     "when": "2026-12-04T15:29:43Z",
@@ -3476,14 +3501,59 @@
     "when": "2026-12-07T04:27:02Z",
     "via": "lychee",
   },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.167.0": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.168.0": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
   "https://github.com/gohugoio/hugo/releases/tag/v0.169.0": {
     "result": 200,
     "when": "2026-12-22T23:50:04Z",
     "via": "lychee",
   },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.170.0": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.171.0": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.171.1": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.171.2": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.172.0": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.172.4": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
+    "via": "lychee",
+  },
   "https://github.com/gohugoio/hugo/releases/tag/v0.173.0": {
     "result": 200,
     "when": "2026-12-23T13:07:53Z",
+    "via": "lychee",
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.173.1": {
+    "result": 200,
+    "when": "2026-12-24T19:29:38Z",
     "via": "lychee",
   },
   "https://github.com/gohugoio/hugoThemesSiteBuilder#theme-configuration": {
@@ -3866,6 +3936,16 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/cascade/#target": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/configuration/imaging/#meta": {
+    "result": 200,
+    "when": "2026-12-24T18:56:10Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/introduction/": {
     "result": 200,
     "when": "2026-12-14T04:31:42Z",
@@ -3886,6 +3966,11 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/introduction/#order-of-precedence": {
+    "result": 200,
+    "when": "2026-12-24T17:27:31Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/markup/#extensions": {
     "result": 200,
     "when": "2026-12-14T04:31:43Z",
@@ -3896,9 +3981,19 @@
     "when": "2026-12-14T04:31:43Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/markup/#renderhookslinkuseembedded": {
+    "result": 200,
+    "when": "2026-12-24T17:27:31Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/menus/": {
     "result": 200,
     "when": "2026-12-23T03:32:53Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/configuration/minify/#minifier": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
     "via": "lychee",
   },
   "https://gohugo.io/configuration/module/#files": {
@@ -3916,6 +4011,11 @@
     "when": "2026-12-16T15:10:13Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/module/#sites": {
+    "result": 200,
+    "when": "2026-12-25T00:35:04Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/output-formats/": {
     "result": 200,
     "when": "2026-12-14T04:31:42Z",
@@ -3931,14 +4031,29 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/search/": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/configuration/security/": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
     "via": "lychee",
   },
+  "https://gohugo.io/configuration/segments/": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/content-management/build-options/#list": {
     "result": 200,
     "when": "2026-12-23T17:23:45Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/content-management/content-dimensions/#translations": {
+    "result": 200,
+    "when": "2026-12-24T04:06:15Z",
     "via": "lychee",
   },
   "https://gohugo.io/content-management/formats/": {
@@ -3954,6 +4069,11 @@
   "https://gohugo.io/content-management/front-matter/#cascade-1": {
     "result": 200,
     "when": "2026-12-14T04:31:43Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/content-management/front-matter/#fields": {
+    "result": 200,
+    "when": "2026-12-24T17:27:31Z",
     "via": "lychee",
   },
   "https://gohugo.io/content-management/front-matter/#parameters": {
@@ -4076,9 +4196,19 @@
     "when": "2026-12-14T04:31:43Z",
     "via": "lychee",
   },
+  "https://gohugo.io/functions/images/meta/": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/functions/js/build/": {
     "result": 200,
     "when": "2026-12-14T04:31:43Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/functions/partials/include/": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
     "via": "lychee",
   },
   "https://gohugo.io/functions/relref/": {
@@ -4089,6 +4219,11 @@
   "https://gohugo.io/functions/resources/fingerprint/": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/functions/templates/defer/": {
+    "result": 200,
+    "when": "2026-12-25T00:35:03Z",
     "via": "lychee",
   },
   "https://gohugo.io/functions/transform/markdownify/": {
@@ -4201,6 +4336,11 @@
     "when": "2026-12-21T04:24:48Z",
     "via": "lychee",
   },
+  "https://gohugo.io/methods/resource/meta/": {
+    "result": 200,
+    "when": "2026-12-25T00:35:03Z",
+    "via": "lychee",
+  },
   "https://gohugo.io/methods/site/copyright/": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
@@ -4209,6 +4349,11 @@
   "https://gohugo.io/methods/site/params/": {
     "result": 200,
     "when": "2026-12-14T04:31:42Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/methods/site/searchclient/": {
+    "result": 200,
+    "when": "2026-12-24T20:10:10Z",
     "via": "lychee",
   },
   "https://gohugo.io/quick-reference/emojis/": {
@@ -4364,6 +4509,11 @@
   "https://gohugo.io/themes/": {
     "result": 200,
     "when": "2026-12-21T04:24:47Z",
+    "via": "lychee",
+  },
+  "https://gohugo.io/troubleshooting/deprecation/": {
+    "result": 200,
+    "when": "2026-12-24T17:27:31Z",
     "via": "lychee",
   },
   "https://graphviz.org/": {
@@ -4545,6 +4695,12 @@
     "result": 200,
     "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
+  },
+  "https://main--docsydocs.netlify.app/blog/2026/hugo-0.167.0+/": {
+    "result": 206,
+    "when": "2026-12-24T04:07:17Z",
+    "via": "manual",
+    "expires": "2026-12-24",
   },
   "https://main--docsydocs.netlify.app/community/": {
     "result": 200,
@@ -5364,6 +5520,13 @@
     "result": 200,
     "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
+  },
+  // Live when the 0.19.0 post is published.
+  "https://www.docsy.dev/blog/2026/hugo-0.167.0+/": {
+    "result": 206,
+    "when": "2026-12-24T04:07:17Z",
+    "via": "manual",
+    "expires": "2027-01-03",
   },
   "https://www.docsy.dev/community/": {
     "result": 200,

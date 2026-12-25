@@ -166,9 +166,10 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [**Breaking changes**](#breaking-change):
 
 - **[Minimum Hugo][0.19.0-blog-hugo]**: raised the theme's minimum Hugo version
-  to **[0.173.0][hugo-0.173.0]** (was 0.160.1), for that release's security
-  fixes. On an older Hugo, a build logs Hugo's module-compatibility warning, and
-  fails under `--panicOnWarning` ([#2987][]).
+  to **[0.173.1][hugo-0.173.1]** (was 0.160.1), for the security fixes of
+  0.173.0 and 0.173.1. On an older Hugo, a build logs Hugo's
+  module-compatibility warning, and fails under `--panicOnWarning` ([#2987][],
+  [#2999][]).
 - **[`toc_hide`][0.19.0-blog-toc-hide]**: changed the
   [parameter][ug-hide-sidebar-entries] to also leave a page out of its section's
   [index][ug-section-index] and Markdown version, unless the page sets
@@ -203,8 +204,8 @@ full list of changes, see the [0.19.0][] release page or the [git history since
   number now fills the line's height ([#2984][]).
 - Raised the supported Node.js version to LTS 26 (was LTS 24) ([#2924][]).
 - Upgraded Bootstrap to [5.3.9][bootstrap-5.3.9] (was 5.3.8) ([#2997][]).
-- Upgraded the project's Hugo build to [0.173.0][hugo-0.173.0] ([#2980][],
-  [#2984][]).
+- Upgraded the project's Hugo build to [0.173.1][hugo-0.173.1] ([#2980][],
+  [#2984][], [#2999][]).
 
 [**Experimental**](#experimental):
 
@@ -252,6 +253,7 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [#2987]: https://github.com/docsy/docsy/pull/2987
 [#2989]: https://github.com/docsy/docsy/pull/2989
 [#2997]: https://github.com/docsy/docsy/pull/2997
+[#2999]: https://github.com/docsy/docsy/pull/2999
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [0.19 release report]: /blog/2026/0.19.0/
 [0.19.0-blog-breadcrumbs]: /blog/2026/0.19.0/#breadcrumbs
@@ -262,7 +264,7 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [bootstrap-5.3.9]: https://github.com/twbs/bootstrap/releases/tag/v5.3.9
 [git history since 0.18.1]:
   https://github.com/docsy/docsy/compare/v0.18.1...main
-[hugo-0.173.0]: https://github.com/gohugoio/hugo/releases/tag/v0.173.0
+[hugo-0.173.1]: https://github.com/gohugoio/hugo/releases/tag/v0.173.1
 [Hugo 0.167+ upgrade guide]: /blog/2026/hugo-0.167.0+/
 [hugo-gh-installer]: https://github.com/docsy/hugo-gh-installer
 [project-pinned-hugo]: /project/build/hugo/
