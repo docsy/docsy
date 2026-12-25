@@ -347,9 +347,10 @@ render hook for some or all of its pages, and your site configuration has no
 {{% _param CLEANUP %}} **Applies if** your project has a link or an image render
 hook of its own. Yours still takes precedence over Hugo's.
 
-- Diff your hook against Hugo's [link hook][hugo-link-hook] or [image
-  hook][hugo-image-hook]. Then drop yours if you no longer need it, or port the
-  parts of Hugo's that yours lacks.
+- Diff your hook against Hugo's [link hook
+  (v{{% param hugoSupportedVers %}})][hugo-link-hook] or [image hook
+  (v{{% param hugoSupportedVers %}})][hugo-image-hook]. Then drop yours if you
+  no longer need it, or port the parts of Hugo's that yours lacks.
 
 ### {{% _param BREAKING %}} URL changes (0.167.0-0.172.4) {#urls}
 
