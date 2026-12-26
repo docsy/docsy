@@ -16,7 +16,7 @@ cSpell:ignore: docsydocs
 ---
 
 This section is for Docsy maintainers and contributors. For which artifact owns
-which content, see [Content placement](content-placement.md).
+which content, see [Content placement](content-placement/).
 
 <span class="badge bg-warning text-bg-warning fs-6">
 {{% _param FAS person-digging " pe-2" %}} Section under construction. {{%
