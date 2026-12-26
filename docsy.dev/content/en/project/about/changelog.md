@@ -155,6 +155,41 @@ functionality, depending on scope. Prefer narrow, focused PRs where possible.
 
 </details>
 
+## v0.20.0 {#v0.20.0}
+
+> **UNRELEASED: this planned version is still under development**
+
+For the full list of changes, see the [0.20.0][] release page or the [git
+history since 0.19.0][].
+
+**Security**:
+
+- ...
+
+[**Breaking changes**](#breaking-change):
+
+- ...
+
+**New**:
+
+- ...
+
+**Other changes**:
+
+- ...
+
+[**Experimental**](#experimental):
+
+- ...
+
+**For maintainers**:
+
+- ...
+
+[0.20.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.20.0
+[git history since 0.19.0]:
+  https://github.com/docsy/docsy/compare/v0.19.0...main
+
 ## v0.19.0 {#v0.19.0}
 
 For an introduction to this release, see the [0.19 release report][]. For the
@@ -245,7 +280,7 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [#3011]: https://github.com/docsy/docsy/pull/3011
 [#3014]: https://github.com/docsy/docsy/pull/3014
 [0.19 release report]: /blog/2026/0.19.0/
-[0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
+[0.19.0]: https://github.com/docsy/docsy/releases/tag/v0.19.0
 [0.19.0-blog-breadcrumbs]: /blog/2026/0.19.0/#breadcrumbs
 [0.19.0-blog-docs-homed]: /blog/2026/0.19.0/#docs-homed
 [0.19.0-blog-docs-homed-actions]: /blog/2026/0.19.0/#docs-homed-actions
