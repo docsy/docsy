@@ -255,7 +255,7 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [git history since 0.18.1]: https://github.com/docsy/docsy/compare/v0.18.1...main
 [hugo-0.173.1]: https://github.com/gohugoio/hugo/releases/tag/v0.173.1
 [hugo-gh-installer]: https://github.com/docsy/hugo-gh-installer
-[project-pinned-hugo]: /project/build/hugo/
+[project-pinned-hugo]: /project/build/hugo/#pinned-hugo
 <!-- prettier-ignore-end -->
 
 ## v0.18.1 {#v0.18.1}
@@ -555,9 +555,9 @@ full list of changes, see the [0.17.0][] release page or the [git history since
 [0.17.0]: https://github.com/docsy/docsy/releases/tag/v0.17.0
 [footer copyright docs]: /docs/content/lookandfeel/#footer-copyright
 [git history since 0.16.0]: https://github.com/docsy/docsy/compare/v0.16.0...v0.17.0
-[hugo-version-notes]: /project/about/maintainer-notes/#official-hugo-version
+[hugo-version-notes]: /project/build/hugo/#official-hugo-version
 [Install Dart Sass]: /docs/get-started/docsy-as-module/installation-prerequisites/#install-dart-sass
-[script-versions-notes]: /project/about/maintainer-notes/#script-versions
+[script-versions-notes]: /project/build/dependencies/#script-versions
 [selector migration table]: /blog/2026/0.17.0/#selector-migration-table
 [semantic classes]: /docs/content/lookandfeel/#semantic-classes
 <!-- prettier-ignore-end -->

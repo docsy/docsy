@@ -1,6 +1,6 @@
 // Docsy's default versions of CDN-loaded script dependencies (Mermaid,
 // KaTeX, markmap-autoloader, Redoc) must stay exact, pinned X.Y.Z values
-// (see maintainer notes, "Default script-dependency versions"). Fast and
+// (see project docs, "Default script-dependency versions"). Fast and
 // offline.
 //
 // The YAML assertions catch non-exact theme pins directly, without building

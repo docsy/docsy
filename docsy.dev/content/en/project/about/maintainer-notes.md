@@ -1,6 +1,6 @@
 ---
 title: Maintainer notes
-description: Release, merge, dependency-update, and Hugo-support procedures
+description: Release procedures
 aliases: [contributing, ../contributing]
 # prettier-ignore
 cSpell:ignore: creatordate prebuild

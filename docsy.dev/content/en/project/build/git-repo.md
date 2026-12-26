@@ -208,7 +208,7 @@ leave step 2 without a merge-commit option.
 [Merge requirements]: #merge-requirements
 [next-site]: https://main--docsydocs.netlify.app
 [patch on `release`]: #patch-on-release
-[pinned Hugo]: /project/build/hugo/
+[pinned Hugo]: /project/build/hugo/#pinned-hugo
 [prereqs]: /docs/get-started/docsy-as-module/installation-prerequisites/
 [prod-site]: https://www.docsy.dev
 [publishing a release]: /project/about/maintainer-notes/#publishing-a-release

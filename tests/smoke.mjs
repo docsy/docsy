@@ -243,7 +243,7 @@ before(() => {
 
 // Guard: reports when the suite's Hugo is not of the pinned version. When to
 // expect a failure, and what to do then:
-// https://www.docsy.dev/project/build/hugo/
+// https://www.docsy.dev/project/build/hugo/#pinned-hugo
 test('guard: suite runs the pinned Hugo', () => {
   assert.match(
     hugoInUse,

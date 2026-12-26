@@ -1,5 +1,5 @@
-# Workflow security analysis with zizmor. Maintainer notes:
-# docsy.dev/content/en/project/about/maintainer-notes.md#workflow-security-analysis
+# Workflow security analysis with zizmor. For details, see
+# docsy.dev/content/en/project/build/ci-cd.md#workflow-security-analysis
 
 name: zizmor
 

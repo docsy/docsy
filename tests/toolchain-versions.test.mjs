@@ -1,5 +1,5 @@
 // Docsy's version declarations must stay consistent, among themselves and with
-// the versions that blog posts freeze (maintainer notes, "Hugo versions",
+// the versions that blog posts freeze (project docs, "Hugo versions",
 // "Dependency updates", and "Content placement"). Fast and offline.
 
 import test from 'node:test';
@@ -121,7 +121,7 @@ const pageParamOf = (frontMatter, param) => {
   return value === undefined ? undefined : String(value);
 };
 
-// Script-dependency pins (maintainer notes, "Default script-dependency
+// Script-dependency pins (project docs, "Default script-dependency
 // versions").
 const themeParams = () =>
   parse(fs.readFileSync(path.join(repoRoot, 'theme/hugo.yaml'), 'utf8')).params;

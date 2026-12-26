@@ -210,7 +210,7 @@ test('locks and manifests: install scripts stay inventoried and denied', () => {
     '.npmrc carries exactly the reviewed npm settings',
   );
   // theme/.npmrc mirrors the root file for the --prefix/-C installs that
-  // read only their target directory (maintainer notes § Dependency
+  // read only their target directory (project docs § Dependency
   // updates); on a mismatch: cp .npmrc theme/.npmrc.
   assert.equal(
     fs.readFileSync(path.join(repoRoot, 'theme/.npmrc'), 'utf8'),
@@ -369,7 +369,7 @@ test('locks and manifests: security overrides are applied and still needed', () 
 // Byte-exact reviewed forms of the scripts that hold install authority,
 // deliberately duplicating package.json: a property check would accept an
 // appended rider on an opaque shell string. On a mismatch, adjudicate
-// against the maintainer notes (Dependency updates).
+// against the project docs (Dependency updates).
 const REVIEWED_SCRIPTS = {
   // No --omit=optional: the Dart Sass compiler (sass-embedded) ships its
   // binary as platform-keyed optional packages, npm's script-free
@@ -695,7 +695,7 @@ test('workflows: installs are locked and credential-isolated, action pins full-v
     // the pin into an unversioned reference it silently drops.
     assert.doesNotMatch(source, /\t/, `${file} uses no tab characters`);
     const workflow = parse(source);
-    // Pin comments (maintainer notes § Dependency updates) survive only in
+    // Pin comments (project docs § Dependency updates) survive only in
     // the document tree; parse() drops them.
     const doc = parseDocument(source);
     const assertFullVersionComment = (id, keyPath) => {

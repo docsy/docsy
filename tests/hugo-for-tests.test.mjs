@@ -1,6 +1,6 @@
 // Guard: reports when the Hugo that the `hugo` script runs is not of the pinned
 // version, the one that `install:hugo` installs. When to expect a failure, and
-// what to do then: https://www.docsy.dev/project/build/hugo/
+// what to do then: https://www.docsy.dev/project/build/hugo/#pinned-hugo
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
