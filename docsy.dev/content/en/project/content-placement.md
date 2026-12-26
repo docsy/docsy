@@ -10,17 +10,17 @@ audience it serves. Each artifact links to the more detailed ones rather than
 restating them:
 
 - **[Changelog][]**: a lean record of _what changed_, for developers who want a
-  quick overview. No upgrade advice, implementation detail, or background.
-  Entries link to the release report for details and cite a change's key issues;
-  PRs only when there is no key issue, such as for contributor credit.
-  Maintainer-facing changes get a short **For maintainers** list at the end of
-  the release section.
+  quick overview. It describes the release as shipped, not the path there. No
+  upgrade advice, implementation detail, or background. Entries link to the
+  release report for details and cite a change's key issues; PRs only when there
+  is no key issue, such as for contributor credit. Maintainer-facing changes get
+  a short **For maintainers** list at the end of the release section.
 - **Release and upgrade blog posts**: what's new, what to watch out for, and
-  actionable upgrade guidance (the historical narrative). Link to the site docs
-  for current behavior and reference detail. Don't enumerate PRs and issues;
-  link an open tracker only where it adds follow-up context. Upgrades are a
-  chore, so keep posts maximally actionable yet lean: the release summary reads
-  like a selective table of contents (a link per section with a clause of
+  actionable upgrade guidance (the release delta, for upgraders). Link to the
+  site docs for current behavior and reference detail. Don't enumerate PRs and
+  issues; link an open tracker only where it adds follow-up context. Upgrades
+  are a chore, so keep posts maximally actionable yet lean: the release summary
+  reads like a selective table of contents (a link per section with a clause of
   guiding glue) and each fact appears in one section, its home. Each post
   targets upgraders coming from the release just before it; a post that assumes
   otherwise says so. Maintainer-facing changes are summarized in a **For
@@ -32,9 +32,10 @@ restating them:
   milestone gathers the PRs shipping and the issues they resolve. The release
   notes lead with links to the changelog entry and the release post. Authored
   artifacts link to these rather than reproducing the enumeration.
-- **Project docs** (`project/`): architecture, design decisions, and quality-net
-  rationale, for maintainers and contributors. Architecture material lands here,
-  not in code comments; a comment keeps a purpose line and links its page.
+- **Project docs** (`project/`): architecture, design decisions, quality-net
+  rationale, and maintainer procedures, for maintainers and contributors.
+  Architecture material lands here, not in code comments; a comment keeps a
+  purpose line and links its page.
 - **Test and code comments**: local implementation rationale and regression
   background.
 
@@ -58,5 +59,5 @@ commands.
 [changelog]: /project/about/changelog/
 [milestones]: <{{% param github_repo %}}/milestones>
 [Release notes]: <{{% param github_repo %}}/releases>
-[toolchain-versions test]: /project/quality/test-suites/
+[toolchain-versions test]: <{{% param github_repo %}}/blob/main/tests/toolchain-versions.test.mjs>
 <!-- prettier-ignore-end -->

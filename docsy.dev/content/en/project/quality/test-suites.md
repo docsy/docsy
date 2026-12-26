@@ -10,13 +10,17 @@ From the repo root:
 | Script                   | Role                                                                                                                                 |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `test:build-equivalence` | Builds docsy.dev with two versions of the theme and compares what they publish; see [test:build-equivalence](#testbuild-equivalence) |
-| `test:repo`              | Fast, offline repo checks. For details, see [`package.json`][package.json]                                                           |
+| `test:lychee`            | Sanity tests of the Lychee link checker itself, not of the site's links or config                                                    |
+| `test:repo`              | Fast repo checks, offline but for the npm audit gate. For details, see [`package.json`][package.json]                                |
+| `test:site-equivalence`  | Checks that docsy.dev's pages are the same in both [chrome modes][], once the shared build's chrome is restored as in a browser      |
 | `test:smoke`             | Builds minimal test sites from the theme package and from GitHub; see [test:smoke](#testsmoke)                                       |
+| `test:visual`            | Fixture-site screenshots against goldens ([suite readme][visual-readme]), plus the [script-loading][] browser and vendoring nets     |
 | `test:website`           | Full docsy.dev checks: format, links, hugo-build, alt-site, md-output, and favicon tests                                             |
 
 Notes:
 
-- All but `test:build-equivalence` and `test:smoke` run in CI.
+- All but `test:build-equivalence`, `test:site-equivalence`, and `test:smoke`
+  run in CI.
 - To run one `test:repo` suite alone, pass its file(s) to `node --test`, e.g.
   `node --test tests/supply-chain-audit.test.mjs`.
 
@@ -88,7 +92,7 @@ rationale; this table only routes:
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `tests/supply-chain-audit.test.mjs` | Install and provenance invariants: locks, `allowScripts`, `.npmrc`, install scripts, engines, CI installs, action pins            |
 | `tests/npm-scripts.test.mjs`        | npm script-name posture: lifecycle and hook-shaped script names stay out of every manifest, beyond the pinned reviewed exceptions |
-| `tests/npm-audit.test.mjs`          | Online advisory gate over the committed locks                                                                                     |
+| `tests/npm-audit.test.mjs`          | Online advisory gate over the root lock                                                                                           |
 | `tests/runner-lint.test.mjs`        | Package-runner discipline: bare `npx`/`npm exec` and alternate-runner denial (a lint, not a boundary)                             |
 | `tests/workflow-lint.test.mjs`      | Check-execution integrity of the workflows: they run the checks they claim to                                                     |
 | `tests/test-wiring.test.mjs`        | Suite wiring: every suite glob resolves to test files, so a rename can't empty a suite silently                                   |
@@ -96,10 +100,11 @@ rationale; this table only routes:
 
 ## Golden tests
 
-The md-output and favicon tests compare built output against committed golden
-files. When a golden test reports intended drift, run `npm run update:goldens`
-to rebuild the site and refresh both suites' goldens, then review the diff and
-commit it.
+The site's md-output and favicon tests, and the fixture site's markup and
+scripts tests, compare built output against committed golden files. When one of
+these tests reports intended drift, run `npm run update:goldens` to rebuild the
+sites and refresh their goldens, then review the diff and commit it. For the
+visual suite's goldens, see its [readme][visual-readme].
 
 ## Docs-homed build
 
@@ -131,4 +136,6 @@ Docsy's theme sources:
 [chrome modes]: /docs/deployment/chrome/
 [docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [package.json]: <{{% param github_repo %}}/blob/main/package.json>
+[script-loading]: /project/quality/script-loading/
+[visual-readme]: <{{% param github_repo %}}/blob/main/tests/visual/README.md>
 <!-- prettier-ignore-end -->

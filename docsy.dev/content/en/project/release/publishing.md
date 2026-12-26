@@ -8,8 +8,8 @@ weight: 20
 cSpell:ignore: creatordate
 ---
 
-These notes are WIP for creating a **release** from a local copy of the repo.
-These instructions assume the release is:
+To create a **release** from a local copy of the repo, follow the steps below.
+They assume the release is:
 
 - **{{% dev-version final %}}**
 
@@ -18,7 +18,7 @@ If not adjust accordingly.
 > [!IMPORTANT]
 >
 > Before creating a release, do a [release-prep audit][] and use it to drive the
-> changelog and release-blog updates in the next two steps.
+> changelog and release-blog updates in steps 2 and 3.
 
 <!-- markdownlint-disable-next-line no-blanks-blockquote -->
 
@@ -39,7 +39,7 @@ If not adjust accordingly.
       ```
 
     - Serve the site and continue working through these steps from the served
-      version of these notes.
+      version of this page.
 
 2.  **Create or update a [changelog][] entry** for {{% dev-version final %}}.
     - This step is driven by the [release-prep audit][].
@@ -469,6 +469,8 @@ with the following modifications:
 3.  **Verify the [Examples page][]** Starter-templates table shows
     {{% dev-version final %}}: its Docsy cells render the site's
     `tdVersion.latest`, which the Docsy release advanced.
+
+Then go straight on to the [post-release followup][followup].
 
 <!-- prettier-ignore-start -->
 [branch model]: /project/build/git-repo/#branch-model

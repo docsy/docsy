@@ -18,8 +18,7 @@ point in the cycle:
 - **Post-tag**, against the published release ([post-release followup][]):
   [docsy-starter][], the **npm package** mode.
 
-Track run outcomes in the release-prep audit's working doc; report guide gaps as
-feedback on the release post (step 3 below doubles as its dry run).
+Track run outcomes in the [release-prep audit][]'s working doc.
 
 To test a Docsy branch or release from a consumer site, for each site:
 
@@ -102,4 +101,5 @@ To test a Docsy branch or release from a consumer site, for each site:
 [opentelemetry.io]: https://github.com/open-telemetry/opentelemetry.io
 [post-release followup]: /project/release/followup/
 [Publishing a release]: /project/release/publishing/
+[release-prep audit]: /project/release/prep-audit/
 <!-- prettier-ignore-end -->

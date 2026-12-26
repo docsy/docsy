@@ -72,11 +72,11 @@ before any further changes are merged into the `main` branch:
 
 5. **Open the next release's tracker issue**, titled `Release X.Y.Z preparation`
    and set to its milestone, modeled on the shipped release's tracker: links to
-   the milestone, the [release-prep audit][] and [Publishing a release][]
-   sections, the changelog's `#vX.Y.Z` entry and the draft post, with no copied
-   checklist. Set the draft post's References tracker link to it. In the shipped
-   release's tracker, edit the opening comment's "Next release" line to point at
-   it. The release-preparation PR contributes to it.
+   the milestone, the [release-prep audit][] and [Publishing a release][] pages,
+   the changelog's `#vX.Y.Z` entry and the draft post, with no copied checklist.
+   Set the draft post's References tracker link to it. In the shipped release's
+   tracker, edit the opening comment's "Next release" line to point at it. The
+   release-preparation PR contributes to it.
 
 6. **Submit a PR with your changes**, using a title like:
 
