@@ -67,8 +67,8 @@ through the `install:hugo` script, anew at each install, since `npm ci` empties
 builds with the minimum Hugo version, which the same command puts in a folder of
 its own.
 
-Nothing checks the binary's version when it runs: after a pull that moves the
-pin, run `npm run install:hugo`.
+Nothing checks the binary's version when it runs: after a pull or a checkout
+that moves the pin, run `npm run install:hugo`.
 
 To build with another Hugo:
 

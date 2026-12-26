@@ -7,15 +7,15 @@ description:
 
 From the repo root:
 
-| Script                   | Role                                                                                                                                           |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `test:build-equivalence` | Builds docsy.dev with two versions of the theme and compares what they publish; see [test:build-equivalence](#testbuild-equivalence)           |
-| `test:lychee`            | Sanity tests of the Lychee link checker and of the site's use of it                                                                            |
-| `test:repo`              | Fast, offline repo checks. For details, see [`package.json`][package.json]                                                                     |
-| `test:site-equivalence`  | Builds docsy.dev in both [chrome modes][], restores the shared build's chrome as a browser would, and compares its pages with the full build's |
-| `test:smoke`             | Builds minimal test sites from the theme package and from GitHub; see [test:smoke](#testsmoke)                                                 |
-| `test:visual`            | Compares screenshots of the fixture site with committed goldens; see [`tests/visual/README.md`][visual-readme]                                 |
-| `test:website`           | Full docsy.dev checks: format, links, hugo-build, alt-site, md-output, and favicon tests                                                       |
+| Script                   | Role                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `test:build-equivalence` | Builds docsy.dev with two versions of the theme and compares what they publish; see [test:build-equivalence](#testbuild-equivalence) |
+| `test:lychee`            | Sanity tests of the Lychee link checker itself, not of the site's links or config                                                    |
+| `test:repo`              | Fast, offline repo checks. For details, see [`package.json`][package.json]                                                           |
+| `test:site-equivalence`  | Checks that docsy.dev's pages are the same in both [chrome modes][], once the shared build's chrome is restored as in a browser      |
+| `test:smoke`             | Builds minimal test sites from the theme package and from GitHub; see [test:smoke](#testsmoke)                                       |
+| `test:visual`            | Fixture-site screenshots against goldens ([suite readme][visual-readme]), plus the [script-loading][] browser and vendoring nets     |
+| `test:website`           | Full docsy.dev checks: format, links, hugo-build, alt-site, md-output, and favicon tests                                             |
 
 Notes:
 
@@ -101,9 +101,9 @@ rationale; this table only routes:
 ## Golden tests
 
 The site's md-output and favicon tests, and the fixture site's markup and
-scripts tests, compare built output against committed golden files. When a
-golden test reports intended drift, run `npm run update:goldens` to rebuild and
-refresh the four suites' goldens, then review the diff and commit it.
+scripts tests, compare built output against committed golden files. When one of
+these tests reports intended drift, run `npm run update:goldens` to rebuild the
+sites and refresh their goldens, then review the diff and commit it.
 
 ## Docs-homed build
 
@@ -135,5 +135,6 @@ Docsy's theme sources:
 [chrome modes]: /docs/deployment/chrome/
 [docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [package.json]: <{{% param github_repo %}}/blob/main/package.json>
+[script-loading]: /project/quality/script-loading/
 [visual-readme]: <{{% param github_repo %}}/blob/main/tests/visual/README.md>
 <!-- prettier-ignore-end -->
