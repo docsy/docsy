@@ -291,9 +291,17 @@ Hugo [0.171.0][hugo-0.171.0] turns on its embedded [link render
 hook][hugo-link-hooks] and [image render hook][hugo-image-hooks], each wherever
 your project has no hook of that kind. The hooks resolve a Markdown destination
 to a page or resource of your site, so on a site new to them, `href` and `src`
-values change. Among them, a same-page fragment such as `#options` gains its
-page's path: in a section's print view, it leads back to that page. For how
-links resolve, see [Links][ug-links] in the user guide.
+values change:
+
+- A link to a page takes that page's root-relative URL.
+- A relative link resolves from the page's file, not from its URL: on the page
+  `/docs/folder/page/`, `[up](../)` leads to `/docs/`, where the browser read it
+  as `/docs/folder/`.
+- A same-page fragment, such as `#options`, gains its page's path. In a
+  section's print view, it leads back to that page.
+- An image `src` that points to a page resource becomes root-relative.
+
+For how links resolve, see [Links][ug-links] in the user guide.
 
 #### Actions {#render-hooks-actions}
 
