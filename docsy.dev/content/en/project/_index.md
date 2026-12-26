@@ -3,7 +3,11 @@ title: Project and website documentation
 linkTitle: Project docs
 description:
   Architecture and maintainer workflows for the Docsy theme and website
-aliases: [site]
+aliases:
+  - site
+  - /project/about/contributing/
+  - /project/about/maintainer-notes/
+  - /project/contributing/
 cascade:
   type: docs
   params:
@@ -11,7 +15,8 @@ cascade:
 cSpell:ignore: docsydocs
 ---
 
-This section is for Docsy maintainers and contributors.
+This section is for Docsy maintainers and contributors. For which artifact owns
+which content, see [Content placement](content-placement/).
 
 <span class="badge bg-warning text-bg-warning fs-6">
 {{% _param FAS person-digging " pe-2" %}} Section under construction. {{%
@@ -24,6 +29,8 @@ Planned content organization (tentative):
 
 - [About](about/): High-level information about the project, including its
   purpose, ownership, and overall status.
+- [Release](release/): Release-prep audit, publishing steps, post-release
+  followup, and consumer-site tests.
 - [Design](design/): Architectural design, Information Architecture (IA),
   layout, UX choices, theme related decisions and conventions, and other
   design-level artifacts.

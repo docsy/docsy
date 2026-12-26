@@ -14,7 +14,7 @@ is the development branch.
   Docsy][examples]
 - **Contributors**: [contributing guide][], [build the user guide
   locally][build-locally]
-- **Maintainers**: [maintainer notes][], [branch model][]
+- **Maintainers**: [project docs][], [branch model][]
 - **Governance**: [Technical Charter][], [code of conduct][]
 - **Licenses**: code [Apache-2.0][], documentation [CC-BY-4.0][]
 
@@ -33,11 +33,11 @@ Thank you to all [contributors][]!
 [Get started]: https://www.docsy.dev/docs/get-started/
 [Hugo]: https://gohugo.io
 [Linux Foundation]: https://www.linuxfoundation.org/
-[maintainer notes]: https://www.docsy.dev/project/about/maintainer-notes/
 [monorepo]: https://www.docsy.dev/project/build/git-repo/#monorepo
 [npm-badge]: https://img.shields.io/npm/v/%40docsy%2Ftheme
 [npm-package]: https://www.npmjs.com/package/@docsy/theme
 [official-support]: https://www.docsy.dev/project/about/changelog/#official-support
+[project docs]: https://www.docsy.dev/project/
 [releases]: https://github.com/docsy/docsy/releases
 [Technical Charter]: https://github.com/docsy/docsy/blob/main/docsy-technical-charter.pdf
 <!-- prettier-ignore-end -->

@@ -1,6 +1,6 @@
 # Publish @docsy/theme to the npm registry when a stable release tag is
-# pushed. Maintainer notes:
-# docsy.dev/content/en/project/about/maintainer-notes.md#publishing-a-release
+# pushed. For the release steps, see
+# docsy.dev/content/en/project/release/publishing.md
 
 name: publish
 

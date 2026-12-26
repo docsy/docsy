@@ -85,7 +85,7 @@ Hugo, it is the one failure to disregard. If not, `npm run install:hugo` brings
 the pinned Hugo back.
 
 <!-- prettier-ignore-start -->
-[Content placement]: /project/about/maintainer-notes/#content-placement
+[Content placement]: /project/content-placement/
 [docsy.dev/config/_default/hugo.yaml]: <{{% param github_repo %}}/blob/main/docsy.dev/config/_default/hugo.yaml>
 [hugo-gh-installer]: https://github.com/docsy/hugo-gh-installer
 [hugo-releases]: https://github.com/gohugoio/hugo/releases

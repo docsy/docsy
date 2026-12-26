@@ -1,8 +1,8 @@
 // Docsy's version declarations must stay consistent, among themselves and with
 // the versions that blog posts freeze. Fast and offline. For the rules, see
 // https://www.docsy.dev/project/build/hugo/,
-// https://www.docsy.dev/project/build/dependencies/, and the maintainer notes,
-// "Content placement".
+// https://www.docsy.dev/project/build/dependencies/, and
+// https://www.docsy.dev/project/content-placement/.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -145,7 +145,7 @@ const liveVersions = {
   markmapVers: scriptPin((p) => p.docsy?.plugins?.markmap?.version),
 };
 
-// Maintainer notes, "Content placement".
+// Why: https://www.docsy.dev/project/content-placement/
 test('frozen version params have no site-param fallback', () => {
   const configDir = path.join(repoRoot, 'docsy.dev/config');
   const siteParams = fs
