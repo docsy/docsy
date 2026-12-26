@@ -211,7 +211,7 @@ leave step 2 without a merge-commit option.
 [pinned Hugo]: /project/build/hugo/#pinned-hugo
 [prereqs]: /docs/get-started/docsy-as-module/installation-prerequisites/
 [prod-site]: https://www.docsy.dev
-[publishing a release]: /project/about/maintainer-notes/#publishing-a-release
+[publishing a release]: /project/release/publishing/
 [release ruleset]: <{{% param github_repo %}}/rules/24234982>
 [release-tag-integrity ruleset]: <{{% param github_repo %}}/rules/24262989>
 [release-tags ruleset]: <{{% param github_repo %}}/rules/20660119>

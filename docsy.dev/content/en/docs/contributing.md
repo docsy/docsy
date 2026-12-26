@@ -18,7 +18,7 @@ weight: 9
 
 <!-- markdownlint-disable-next-line no-blanks-blockquote -->
 
-> [!NB] Maintainers, see [Maintainer notes](/project/about/maintainer-notes/).
+> [!NB] Maintainers, see [Project docs](/project/).
 
 ## Before you start
 

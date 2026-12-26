@@ -81,6 +81,6 @@ what gets documented; PR-level scope labels are a hint, not a substitute.
 [present tense]: https://developers.google.com/style/tense
 [public]: /project/about/changelog/#public
 [release]: <{{% _param baseURL %}}/tags/release/>
-[Release-prep audit]: /project/about/maintainer-notes/#release-prep-audit
+[Release-prep audit]: /project/release/prep-audit/
 [upgrade]: <{{% _param baseURL %}}/tags/upgrade/>
 <!-- prettier-ignore-end -->
