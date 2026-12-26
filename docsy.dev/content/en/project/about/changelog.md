@@ -157,8 +157,6 @@ functionality, depending on scope. Prefer narrow, focused PRs where possible.
 
 ## v0.19.0 {#v0.19.0}
 
-> **UNRELEASED: this planned version is still under development**
-
 For an introduction to this release, see the [0.19 release report][]. For the
 full list of changes, see the [0.19.0][] release page or the [git history since
 0.18.1][]. For Hugo-specific notes, see the [Hugo 0.167+ upgrade guide][].
@@ -257,7 +255,7 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [0.19.0-blog-toc-hide]: /blog/2026/0.19.0/#toc-hide
 [0.19.0-blog-upgrade]: /blog/2026/0.19.0/#upgrade
 [Hugo 0.167+ upgrade guide]: /blog/2026/hugo-0.167.0+/
-[git history since 0.18.1]: https://github.com/docsy/docsy/compare/v0.18.1...main
+[git history since 0.18.1]: https://github.com/docsy/docsy/compare/v0.18.1...v0.19.0
 [hugo-0.173.1]: https://github.com/gohugoio/hugo/releases/tag/v0.173.1
 [hugo-gh-installer]: https://github.com/docsy/hugo-gh-installer
 [project-docs]: /project/
