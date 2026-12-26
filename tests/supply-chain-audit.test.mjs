@@ -210,8 +210,9 @@ test('locks and manifests: install scripts stay inventoried and denied', () => {
     '.npmrc carries exactly the reviewed npm settings',
   );
   // theme/.npmrc mirrors the root file for the --prefix/-C installs that
-  // read only their target directory (maintainer notes § Dependency
-  // updates); on a mismatch: cp .npmrc theme/.npmrc.
+  // read only their target directory (why:
+  // https://www.docsy.dev/project/build/dependencies/#dependency-updates);
+  // on a mismatch: cp .npmrc theme/.npmrc.
   assert.equal(
     fs.readFileSync(path.join(repoRoot, 'theme/.npmrc'), 'utf8'),
     fs.readFileSync(path.join(repoRoot, '.npmrc'), 'utf8'),
@@ -369,7 +370,7 @@ test('locks and manifests: security overrides are applied and still needed', () 
 // Byte-exact reviewed forms of the scripts that hold install authority,
 // deliberately duplicating package.json: a property check would accept an
 // appended rider on an opaque shell string. On a mismatch, adjudicate
-// against the maintainer notes (Dependency updates).
+// against https://www.docsy.dev/project/build/dependencies/#dependency-updates.
 const REVIEWED_SCRIPTS = {
   // No --omit=optional: the Dart Sass compiler (sass-embedded) ships its
   // binary as platform-keyed optional packages, npm's script-free
@@ -695,8 +696,9 @@ test('workflows: installs are locked and credential-isolated, action pins full-v
     // the pin into an unversioned reference it silently drops.
     assert.doesNotMatch(source, /\t/, `${file} uses no tab characters`);
     const workflow = parse(source);
-    // Pin comments (maintainer notes § Dependency updates) survive only in
-    // the document tree; parse() drops them.
+    // Pin comments survive only in the document tree; parse() drops them. Why
+    // pins carry one:
+    // https://www.docsy.dev/project/build/dependencies/#github-actions-updates
     const doc = parseDocument(source);
     const assertFullVersionComment = (id, keyPath) => {
       pinnedUses += 1;

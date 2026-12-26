@@ -146,19 +146,74 @@ the published docs change only when `release` moves.
 - Keeps `deploy/prod` a pointer, so publishing is a deliberate last step,
   separate from cutting the release.
 
+## Merge requirements
+
+The repository's [main ruleset][] enforces that:
+
+- Changes reach `main` only through pull requests, squash-merged.
+- `main` is never force-pushed or deleted.
+
+Rebase merges are disabled repo-wide. The one sanctioned bypass, open to the
+repository's Maintain role and logged in the ruleset's insights, is
+[restoring the fast-forward path](#restore-the-fast-forward-path).
+
+A PR into `main` can merge when:
+
+- One member of [`docsy/maintainers`][] has approved it. A PR that Copilot opens
+  under its own identity rather than on behalf of a person needs two approvals.
+- Its zizmor results pass the [code-scanning gate][].
+- Its [EasyCLA check][contributing] passes, as required by an [organization
+  ruleset][EasyCLA ruleset].
+
+### Restore the fast-forward path
+
+After a [patch on `release`][], `release` has commits that `main` doesn't, so
+the next release can't fast-forward it from `main`. To reopen the path, record
+the ancestry on `main` with a merge commit that takes no content.
+
+1. Confirm that the patch's content is already on `main`; the merge below
+   discards anything that isn't. Then record `release`'s ancestry on a branch
+   off `upstream/main`:
+
+   ```sh
+   git fetch upstream
+   git switch --no-track -c restore-ff upstream/main
+   git merge -s ours upstream/release
+   ```
+
+   Open a PR and get it approved with green checks like any other.
+
+2. In the merge box, choose **Create a merge commit** first (squash would
+   flatten the ancestry away), then tick **Merge without waiting for
+   requirements to be met**. Before clicking **Bypass rules and merge**, reopen
+   the dropdown and confirm the merge-commit method is still the one checked.
+   With approval and checks passed, the bypass serves only to preserve the merge
+   commit, which the linear-history rule otherwise rejects.
+
+The `main` ruleset's allowed merge methods must keep `merge` alongside `squash`,
+and the repository setting that allows merge commits stays on: GitHub hides
+methods the rule excludes from the merge box even under a bypass, which would
+leave step 2 without a merge-commit option.
+
 <!-- prettier-ignore-start -->
+[code-scanning gate]: /project/build/ci-cd/#workflow-security-analysis
+[contributing]: /docs/contributing/
 [dh-site]: https://docs-homed--docsydocs.netlify.app
 [Docsy example site repository]: <{{% param github_repo %}}-example>
+[`docsy/maintainers`]: https://github.com/orgs/docsy/teams/maintainers?link-check=no
+[EasyCLA ruleset]: <{{% param github_repo %}}/rules/23611048>
 [Goldydocs]: <{{% param example_site_url %}}>
 [main Docsy repository]: <{{% param github_repo %}}>
-[Merge requirements]: /project/about/maintainer-notes/#merge-requirements
+[main ruleset]: <{{% param github_repo %}}/rules/23697379>
+[Merge requirements]: #merge-requirements
 [next-site]: https://main--docsydocs.netlify.app
-[pinned Hugo]: /project/build/hugo/
+[patch on `release`]: #patch-on-release
+[pinned Hugo]: /project/build/hugo/#pinned-hugo
 [prereqs]: /docs/get-started/docsy-as-module/installation-prerequisites/
 [prod-site]: https://www.docsy.dev
 [publishing a release]: /project/about/maintainer-notes/#publishing-a-release
 [release ruleset]: <{{% param github_repo %}}/rules/24234982>
 [release-tag-integrity ruleset]: <{{% param github_repo %}}/rules/24262989>
 [release-tags ruleset]: <{{% param github_repo %}}/rules/20660119>
-[restore the fast-forward path]: /project/about/maintainer-notes/#restore-the-fast-forward-path
+[restore the fast-forward path]: #restore-the-fast-forward-path
 <!-- prettier-ignore-end -->

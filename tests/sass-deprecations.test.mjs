@@ -1,7 +1,8 @@
 // Guards the docsy#2731 outcome: Docsy's own Sass sources emit no
 // deprecation warnings beyond the tolerated import class. Hugo builds
-// silence these warnings (see maintainer notes, "Sass deprecation
-// warnings"), so the probe compiles the theme directly with the pinned
+// silence these warnings (see
+// https://www.docsy.dev/project/quality/test-suites/#sass-deprecation-warnings),
+// so the probe compiles the theme directly with the pinned
 // dart-sass, verbose so warning dedup can't hide occurrences. Loading a
 // file does not evaluate its conditional branches, so the probe compiles
 // every combination of the supported Boolean flags (the fixture matrix

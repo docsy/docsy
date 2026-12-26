@@ -1,8 +1,63 @@
 ---
-title: Pinned Hugo
+title: Hugo versions
 description:
-  Where the repo's npm scripts get their Hugo, and how to build with another
+  The minimum and officially supported versions, where the repo's npm scripts
+  get their Hugo, and how to build with another
 ---
+
+The repo tracks two distinct Hugo versions, as documented below. Their
+declarations, synchronization requirements, and relative-version constraints are
+guarded by the [toolchain-versions test][]. Release artifacts tell upgraders to
+move to the [officially supported](/project/about/changelog/#official-support)
+pin and never frame that move as optional.
+
+Current-state pages (docs and the changelog's official-support section) render
+these versions live, via the `hugoMinVersion` site param and the `hugo-version`
+shortcode (`hugo.Version`: docsy.dev builds run the pinned Hugo); blog posts
+freeze them as page params ([Content placement][]).
+
+## Minimum Hugo version
+
+Docsy declares the minimum Hugo version required to support the features that
+Docsy provides and to cover important security fixes.
+
+This version is declared in three places that must agree:
+
+- [theme/hugo.yaml][] `module.hugoVersion.min` (canonical source)
+- [theme/theme.toml][] `min_version`
+- [docsy.dev/config/_default/hugo.yaml][] `params.hugoMinVersion`, which feeds
+  the requirement statements in user-facing docs (via
+  `{{%/* param hugoMinVersion */%}}`) and, through the `&hugoMinVersion` anchor,
+  docsy.dev's own `module.hugoVersion.min`.
+
+`theme.toml` is Hugo's legacy theme descriptor: its `min_version` is read only
+as a fallback when the module config sets none, and the file's sole remaining
+external consumer is the [themes showcase][], which ingests it from the theme's
+git repo. Hence the npm package omits it ([theme/package.json][] `files`).
+
+Raising the minimum is a breaking change for theme users, only done to support
+new features or security fixes. To validate that a Docsy site actually builds
+with Hugo pinned to the declared minimum, run [test:smoke][].
+
+## Officially supported Hugo version {#official-hugo-version}
+
+The Hugo version that Docsy [officially supports][] is pinned in the root
+`package.json`, as `config.hugo`. For how the repo gets that Hugo, see [Pinned
+Hugo][].
+
+To update this version, from the repo root:
+
+1. Review the target [Hugo release][hugo-releases], usually the newest, and its
+   notes. Wait until the release is at least `min-release-age` days old
+   (`.npmrc`): the hold on npm packages, kept by hand for Hugo. A fix that can't
+   wait is the exception.
+2. Set `config.hugo`.
+3. Run `npm run install:hugo`.
+
+Nothing automates this bump, by design: a new Hugo version takes a maintainer's
+review.
+
+## Pinned Hugo
 
 The repo's npm scripts build sites with the `hugo` in `node_modules/.bin`:
 Hugo's own binary, of the [pinned version][pin]. `install:safe` puts it there
@@ -30,7 +85,17 @@ Hugo, it is the one failure to disregard. If not, `npm run install:hugo` brings
 the pinned Hugo back.
 
 <!-- prettier-ignore-start -->
+[Content placement]: /project/about/maintainer-notes/#content-placement
+[docsy.dev/config/_default/hugo.yaml]: <{{% param github_repo %}}/blob/main/docsy.dev/config/_default/hugo.yaml>
 [hugo-gh-installer]: https://github.com/docsy/hugo-gh-installer
-[pin]: /project/about/maintainer-notes/#official-hugo-version
-[test:smoke]: /project/about/maintainer-notes/#testsmoke
+[hugo-releases]: https://github.com/gohugoio/hugo/releases
+[officially supports]: /project/about/changelog/#official-support
+[pin]: #official-hugo-version
+[Pinned Hugo]: #pinned-hugo
+[test:smoke]: /project/quality/test-suites/#testsmoke
+[theme/hugo.yaml]: <{{% param github_repo %}}/blob/main/theme/hugo.yaml>
+[theme/package.json]: <{{% param github_repo %}}/blob/main/theme/package.json>
+[theme/theme.toml]: <{{% param github_repo %}}/blob/main/theme/theme.toml>
+[themes showcase]: https://github.com/gohugoio/hugoThemesSiteBuilder#theme-configuration
+[toolchain-versions test]: /project/quality/test-suites/
 <!-- prettier-ignore-end -->

@@ -1,9 +1,9 @@
 ---
 title: Maintainer notes
-description: Release, merge, dependency-update, and Hugo-support procedures
+description: Release procedures
 aliases: [contributing, ../contributing]
 # prettier-ignore
-cSpell:ignore: creatordate lycheecache prebuild ETARGET
+cSpell:ignore: creatordate prebuild
 ---
 
 For our main contributing page covering license agreements, code of conduct and
@@ -55,480 +55,10 @@ uses. The suffix matters because `param` falls back to a same-named site param:
 a frozen param that shadowed one would silently render the live value if its
 declaration went missing, whereas a `*Vers` name fails the build. Earlier posts
 keep their `*Version` names except where a site param shares the name. The
-[toolchain-versions test](#test-suites) keeps the two namespaces apart and holds
-a draft's frozen values, and those of the release being stamped, to the live
-pins. The post delegates install and override mechanics to the docs instead of
-restating commands.
-
-## PR descriptions
-
-Generally speaking, a PR opening comment should be a Markdown list that explains
-the “why” behind the changes, and at a very high level what was changed. Start
-each item with a verb in the present tense, 3rd person singular.
-
-PR authors are _encouraged_ to flag the **scope of changes** when a PR touches
-Docsy's [public customization surface][public] (especially for [breaking
-changes][breaking change]) to help reviewers and release-time audits. For
-example:
-
-```markdown
-- Scope: breaking (removal), user-facing (new)
-```
-
-Suggested scope labels (use one or more):
-
-- **breaking**, **user-facing**, **internal-only**, **docs-only**.
-
-Optionally qualify with **kinds** in parentheses, mapping to release-blog and
-changelog sections: **new**, **change**, **fix**, **removal**, **deprecation**.
-
-The release-time audit (see [Release-prep audit](#release-prep-audit)) is the
-source of truth for what gets documented; PR-level scope labels are a hint, not
-a substitute.
-
-## Merge requirements
-
-The repository's [main ruleset][] enforces that:
-
-- Changes reach `main` only through pull requests, squash-merged.
-- `main` is never force-pushed or deleted.
-
-Rebase merges are disabled repo-wide. The one sanctioned bypass, open to the
-repository's Maintain role and logged in the ruleset's insights, is
-[restoring the fast-forward path](#restore-the-fast-forward-path).
-
-A PR into `main` can merge when:
-
-- One member of [`docsy/maintainers`][] has approved it. A PR that Copilot opens
-  under its own identity rather than on behalf of a person needs two approvals.
-- Its zizmor results pass the [code-scanning gate](#workflow-security-analysis).
-- Its [EasyCLA check][contributing] passes, as required by an [organization
-  ruleset][EasyCLA ruleset].
-
-### Restore the fast-forward path
-
-After a [patch on `release`][], `release` has commits that `main` doesn't, so
-the next release can't fast-forward it from `main`. To reopen the path, record
-the ancestry on `main` with a merge commit that takes no content.
-
-1. Confirm that the patch's content is already on `main`; the merge below
-   discards anything that isn't. Then record `release`'s ancestry on a branch
-   off `upstream/main`:
-
-   ```sh
-   git fetch upstream
-   git switch --no-track -c restore-ff upstream/main
-   git merge -s ours upstream/release
-   ```
-
-   Open a PR and get it approved with green checks like any other.
-
-2. In the merge box, choose **Create a merge commit** first (squash would
-   flatten the ancestry away), then tick **Merge without waiting for
-   requirements to be met**. Before clicking **Bypass rules and merge**, reopen
-   the dropdown and confirm the merge-commit method is still the one checked.
-   With approval and checks passed, the bypass serves only to preserve the merge
-   commit, which the linear-history rule otherwise rejects.
-
-The `main` ruleset's allowed merge methods must keep `merge` alongside `squash`,
-and the repository setting that allows merge commits stays on: GitHub hides
-methods the rule excludes from the merge box even under a bypass, which would
-leave step 2 without a merge-commit option.
-
-## Hugo versions
-
-The repo tracks two distinct Hugo versions, as documented below. Their
-declarations, synchronization requirements, and relative-version constraints are
-guarded by the [toolchain-versions test](#test-suites). Release artifacts tell
-upgraders to move to the
-[officially supported](/project/about/changelog/#official-support) pin and never
-frame that move as optional.
-
-Current-state pages (docs and the changelog's official-support section) render
-these versions live, via the `hugoMinVersion` site param and the `hugo-version`
-shortcode (`hugo.Version`: docsy.dev builds run the pinned Hugo); blog posts
-freeze them as page params ([Content placement](#content-placement)).
-
-### Minimum Hugo version
-
-Docsy declares the minimum Hugo version required to support the features that
-Docsy provides and to cover important security fixes.
-
-This version is declared in three places that must agree:
-
-- [theme/hugo.yaml][] `module.hugoVersion.min` (canonical source)
-- [theme/theme.toml][] `min_version`
-- [docsy.dev/config/_default/hugo.yaml][] `params.hugoMinVersion`, which feeds
-  the requirement statements in user-facing docs (via
-  `{{%/* param hugoMinVersion */%}}`) and, through the `&hugoMinVersion` anchor,
-  docsy.dev's own `module.hugoVersion.min`.
-
-`theme.toml` is Hugo's legacy theme descriptor: its `min_version` is read only
-as a fallback when the module config sets none, and the file's sole remaining
-external consumer is the [themes showcase][], which ingests it from the theme's
-git repo. Hence the npm package omits it ([theme/package.json][] `files`).
-
-Raising the minimum is a breaking change for theme users, only done to support
-new features or security fixes. To validate that a Docsy site actually builds
-with Hugo pinned to the declared minimum, run [test:smoke](#test-suites).
-
-### Officially supported Hugo version {#official-hugo-version}
-
-The Hugo version that Docsy [officially supports][] is pinned in the root
-`package.json`, as `config.hugo`. For how the repo gets that Hugo, see [Pinned
-Hugo][].
-
-To update this version, from the repo root:
-
-1. Review the target [Hugo release][hugo-releases], usually the newest, and its
-   notes. Wait until the release is at least `min-release-age` days old
-   (`.npmrc`): the hold on npm packages, kept by hand for Hugo. A fix that can't
-   wait is the exception.
-2. Set `config.hugo`.
-3. Run `npm run install:hugo`.
-
-Nothing automates this bump, by design: a new Hugo version takes a maintainer's
-review.
-
-### Default script-dependency versions {#script-versions}
-
-The versions of the script dependencies that Docsy loads from CDNs by default
-are pinned in `theme/hugo.yaml`, in one of two shapes:
-
-- `params.`_`PACKAGE`_`.version` for `katex` and `redoc`
-- the plugin entry's `version` for `mermaid` and `markmap`
-  (`params.docsy.plugins.`_`PLUGIN`_`.version`)
-
-The templates and the [user guide][diagrams] read them live, so bumping the one
-yaml value per dependency during the [release-prep audit](#release-prep-audit)
-is enough; the [script-version-pins test](#test-suites) checks exact pins, their
-template reads, and their Renovate manager rows. Renovate proposes routine bumps
-(see [Dependency updates](#dependency-updates)), subject to a minimum release
-age. For each bump:
-
-- Check the [npm registry][npm-registry] and [OSV][] for advisories affecting
-  the target version.
-- Verify that a page using the dependency (the diagrams and formulae page, for
-  example) renders with the new pin.
-
-Two dependencies need more than the version line:
-
-- `katex`: the pinned assets style markup generated by Hugo's embedded KaTeX
-  engine, so check the KaTeX version that the
-  [transform.ToMath docs](https://gohugo.io/functions/transform/tomath/) pair
-  with the current Hugo, and verify a math-bearing page renders cleanly.
-- `redoc` 3.x: Redoc 3's script is an ES module, so with the version bump alone
-  the `redoc` shortcode renders blank. Its script tag needs `type="module"`,
-  which breaks 2.x. No docsy.dev page uses the shortcode, so a green build
-  doesn't test the bump: render a page that does.
-
-An emergency security bump (an advisory landing between releases) is a manual
-edit to the same line, shipped as a [patch on `release`][], not with the next
-release from `main`. It skips Renovate's minimum release-age gate: vet the fix
-version by hand.
-
-<!-- prettier-ignore-start -->
-[npm-registry]: https://registry.npmjs.org
-[diagrams]: /docs/content/diagrams-and-formulae/
-<!-- prettier-ignore-end -->
-
-## Dependency updates
-
-Automated updates are configured through Renovate ([`renovate.jsonc`][]).
-Settings rationale:
-
-- `ignorePresets`: the preset's 3-day npm cooldown would override this repo's
-  7-day `minimumReleaseAge`. Caution: this exclusion silently stops working if
-  the preset is renamed upstream. The preset's age exemptions for `pin` and
-  `replacement` updates are not restored: with or without them, Renovate raises
-  both without waiting for release age; without them, their PRs also show a
-  pending `renovate/stability-days` status that never passes. A pin brings no
-  new code; a replacement proposes a different package, so review it as a new
-  dependency, not a bump.
-- `lockFileMaintenance` off: wholesale lock re-resolves would churn the
-  committed lockfiles; transitive security fixes arrive alert-driven instead.
-- `schedule` and `timezone`: Renovate opens update branches in one all-day
-  weekly window, midweek, so new PRs arrive as a single wave with working days
-  left to clear it; open PRs keep updating between windows. The zone is explicit
-  because, without it, Renovate evaluates the schedule in the zone of the host
-  running it.
-- Package rules:
-  - Patch and minor updates are each grouped into a single PR per wave, to cut
-    review overhead; majors stay individual for one-by-one scrutiny, except
-    families that Renovate's presets keep in lockstep (the
-    [artifact actions](#github-actions-updates), for one).
-  - [GitHub Actions updates](#github-actions-updates) stay outside those groups.
-  - Bootstrap and Font Awesome are updated deliberately via
-    `npm run update:theme-dep -- PKG X.Y.Z` (declared dependencies only, exact
-    stable versions; the chain restores `theme/node_modules`, which a
-    workspace-targeted install prunes, and ends with the ScrollSpy-patch
-    reminder).
-  - Renovate skips npm `overrides`: maintainers raise or retire these [reviewed
-    security floors][] (`REVIEWED_OVERRIDES`).
-- `customManagers`: the custom manager updates the
-  [script-dependency pins](#script-versions) in `theme/hugo.yaml`. All other
-  detected managers are active, including npm and GitHub Actions.
-
-The Node toolchain is pinned by two `.nvmrc` files holding the same version, a
-platform constraint: workflows and nvm read the root file, while Netlify reads
-only its base directory's (`docsy.dev/.nvmrc`), with no root fallback. The
-toolchain-versions test guards the sync.
-
-The npm config follows the same two-homes pattern: `theme/.npmrc` is a
-byte-identical mirror of the root `.npmrc`, because `--prefix`/`-C` npm runs
-(`install:theme-deps`, `_sync:theme-lock`) read only the target directory's
-file. Edit the two together; the supply-chain audit guards the sync.
-
-### Security updates
-
-Renovate's vulnerability-alert PRs stay on, beside GitHub's config-free
-Dependabot security updates; a duplicate PR is accepted. Renovate's alert PRs:
-
-- **Leave disabled dependencies alone**: a dependency that a package rule
-  disables gets no alert PR either.
-- **Skip Renovate's schedule and cooldown, but not npm's**: lock regeneration
-  for a fix younger than `min-release-age` (`.npmrc`) fails with `ETARGET` until
-  the release ages.
-
-For a fix that can't wait, exempt its package from npm's cooldown on the command
-that bumps the dependency. For example:
-
-- For a theme dependency, such as Bootstrap:
-
-  ```sh
-  npm_config_min_release_age_exclude=bootstrap npm run update:theme-dep -- bootstrap X.Y.Z
-  ```
-
-- For a dependency in the root `package.json`, such as
-  `@docsy/hugo-gh-installer`, set its version there, then update the lockfile:
-
-  ```sh
-  npm_config_min_release_age_exclude=@docsy/hugo-gh-installer npm install --package-lock-only --ignore-scripts
-  ```
-
-The package's own dependencies stay under the cooldown. If one of them is too
-young as well, set `npm_config_min_release_age` instead, to the age in whole
-days of the youngest release that you need. A lower value over-relaxes: the
-override applies to everything that command resolves.
-
-### GitHub Actions updates
-
-Every `uses:` line pins a SHA with a version comment
-(`actions/checkout@SHA # vX.Y.Z`). How the config moves those pins:
-
-- **One PR per bump**, on a branch named for the proposed SHA, so a tag
-  re-pointed after the PR opens arrives as a new PR, not as a silent update of
-  the one already reviewed. Exception: the artifact actions' majors, which a
-  Renovate preset groups on one branch; there, run the checks below on the SHA
-  you merge, not the one you first reviewed.
-- **Versions from GitHub Releases**, whose publication date GitHub sets. The
-  default tag lookup also admits tags with no Release, dated by whoever pushed
-  them.
-- **Actions and reusable workflows only** (`matchDepTypes`). Runner labels such
-  as `ubuntu-24.04` are `github-actions` dependencies too, but not repositories,
-  so a Releases lookup would fail on them.
-
-What that asks of the repo:
-
-- **An action added here must publish Releases.** One that only tags silently
-  gets no version updates.
-- **Every pin comment names a full version** (`# vX.Y.Z`, not `# vX`), so that
-  updates within the major arrive as version bumps naming their Release, not as
-  opaque digest bumps, and a digest-only PR keeps one meaning: the pinned tag
-  moved without a new Release. The supply-chain audit guards the shape.
-
-Before merging an action bump, check the following:
-
-- The Release is at least seven days old.
-- The tag still points at the proposed SHA.
-- The commit is reachable from the action's default branch or one of its release
-  branches.
-
-A digest-only bump arrives without an age wait (its Release already aged) but
-with the pending `renovate/stability-days` status that never passes. The last
-two checks tell you what moved; a tag moved without a new Release is not
-something to merge.
-
-## Test suites
-
-From the repo root:
-
-| Script                   | Role                                                                                                                                 |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `test:build-equivalence` | Builds docsy.dev with two versions of the theme and compares what they publish; see [test:build-equivalence](#testbuild-equivalence) |
-| `test:repo`              | Fast, offline repo checks. For details, see [`package.json`][package.json]                                                           |
-| `test:smoke`             | Builds minimal test sites from the theme package and from GitHub; see [test:smoke](#testsmoke)                                       |
-| `test:website`           | Full docsy.dev checks: format, links, hugo-build, alt-site, md-output, and favicon tests                                             |
-
-Notes:
-
-- All but `test:build-equivalence` and `test:smoke` run in CI.
-- To run one `test:repo` suite alone, pass its file(s) to `node --test`, e.g.
-  `node --test tests/supply-chain-audit.test.mjs`.
-
-### test:build-equivalence
-
-Run `test:build-equivalence` locally on a PR that changes the theme and is meant
-to leave what an ordinary site publishes as it is. _`REF`_ is the PR's base,
-`upstream/main` for example:
-
-```sh
-npm run test:build-equivalence -- --base REF
-```
-
-- Builds docsy.dev in the production environment, in both [chrome modes][],
-  under two themes: the one at the merge base of _`REF`_ and `HEAD`, and the
-  checkout's, uncommitted changes included. The checkout's theme is built with
-  the dependencies it has installed: when its lock has changed, run
-  `npm run install:theme-deps` first.
-- Builds without minification, so that a change in whitespace alone shows.
-- Fails when any published file differs, and names the files. It ignores the two
-  differences that two builds of one theme show: the order of a sitemap's
-  `hreflang` links, and the build time on the project page.
-- Fails when a build exits non-zero, logs a `WARN` or an `ERROR`, or publishes
-  no home page.
-- Blind to site content: both builds take the checkout's site.
-- Leaves the builds and their logs under `tmp/build-equivalence/`.
-
-### test:smoke
-
-Run `test:smoke` locally for `main` or PR-branch validation. Its GitHub-sourced
-builds auto-target the current branch's GitHub upstream.
-
-- Slow, network-bound
-- Builds a minimal test site from:
-  - Theme package: packed tarball, npm registry
-  - GitHub: NPM, Hugo module, clone
-- Builds with the pinned Hugo; the Hugo-module site also with the declared
-  minimum Hugo version
-
-Security:
-
-- The npm-registry install test vets an exact version: the checkout's, when its
-  release tag is in the checkout's history, otherwise `latest`'s resolution;
-  asserting the installed version against the npm registry's own resolution.
-- `DOCSY_THEME_PKG` overrides the target: exact version or dist-tag; a
-  non-`-dev` prerelease checkout (an RC, for example) requires it.
-- The suite never relaxes local npm hardening on its own. When local hardening
-  blocks a run:
-  - A local install guard's block names its own override; follow it to allow the
-    run.
-  - For a release-age gate on a fresh Docsy theme package: set
-    `DOCSY_THEME_MIN_RELEASE_AGE=N`, N = the release age in whole days (0 on
-    release day; higher still blocks, lower over-relaxes), to relax the cooldown
-    for the theme-package install commands only: the theme and the dependencies
-    those installs resolve; nothing else in the run.
-  - Any other pinned scratch dependency younger than a local age gate fails its
-    leg until the pin ages (npm's error names the date cutoff).
-  - The make-site scratch sites carry their own baked consumer-simulation
-    `.npmrc` (7-day gate), which can differ from your machine's settings.
-
-### Structural guards: one concern per file
-
-`test:repo` includes structural guard files, each owning a single concern. Add a
-new invariant to the file that owns its concern, or start a new file; never give
-an invariant a second home. Each file's header comment carries its scope and
-rationale; this table only routes:
-
-| Guard                               | Owns                                                                                                                              |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/supply-chain-audit.test.mjs` | Install and provenance invariants: locks, `allowScripts`, `.npmrc`, install scripts, engines, CI installs, action pins            |
-| `tests/npm-scripts.test.mjs`        | npm script-name posture: lifecycle and hook-shaped script names stay out of every manifest, beyond the pinned reviewed exceptions |
-| `tests/npm-audit.test.mjs`          | Online advisory gate over the committed locks                                                                                     |
-| `tests/runner-lint.test.mjs`        | Package-runner discipline: bare `npx`/`npm exec` and alternate-runner denial (a lint, not a boundary)                             |
-| `tests/workflow-lint.test.mjs`      | Check-execution integrity of the workflows: they run the checks they claim to                                                     |
-| `tests/test-wiring.test.mjs`        | Suite wiring: every suite glob resolves to test files, so a rename can't empty a suite silently                                   |
-| `scripts/suite-anchor.test.mjs`     | Cross-root anchor: the tests-root guards stay wired into `test:repo`                                                              |
-
-### Golden tests
-
-The md-output and favicon tests compare built output against committed golden
-files. When a golden test reports intended drift, run `npm run update:goldens`
-to rebuild the site and refresh both suites' goldens, then review the diff and
-commit it.
-
-### Docs-homed build
-
-- `test:website` also builds docsy.dev as a [docs-homed site][], from a
-  generated copy of its content and `hugo.yaml`.
-- To view it: `npm run docs-homed -- serve`.
-- Commit `docsy.dev/config/docs-homed/hugo.yaml.diff`, which shows how that
-  config differs from `_default`'s, when a build changes it. CI fails when it's
-  stale.
-
-### Sass deprecation warnings
-
-Hugo builds silence all dependency deprecation warnings
-(`theme/layouts/_partials/head-css.html`), and under Hugo's importer everything
-but the entry stub is a dependency: Docsy's tree, vendored Bootstrap and Font
-Awesome, and a site's own project Sass are all silenced. A quiet build log
-therefore does not mean the sources are deprecation-clean. Two probes guard
-Docsy's theme sources:
-
-- `docsy.dev/tests/hugo-build/site-build.test.mjs`: the real site build stays
-  free of deprecation notices (Hugo API deprecations, and any deprecation
-  warning that escapes the silencing).
-- `tests/sass-deprecations.test.mjs`: Docsy's own Sass stays clean, via a direct
-  dart-sass compile that build-level silencing can't blind. Import-class
-  warnings are tolerated until the `@use` refactor ([#2732][]).
-
-### Workflow security analysis
-
-[`zizmor.yaml`][] runs [zizmor][] over the repo's workflows in its pedantic
-persona (security audits plus workflow hygiene) on every PR, on pushes to
-`main`, and weekly, so the online audits catch advisories published against
-already-pinned actions. Results upload to the repository's Security tab as
-code-scanning alerts.
-
-- The job passes whatever it finds; findings are alerts to triage. Blocking
-  comes from the `main` ruleset's code-scanning rule: any zizmor alert on the
-  PR's changed lines, whatever its severity.
-- The workflow calls the [OpenTelemetry shared workflow][otel-zizmor] at a
-  pinned commit; that workflow pins the zizmor action, which pins the zizmor
-  image by digest, so the scanner moves only when the pin here does. Review the
-  chain at each bump.
-- CI-only by design: the repo carries no tooling dependency for it. For a local
-  run, with `GH_TOKEN` set for the online audits, where _`VERSION`_ is the
-  zizmor version the workflow's latest run logs (its `zizmor vX.Y.Z` banner):
-
-  ```sh
-  uvx zizmor@VERSION --persona=pedantic .
-  ```
-
-- `security-events: write` sits alone in this workflow, away from the jobs that
-  install or publish.
-
-## Link checking and the link cache
-
-`test:website` checks docsy.dev's links with Lychee, caching external-link
-results in the committed `docsy.dev/link-cache.jsonc` so checks stay fast and
-offline-friendly. Each entry records the `result`, its `when` timestamp, `via`
-(the resolver that set it), and, optionally, `expires` ([field
-reference][link-cache fields]). Lychee's own `.lycheecache` is derived from that
-file per run and gitignored. Config lives in `docsy.dev/lychee.toml`. CI
-installs a pinned lychee binary (see `.github/workflows/test.yaml` and
-`link-cache-refresh.yaml`); a plain site build doesn't need it. A weekly
-workflow re-verifies the oldest entries; for the rotation model, see the
-`link-cache-refresh` workflow's header comment.
-
-- **Refresh** after adding or changing external links: `npm run fix:link-cache`
-  re-runs the check, adding any missing entries and renormalizing; then commit
-  the updated `link-cache.jsonc`.
-- **Inspect or prune** with `npm run link-cache` (`-- -s` for a summary,
-  `-- -p 10%` to drop the oldest tenth of entries without `expires`,
-  `-- -m REGEX` to scope by URL).
-- **Seed** a URL that only goes live later by adding an entry with placeholder
-  `"result": 206` and `"via": "manual"`. For its `"expires"`, use `"+0d"` when
-  the URL goes live within a week, such as a page the PR itself adds; otherwise
-  use an exclusive UTC date past the URL's go-live (for a release-gated URL, the
-  expected release date plus a buffer), with a one-line `//` comment naming the
-  event that makes it live, such as `// Live at the v0.19.0 release.` Then run
-  `npm run fix:link-cache`, which dates the seed (resolving `+0d`), and commit.
-  Lapsed seeds are dropped by the next prune (`-- -p 0` drops only those) and
-  re-verified live by the following check ([link-cache's one rule][]); drop an
-  entry early only to force a re-check.
-
-Both scripts work from the repo root or `docsy.dev/`.
+[toolchain-versions test][] keeps the two namespaces apart and holds a draft's
+frozen values, and those of the release being stamped, to the live pins. The
+post delegates install and override mechanics to the docs instead of restating
+commands.
 
 ## Release-prep audit
 
@@ -550,9 +80,8 @@ For each PR/commit in `git log v<prev>..main`:
    CSS classes, i18n keys, default-behavior shifts, and changes to the version
    menu, navigation, or other rendered output.
 
-Also check pinned script dependencies for drift: bump the
-[default script-dependency versions](#script-versions) to the latest stable as
-part of the prep PR.
+Also check pinned script dependencies for drift: bump the [default
+script-dependency versions][] to the latest stable as part of the prep PR.
 
 Capture the audit as a working document and summarize its findings (the
 classifications and where each item is covered) in the release-prep PR
@@ -679,17 +208,16 @@ If not adjust accordingly.
     - Set the PR's milestone to the release's, creating it first under the
       repo's [milestones][] if it doesn't exist, and assign it everything else
       shipping in the release: the other PRs merged since the previous release,
-      the issues they resolve, and the
-      [fast-forward restore](#restore-the-fast-forward-path) when one is needed.
+      the issues they resolve, and the [fast-forward restore][] when one is
+      needed.
     - Submit the PR.
 
 8.  **Test the PR branch**:
     - **Run-edit-cycle**, after each run sub-step below:
       - Push any adjustments to the PR.
       - Restart this step 8 from the top, if justified.
-    - Run the [smoke tests](#test-suites), which auto-target the PR branch
-      pushed in the previous step and include a build at the
-      [minimum Hugo version](#minimum-hugo-version):
+    - Run the [smoke tests][], which auto-target the PR branch pushed in the
+      previous step and include a build at the [minimum Hugo version][]:
 
       ```sh
       npm run test:smoke
@@ -875,10 +403,10 @@ If not adjust accordingly.
        npm dist-tag add @docsy/theme@${REL#v} next
        ```
 
-    4. **Vet the published artifact**: run the [smoke tests](#test-suites) from
-       `$BASE`; the npm-registry install test vets exactly the just-published
-       version. (On a machine with local npm hardening, the first run fails by
-       design; rerun as the failure directs.)
+    4. **Vet the published artifact**: run the [smoke tests][] from `$BASE`; the
+       npm-registry install test vets exactly the just-published version. (On a
+       machine with local npm hardening, the first run fails by design; rerun as
+       the failure directs.)
 
        ```sh
        npm run test:smoke
@@ -1059,9 +587,8 @@ before any further changes are merged into the `main` branch:
    - Remove any temporary ignore rules from `docsy.dev/lychee.toml` and confirm
      that the link check passes.
    - Re-verify the link-cache seeds that the release gated (their comments name
-     the release; see
-     [Link checking and the link cache](#link-checking-and-the-link-cache)), now
-     that their URLs are live: set their `"expires"` to `"+0d"`, drop them with
+     the release; see [Link checking and the link cache][]), now that their URLs
+     are live: set their `"expires"` to `"+0d"`, drop them with
      `npm run link-cache -- -p 0`, then run `npm run fix:link-cache`, which
      checks them live and records them as ordinary entries. A seed that still
      fails points at a release step not yet done, such as the deploy.
@@ -1230,49 +757,32 @@ To test a Docsy branch or release from a consumer site, for each site:
   help for usage.
 
 <!-- prettier-ignore-start -->
-[#2732]: <{{% param github_repo %}}/issues/2732>
 [branch model]: /project/build/git-repo/#branch-model
 [breaking change]: /project/about/changelog/#breaking-change
 [changelog]: /project/about/changelog/
-[chrome modes]: /docs/deployment/chrome/
 [contributing]: /docs/contributing/
+[default script-dependency versions]: /project/build/dependencies/#script-versions
 [deploy/prod]: <{{% param github_repo %}}/tree/deploy/prod>
 [docs-homed]: <{{% param github_repo %}}/tree/docs-homed>
-[docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [docsy-example]: <{{% param github_repo %}}-example>
 [docsy-starter]: https://github.com/chalin/docsy-starter
 [docsy.dev]: <{{% _param baseURL %}}>
 [docsy.dev/config]: <{{% param github_repo %}}/blob/main/docsy.dev/config/>
-[docsy.dev/config/_default/hugo.yaml]: <{{% param github_repo %}}/blob/main/docsy.dev/config/_default/hugo.yaml>
-[`docsy/maintainers`]: https://github.com/orgs/docsy/teams/maintainers?link-check=no
 [Draft a new release]: <{{% param github_repo %}}/releases/new>
-[EasyCLA ruleset]: <{{% param github_repo %}}/rules/23611048>
 [Examples page]: /examples/
+[fast-forward restore]: /project/build/git-repo/#restore-the-fast-forward-path
 [github.com/docsy/docsy/theme]: <{{% param github_repo %}}/blob/main/theme/>
 [go.mod]: <{{% param github_repo %}}/blob/main/theme/go.mod>
-[hugo-releases]: https://github.com/gohugoio/hugo/releases
-[link-cache fields]: https://github.com/chalin/link-cache/blob/main/docs/cache-format.md#fields
-[link-cache's one rule]: https://github.com/chalin/link-cache/blob/main/docs/operating-model.md#one-rule
-[main ruleset]: <{{% param github_repo %}}/rules/23697379>
+[Link checking and the link cache]: /project/quality/link-checking/
 [milestones]: <{{% param github_repo %}}/milestones>
-[officially supports]: /project/about/changelog/#official-support
-[Pinned Hugo]: /project/build/hugo/
+[minimum Hugo version]: /project/build/hugo/#minimum-hugo-version
 [opentelemetry.io]: https://github.com/open-telemetry/opentelemetry.io
-[osv]: https://osv.dev/list?ecosystem=npm
-[otel-zizmor]: https://github.com/open-telemetry/shared-workflows/blob/main/zizmor/README.md
 [package.json]: <{{% param github_repo %}}/blob/main/package.json>
-[patch on `release`]: /project/build/git-repo/#patch-on-release
 [public]: /project/about/changelog/#public
 [publish workflow]: <{{% param github_repo %}}/actions/workflows/publish.yaml>
 [Release notes]: <{{% param github_repo %}}/releases>
-[`renovate.jsonc`]: <{{% param github_repo %}}/blob/main/renovate.jsonc>
-[reviewed security floors]: <{{% param github_repo %}}/blob/main/tests/supply-chain-audit.test.mjs>
+[smoke tests]: /project/quality/test-suites/
 [tags]: <{{% param github_repo %}}/tags>
-[theme/hugo.yaml]: <{{% param github_repo %}}/blob/main/theme/hugo.yaml>
-[theme/package.json]: <{{% param github_repo %}}/blob/main/theme/package.json>
-[theme/theme.toml]: <{{% param github_repo %}}/blob/main/theme/theme.toml>
-[themes showcase]: https://github.com/gohugoio/hugoThemesSiteBuilder#theme-configuration
+[toolchain-versions test]: /project/quality/test-suites/
 [trusted publishing]: https://docs.npmjs.com/trusted-publishers/
-[zizmor]: https://docs.zizmor.sh/
-[`zizmor.yaml`]: <{{% param github_repo %}}/blob/main/.github/workflows/zizmor.yaml>
 <!-- prettier-ignore-end -->

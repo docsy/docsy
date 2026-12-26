@@ -220,6 +220,8 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 - Added a build of docsy.dev as a docs-homed site, and its tests ([#2975][]).
 - Removed the committed macOS visual goldens: a local run on macOS skips the
   golden comparisons unless a local baseline exists ([#2981][]).
+- Moved procedures from the maintainer notes to [project docs][project-docs]
+  pages by topic, such as dependency updates and test suites ([#3011][]).
 
 <!-- prettier-ignore-start -->
 [#1197]: https://github.com/docsy/docsy/issues/1197
@@ -241,6 +243,7 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [#2989]: https://github.com/docsy/docsy/pull/2989
 [#2999]: https://github.com/docsy/docsy/pull/2999
 [#3007]: https://github.com/docsy/docsy/pull/3007
+[#3011]: https://github.com/docsy/docsy/pull/3011
 [0.19 release report]: /blog/2026/0.19.0/
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [0.19.0-blog-breadcrumbs]: /blog/2026/0.19.0/#breadcrumbs
@@ -255,7 +258,8 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [git history since 0.18.1]: https://github.com/docsy/docsy/compare/v0.18.1...main
 [hugo-0.173.1]: https://github.com/gohugoio/hugo/releases/tag/v0.173.1
 [hugo-gh-installer]: https://github.com/docsy/hugo-gh-installer
-[project-pinned-hugo]: /project/build/hugo/
+[project-docs]: /project/
+[project-pinned-hugo]: /project/build/hugo/#pinned-hugo
 <!-- prettier-ignore-end -->
 
 ## v0.18.1 {#v0.18.1}
@@ -555,9 +559,9 @@ full list of changes, see the [0.17.0][] release page or the [git history since
 [0.17.0]: https://github.com/docsy/docsy/releases/tag/v0.17.0
 [footer copyright docs]: /docs/content/lookandfeel/#footer-copyright
 [git history since 0.16.0]: https://github.com/docsy/docsy/compare/v0.16.0...v0.17.0
-[hugo-version-notes]: /project/about/maintainer-notes/#official-hugo-version
+[hugo-version-notes]: /project/build/hugo/#official-hugo-version
 [Install Dart Sass]: /docs/get-started/docsy-as-module/installation-prerequisites/#install-dart-sass
-[script-versions-notes]: /project/about/maintainer-notes/#script-versions
+[script-versions-notes]: /project/build/dependencies/#script-versions
 [selector migration table]: /blog/2026/0.17.0/#selector-migration-table
 [semantic classes]: /docs/content/lookandfeel/#semantic-classes
 <!-- prettier-ignore-end -->

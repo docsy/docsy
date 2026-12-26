@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:best-practices"],
   // For details about this repo's settings, see
-  // https://www.docsy.dev/project/about/maintainer-notes/#dependency-updates
+  // docsy.dev/content/en/project/build/dependencies.md#dependency-updates
   "ignorePresets": ["security:minimumReleaseAgeNpm"],
   "lockFileMaintenance": { "enabled": false },
   "schedule": ["* * * * 4"],

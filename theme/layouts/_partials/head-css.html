@@ -1,8 +1,8 @@
 {{ $scssMain := "scss/main.scss" -}}
 {{/* Dart Sass sees only the stdin-fed entry file as first-party, so
 silenceDependencyDeprecations quiets everything else Hugo's importer loads,
-Docsy's own tree included (regression guards: see maintainer notes, "Sass
-deprecation warnings"). */ -}}
+Docsy's own tree included (regression guards:
+https://www.docsy.dev/project/quality/test-suites/#sass-deprecation-warnings). */ -}}
 {{ $css := resources.Get $scssMain
       | toCSS (dict
           "transpiler" "dartsass"
