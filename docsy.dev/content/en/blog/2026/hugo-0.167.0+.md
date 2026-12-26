@@ -248,8 +248,9 @@ logs each one as an `ERROR`, which fails the build, or as a `WARN` or an `INFO`.
 
 The following table is a convenient summary, with a note where Hugo's message
 leaves something out. Hugo's messages are authoritative. A name marked ⚠️ fails
-the build, and a name marked ℹ️ still works but is deprecated, each from the
-Hugo release given.
+the build, and a name marked ℹ️ still works, with a notice or a warning, each
+from the Hugo release given. A warning fails a build that runs with
+`--panicOnWarning`.
 
 | If your site uses                                                                                  | Effect | From Hugo               | Replace with                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------- | :----: | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
