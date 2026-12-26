@@ -66,8 +66,14 @@ control, or that renders untrusted Markdown.
 
 Hugo [0.173.0][hugo-0.173.0] fixes four security advisories, two of them rated
 High; its release notes describe each. Go straight to [0.173.1][hugo-0.173.1],
-which completes two of the fixes and stops a theme or module from setting
-`security`. Docsy itself needs no change for any of them.
+which completes two of the fixes. Docsy itself needs no change for any of them.
+
+Hugo 0.173.1 also restricts what a theme can configure, a change with no
+advisory: a theme or module could add a language to a site that configures none,
+and with it a `security` policy of its own. Hugo now ignores `security` and
+`newContentEditor` in the configuration of themes and modules, and accepts the
+two keys only at the root of yours. Docsy's theme configuration sets neither key
+and no language.
 
 #### Actions {#security-fixes-actions}
 
