@@ -221,7 +221,7 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 - Removed the committed macOS visual goldens: a local run on macOS skips the
   golden comparisons unless a local baseline exists ([#2981][]).
 - Moved procedures from the maintainer notes to [project docs][project-docs]
-  pages by topic, such as dependency updates and test suites.
+  pages by topic, such as dependency updates and test suites ([#3011][]).
 
 <!-- prettier-ignore-start -->
 [#1197]: https://github.com/docsy/docsy/issues/1197
@@ -243,6 +243,7 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [#2989]: https://github.com/docsy/docsy/pull/2989
 [#2999]: https://github.com/docsy/docsy/pull/2999
 [#3007]: https://github.com/docsy/docsy/pull/3007
+[#3011]: https://github.com/docsy/docsy/pull/3011
 [0.19 release report]: /blog/2026/0.19.0/
 [0.19.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.19.0
 [0.19.0-blog-breadcrumbs]: /blog/2026/0.19.0/#breadcrumbs
