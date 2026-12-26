@@ -3,7 +3,7 @@ title: Maintainer notes
 description: Release, merge, dependency-update, and Hugo-support procedures
 aliases: [contributing, ../contributing]
 # prettier-ignore
-cSpell:ignore: creatordate lycheecache prebuild
+cSpell:ignore: creatordate prebuild
 ---
 
 For our main contributing page covering license agreements, code of conduct and
@@ -59,38 +59,6 @@ keep their `*Version` names except where a site param shares the name. The
 frozen values, and those of the release being stamped, to the live pins. The
 post delegates install and override mechanics to the docs instead of restating
 commands.
-
-## Link checking and the link cache
-
-`test:website` checks docsy.dev's links with Lychee, caching external-link
-results in the committed `docsy.dev/link-cache.jsonc` so checks stay fast and
-offline-friendly. Each entry records the `result`, its `when` timestamp, `via`
-(the resolver that set it), and, optionally, `expires` ([field
-reference][link-cache fields]). Lychee's own `.lycheecache` is derived from that
-file per run and gitignored. Config lives in `docsy.dev/lychee.toml`. CI
-installs a pinned lychee binary (see `.github/workflows/test.yaml` and
-`link-cache-refresh.yaml`); a plain site build doesn't need it. A weekly
-workflow re-verifies the oldest entries; for the rotation model, see the
-`link-cache-refresh` workflow's header comment.
-
-- **Refresh** after adding or changing external links: `npm run fix:link-cache`
-  re-runs the check, adding any missing entries and renormalizing; then commit
-  the updated `link-cache.jsonc`.
-- **Inspect or prune** with `npm run link-cache` (`-- -s` for a summary,
-  `-- -p 10%` to drop the oldest tenth of entries without `expires`,
-  `-- -m REGEX` to scope by URL).
-- **Seed** a URL that only goes live later by adding an entry with placeholder
-  `"result": 206` and `"via": "manual"`. For its `"expires"`, use `"+0d"` when
-  the URL goes live within a week, such as a page the PR itself adds; otherwise
-  use an exclusive UTC date past the URL's go-live (for a release-gated URL, the
-  expected release date plus a buffer), with a one-line `//` comment naming the
-  event that makes it live, such as `// Live at the v0.19.0 release.` Then run
-  `npm run fix:link-cache`, which dates the seed (resolving `+0d`), and commit.
-  Lapsed seeds are dropped by the next prune (`-- -p 0` drops only those) and
-  re-verified live by the following check ([link-cache's one rule][]); drop an
-  entry early only to force a re-check.
-
-Both scripts work from the repo root or `docsy.dev/`.
 
 ## Release-prep audit
 
@@ -619,9 +587,8 @@ before any further changes are merged into the `main` branch:
    - Remove any temporary ignore rules from `docsy.dev/lychee.toml` and confirm
      that the link check passes.
    - Re-verify the link-cache seeds that the release gated (their comments name
-     the release; see
-     [Link checking and the link cache](#link-checking-and-the-link-cache)), now
-     that their URLs are live: set their `"expires"` to `"+0d"`, drop them with
+     the release; see [Link checking and the link cache][]), now that their URLs
+     are live: set their `"expires"` to `"+0d"`, drop them with
      `npm run link-cache -- -p 0`, then run `npm run fix:link-cache`, which
      checks them live and records them as ordinary entries. A seed that still
      fails points at a release step not yet done, such as the deploy.
@@ -806,8 +773,7 @@ To test a Docsy branch or release from a consumer site, for each site:
 [fast-forward restore]: /project/build/git-repo/#restore-the-fast-forward-path
 [github.com/docsy/docsy/theme]: <{{% param github_repo %}}/blob/main/theme/>
 [go.mod]: <{{% param github_repo %}}/blob/main/theme/go.mod>
-[link-cache fields]: https://github.com/chalin/link-cache/blob/main/docs/cache-format.md#fields
-[link-cache's one rule]: https://github.com/chalin/link-cache/blob/main/docs/operating-model.md#one-rule
+[Link checking and the link cache]: /project/quality/link-checking/
 [milestones]: <{{% param github_repo %}}/milestones>
 [minimum Hugo version]: /project/build/hugo/#minimum-hugo-version
 [opentelemetry.io]: https://github.com/open-telemetry/opentelemetry.io
