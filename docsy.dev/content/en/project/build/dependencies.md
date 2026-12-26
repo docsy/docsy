@@ -169,5 +169,5 @@ version by hand.
 [release-prep audit]: /project/release/prep-audit/
 [`renovate.jsonc`]: <{{% param github_repo %}}/blob/main/renovate.jsonc>
 [reviewed security floors]: <{{% param github_repo %}}/blob/main/tests/supply-chain-audit.test.mjs>
-[script-version-pins test]: /project/quality/test-suites/
+[script-version-pins test]: <{{% param github_repo %}}/blob/main/tests/script-version-pins.test.mjs>
 <!-- prettier-ignore-end -->

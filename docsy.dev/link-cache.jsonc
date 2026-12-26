@@ -959,9 +959,24 @@
     "when": "2026-12-14T04:31:42Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/blob/main/tests/script-version-pins.test.mjs": {
+    "result": 200,
+    "when": "2026-12-26T16:15:20Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/blob/main/tests/supply-chain-audit.test.mjs": {
     "result": 200,
     "when": "2026-12-14T04:31:41Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/blob/main/tests/toolchain-versions.test.mjs": {
+    "result": 200,
+    "when": "2026-12-26T16:15:20Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/blob/main/tests/visual/README.md": {
+    "result": 200,
+    "when": "2026-12-26T16:15:20Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/blob/main/tests/visual/click-to-copy-runtime.test.mjs": {

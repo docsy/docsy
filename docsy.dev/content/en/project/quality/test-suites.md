@@ -7,16 +7,20 @@ description:
 
 From the repo root:
 
-| Script                   | Role                                                                                                                                 |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `test:build-equivalence` | Builds docsy.dev with two versions of the theme and compares what they publish; see [test:build-equivalence](#testbuild-equivalence) |
-| `test:repo`              | Fast, offline repo checks. For details, see [`package.json`][package.json]                                                           |
-| `test:smoke`             | Builds minimal test sites from the theme package and from GitHub; see [test:smoke](#testsmoke)                                       |
-| `test:website`           | Full docsy.dev checks: format, links, hugo-build, alt-site, md-output, and favicon tests                                             |
+| Script                   | Role                                                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `test:build-equivalence` | Builds docsy.dev with two versions of the theme and compares what they publish; see [test:build-equivalence](#testbuild-equivalence)           |
+| `test:lychee`            | Sanity tests of the Lychee link checker and of the site's use of it                                                                            |
+| `test:repo`              | Fast, offline repo checks. For details, see [`package.json`][package.json]                                                                     |
+| `test:site-equivalence`  | Builds docsy.dev in both [chrome modes][], restores the shared build's chrome as a browser would, and compares its pages with the full build's |
+| `test:smoke`             | Builds minimal test sites from the theme package and from GitHub; see [test:smoke](#testsmoke)                                                 |
+| `test:visual`            | Compares screenshots of the fixture site with committed goldens; see [`tests/visual/README.md`][visual-readme]                                 |
+| `test:website`           | Full docsy.dev checks: format, links, hugo-build, alt-site, md-output, and favicon tests                                                       |
 
 Notes:
 
-- All but `test:build-equivalence` and `test:smoke` run in CI.
+- All but `test:build-equivalence`, `test:site-equivalence`, and `test:smoke`
+  run in CI.
 - To run one `test:repo` suite alone, pass its file(s) to `node --test`, e.g.
   `node --test tests/supply-chain-audit.test.mjs`.
 
@@ -96,10 +100,10 @@ rationale; this table only routes:
 
 ## Golden tests
 
-The md-output and favicon tests compare built output against committed golden
-files. When a golden test reports intended drift, run `npm run update:goldens`
-to rebuild the site and refresh both suites' goldens, then review the diff and
-commit it.
+The site's md-output and favicon tests, and the fixture site's markup and
+scripts tests, compare built output against committed golden files. When a
+golden test reports intended drift, run `npm run update:goldens` to rebuild and
+refresh the four suites' goldens, then review the diff and commit it.
 
 ## Docs-homed build
 
@@ -131,4 +135,5 @@ Docsy's theme sources:
 [chrome modes]: /docs/deployment/chrome/
 [docs-homed site]: /docs/content/adding-content/#docs-homed-site
 [package.json]: <{{% param github_repo %}}/blob/main/package.json>
+[visual-readme]: <{{% param github_repo %}}/blob/main/tests/visual/README.md>
 <!-- prettier-ignore-end -->

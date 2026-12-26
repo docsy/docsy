@@ -67,8 +67,8 @@ through the `install:hugo` script, anew at each install, since `npm ci` empties
 builds with the minimum Hugo version, which the same command puts in a folder of
 its own.
 
-Nothing checks the binary's version when it runs: after a change of the pin, run
-`npm run install:hugo`.
+Nothing checks the binary's version when it runs: after a pull that moves the
+pin, run `npm run install:hugo`.
 
 To build with another Hugo:
 
@@ -97,5 +97,5 @@ the pinned Hugo back.
 [theme/package.json]: <{{% param github_repo %}}/blob/main/theme/package.json>
 [theme/theme.toml]: <{{% param github_repo %}}/blob/main/theme/theme.toml>
 [themes showcase]: https://github.com/gohugoio/hugoThemesSiteBuilder#theme-configuration
-[toolchain-versions test]: /project/quality/test-suites/
+[toolchain-versions test]: <{{% param github_repo %}}/blob/main/tests/toolchain-versions.test.mjs>
 <!-- prettier-ignore-end -->
