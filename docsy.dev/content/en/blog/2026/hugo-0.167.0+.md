@@ -66,8 +66,14 @@ control, or that renders untrusted Markdown.
 
 Hugo [0.173.0][hugo-0.173.0] fixes four security advisories, two of them rated
 High; its release notes describe each. Go straight to [0.173.1][hugo-0.173.1],
-which completes two of the fixes and stops a theme or module from setting
-`security`. Docsy itself needs no change for any of them.
+which completes two of the fixes. Docsy itself needs no change for any of them.
+
+Hugo 0.173.1 also restricts what a theme can configure, a change with no
+advisory: a theme or module could add a language to a site that configures none,
+and with it a `security` policy of its own. Hugo now ignores `security` and
+`newContentEditor` in the configuration of themes and modules, and accepts the
+two keys only at the root of yours. Docsy's theme configuration sets neither key
+and no language.
 
 #### Actions {#security-fixes-actions}
 
@@ -102,7 +108,22 @@ themes.
 Hugo [0.167.0][hugo-0.167.0] through [0.171.2][hugo-0.171.2] harden the build
 further: they confine what a build reads, [symbolic links][hugo-symlinks] and
 Sass and JavaScript imports included, and where raw HTML is off, they escape
-more of what it writes.
+more of what it writes. Four of the changes can ask something of a site:
+
+- **Linked packages**: Hugo 0.171.2 ignores a theme's or module's `node_modules`
+  mount whose package is a link that leaves the project, such as one installed
+  by `npm link` or from a package store above the site directory.
+- **Sass and JavaScript imports**: since 0.167.0, Hugo resolves an import itself
+  and refuses a path outside the ones that `security.node.permissions.allowRead`
+  allows. Docsy's own imports stay inside its mounts.
+- **Shortcode output**: where `markup.goldmark.renderer.unsafe` is `false`,
+  Hugo's default, Hugo [0.171.1][hugo-0.171.1] escapes the output of a shortcode
+  called with the `{{</* */>}}` notation inside an HTML tag or a link
+  destination, as in `[text]({{</* relref "x" */>}})`, and writes a dangerous
+  URL as `#ZgotmplZ`. docsy-example sets `unsafe` to `true`.
+- **Themes**: Hugo 0.171.1 skips a theme's symlinked configuration file or
+  `resources` entry, and [0.168.0][hugo-0.168.0] ignores a theme's
+  `module.replacements`. Docsy has none of these.
 
 #### Actions {#security-hardening-actions}
 
@@ -270,9 +291,17 @@ Hugo [0.171.0][hugo-0.171.0] turns on its embedded [link render
 hook][hugo-link-hooks] and [image render hook][hugo-image-hooks], each wherever
 your project has no hook of that kind. The hooks resolve a Markdown destination
 to a page or resource of your site, so on a site new to them, `href` and `src`
-values change. Among them, a same-page fragment such as `#options` gains its
-page's path: in a section's print view, it leads back to that page. For how
-links resolve, see [Links][ug-links] in the user guide.
+values change:
+
+- A link to a page takes that page's root-relative URL.
+- A relative link resolves from the page's file, not from its URL: on the page
+  `/docs/folder/page/`, `[up](../)` leads to `/docs/`, where the browser read it
+  as `/docs/folder/`.
+- A same-page fragment, such as `#options`, gains its page's path. In a
+  section's print view, it leads back to that page.
+- An image `src` that points to a page resource becomes root-relative.
+
+For how links resolve, see [Links][ug-links] in the user guide.
 
 #### Actions {#render-hooks-actions}
 
@@ -301,7 +330,9 @@ render hook of its own. Yours still takes precedence over Hugo's.
 ### {{% _param BREAKING %}} URL changes (0.167.0-0.172.4) {#urls}
 
 Hugo [0.167.0][hugo-0.167.0] applies a section's [`slug`][hugo-slug] to the URLs
-under it, and [0.171.0][hugo-0.171.0] drops a `#` from a page's path. Since
+under it, and [0.171.0][hugo-0.171.0] drops a `#` from a page's path. Two paths
+that differ only by the `#`, such as the tags `C` and `C#`, now collide: one
+page overwrites the other, and only `--printPathWarnings` reports it. Since
 [0.172.4][hugo-0.172.4], [`.Aliases`][hugo-aliases] includes the `baseURL` path.
 Under `--printPathWarnings`, Hugo 0.171.0 also reports an alias that equals
 another page's URL.
@@ -356,31 +387,51 @@ The navbar shows the markup as text, and the build logs
 
 ### {{% _param BREAKING %}} Template and function changes (0.167.0-0.173.0) {#templates}
 
-These changes reach a project's own templates, overrides of Docsy's included.
-Docsy's own templates need none of the actions.
+Docsy's own templates need none of the actions. These changes reach a project's
+own templates, overrides of Docsy's included:
+
+- **Template lookup**: since Hugo [0.171.0][hugo-0.171.0], a template with no
+  output format in its name, such as `list.xml`, serves every format with that
+  suffix, where it served the first one only. Formats that share a media type
+  too, as Docsy's HTML and print do, see no change. Hugo also looks up the
+  sitemap, the sitemap index, and `robots.txt` by output format, so a catch-all
+  `all.txt` or `all.xml` no longer renders them.
+- **`errorf` and `erroridf`**: since Hugo [0.173.0][hugo-0.173.0], the first
+  call ends its template and the templates calling it, where they ran on and the
+  build failed at its end. An `erroridf` whose ID is in `ignoreLogs` still
+  continues.
+- **Times**: since Hugo [0.170.0][hugo-0.170.0], times keep their named zone and
+  compare by instant.
+- **`emojify` and `plainify`**: since Hugo [0.169.0][hugo-0.169.0], both return
+  a plain string unless given `template.HTML`.
+- **Numeric comparisons**: since Hugo [0.167.0][hugo-0.167.0], `eq`, `in`,
+  `where`, `sort`, and the set functions compare numbers exactly, so `eq 1 1.0`
+  is `true` and a negative `int` sorts before a `uint`.
+- **`append`**: since 0.167.0, appending an empty slice returns the destination
+  unchanged, where it widened the destination's type.
+- **Table render hook**: since 0.167.0, a project's `render-table.html` also
+  renders the tables of output formats other than HTML, where Hugo's embedded
+  hook did.
 
 #### Actions {#templates-actions}
 
 {{% _param BREAKING %}} **Applies if** two of your output formats share a suffix
 but not a media type, as RSS and a custom Atom format do, or a catch-all
-`all.txt` or `all.xml` template stood in for `robots.txt` or the sitemap. A
-template with no format in its name now serves both formats, and the catch-all
-no longer renders those files.
+`all.txt` or `all.xml` template stood in for `robots.txt` or the sitemap.
 
 - Name the output format in the template's file name, as Docsy's `all.llms.txt`
   does.
 
 {{% _param BREAKING %}} **Applies if** a template of yours reports several
-problems in one build with `errorf` or `erroridf`. Since Hugo
-[0.173.0][hugo-0.173.0], each page reports its first problem only.
+problems in one build with `errorf` or `erroridf`. Each page reports its first
+problem only.
 
 - To report several problems in one build, call `warnf`, as Hugo suggests.
   Unlike `errorf`, it doesn't fail the build.
 
 {{% _param BREAKING %}} **Applies if** a template of yours compares times with
 `eq`, `ne`, `in`, `uniq`, or `intersect`, or prints the zone of a parsed time.
-Since Hugo [0.170.0][hugo-0.170.0], times compare by instant and keep their
-named zone, so results can change.
+Results can change.
 
 - Review those templates for changed results.
 
@@ -390,9 +441,7 @@ or `plainify` returning HTML. Their output is escaped.
 - Pipe output that you trust through `safeHTML`.
 
 {{% _param BREAKING %}} **Applies if** a template of yours compares numbers of
-different types. Since Hugo [0.167.0][hugo-0.167.0], numbers compare by value
-whatever their type, as in `eq 1 1.0`, which is `true`, so truth values and sort
-order can change.
+different types. Truth values and sort order can change.
 
 - Review those comparisons for changed results.
 
@@ -479,6 +528,7 @@ Confirm that you've addressed [every action][] that applies to your site. Then:
 [hugo-0.169.0]: https://github.com/gohugoio/hugo/releases/tag/v0.169.0
 [hugo-0.170.0]: https://github.com/gohugoio/hugo/releases/tag/v0.170.0
 [hugo-0.171.0]: https://github.com/gohugoio/hugo/releases/tag/v0.171.0
+[hugo-0.171.1]: https://github.com/gohugoio/hugo/releases/tag/v0.171.1
 [hugo-0.171.2]: https://github.com/gohugoio/hugo/releases/tag/v0.171.2
 [hugo-0.172.0]: https://github.com/gohugoio/hugo/releases/tag/v0.172.0
 [hugo-0.172.4]: https://github.com/gohugoio/hugo/releases/tag/v0.172.4
