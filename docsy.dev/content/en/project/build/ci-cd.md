@@ -109,7 +109,7 @@ code-scanning alerts.
 [otel-zizmor]: https://github.com/open-telemetry/shared-workflows/blob/main/zizmor/README.md
 [Prettier]: https://prettier.io
 [Scorecard examples]: /docs/content/agent-support/#scorecard-examples
-[test suites]: /project/about/maintainer-notes/#test-suites
+[test suites]: /project/quality/test-suites/
 [zizmor]: https://docs.zizmor.sh/
 [`zizmor.yaml`]: <{{% param github_repo %}}/blob/main/.github/workflows/zizmor.yaml>
 <!-- prettier-ignore-end -->
