@@ -220,9 +220,8 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 - Added a build of docsy.dev as a docs-homed site, and its tests ([#2975][]).
 - Removed the committed macOS visual goldens: a local run on macOS skips the
   golden comparisons unless a local baseline exists ([#2981][]).
-- Moved the maintainer notes' PR, merge, Hugo, dependency, test, and
-  link-checking procedures to the [project docs][project-docs] pages on each
-  topic.
+- Moved procedures from the maintainer notes to [project docs][project-docs]
+  pages by topic, such as dependency updates and test suites.
 
 <!-- prettier-ignore-start -->
 [#1197]: https://github.com/docsy/docsy/issues/1197
