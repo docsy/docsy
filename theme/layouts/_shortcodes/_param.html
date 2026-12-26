@@ -22,9 +22,9 @@ NOTE: This shortcode is experimental.
 {{ $position := .Position -}}
 {{ $paramName := .Get 0 | default (.Get "name") -}}
 {{ $paramValue := "" -}}
-{{/* Hugo 0.169.0 deprecates reading a reserved front matter field through
-`.Param`. Only `description` and `title` are handled; the other reserved fields
-still log the notice. */ -}}
+{{/* Hugo 0.169.0 deprecates reading some reserved front matter fields through
+`.Param`. Only `description` and `title` are handled; the others still log the
+notice. */ -}}
 {{ if eq (lower $paramName) "description" -}}
   {{ $paramValue = $.Page.Description -}}
 {{ else if eq (lower $paramName) "title" -}}

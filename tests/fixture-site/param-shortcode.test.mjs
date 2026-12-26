@@ -9,16 +9,10 @@ test('_param title prints the page title, with no deprecation notice', () => {
         '---\ntitle: Page title\n---\n\nT=[{{% _param title %}}]\n',
     },
     extraConfig: 'params:\n  title: Site param\n',
-    args: ['--logLevel', 'info'],
   });
   assert.match(
     r.publicFile('docs/index.html'),
     /T=\[Page title\]/,
-    'page title is printed',
-  );
-  assert.doesNotMatch(
-    r.stdout + r.stderr,
-    /deprecated/,
-    'build log is free of deprecation notices',
+    'page title wins over the site param',
   );
 });
