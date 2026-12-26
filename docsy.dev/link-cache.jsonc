@@ -1949,6 +1949,11 @@
     "when": "2026-12-03T02:41:22Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/issues/new?title=Dependencies": {
+    "result": 200,
+    "when": "2026-12-26T00:47:11Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/issues/new?title=Deployment%20and%20previews": {
     "result": 200,
     "when": "2026-12-03T02:41:23Z",
@@ -2049,6 +2054,11 @@
     "when": "2026-12-03T02:41:23Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/issues/new?title=Hugo%20versions": {
+    "result": 200,
+    "when": "2026-12-26T00:47:11Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/issues/new?title=Implementation": {
     "result": 200,
     "when": "2026-12-14T04:31:42Z",
@@ -2057,6 +2067,11 @@
   "https://github.com/docsy/docsy/issues/new?title=Layouts": {
     "result": 200,
     "when": "2026-12-07T04:26:59Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/issues/new?title=Link%20checking%20and%20the%20link%20cache": {
+    "result": 200,
+    "when": "2026-12-26T00:47:11Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/new?title=Logos%20and%20Images": {
@@ -2227,6 +2242,11 @@
   "https://github.com/docsy/docsy/issues/new?title=Taxonomy%20Support": {
     "result": 200,
     "when": "2026-12-03T02:39:21Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/issues/new?title=Test%20suites": {
+    "result": 200,
+    "when": "2026-12-26T00:47:11Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/new?title=Troubleshooting%20and%20known%20issues": {
@@ -4992,6 +5012,12 @@
     "when": "2026-12-14T04:31:36Z",
     "via": "lychee",
   },
+  "https://main--docsydocs.netlify.app/project/build/dependencies/": {
+    "result": 206,
+    "when": "2026-12-26T00:47:20Z",
+    "via": "manual",
+    "expires": "2026-12-26",
+  },
   "https://main--docsydocs.netlify.app/project/build/git-repo/": {
     "result": 200,
     "when": "2026-12-14T04:31:37Z",
@@ -5042,10 +5068,22 @@
     "when": "2026-12-07T04:27:03Z",
     "via": "lychee",
   },
+  "https://main--docsydocs.netlify.app/project/quality/link-checking/": {
+    "result": 206,
+    "when": "2026-12-26T00:47:20Z",
+    "via": "manual",
+    "expires": "2026-12-26",
+  },
   "https://main--docsydocs.netlify.app/project/quality/script-loading/": {
     "result": 200,
     "when": "2026-12-07T04:27:03Z",
     "via": "lychee",
+  },
+  "https://main--docsydocs.netlify.app/project/quality/test-suites/": {
+    "result": 206,
+    "when": "2026-12-26T00:47:20Z",
+    "via": "manual",
+    "expires": "2026-12-26",
   },
   "https://main--docsydocs.netlify.app/project/repo/": {
     "result": 200,
@@ -5823,6 +5861,13 @@
     "when": "2026-12-14T04:31:37Z",
     "via": "lychee",
   },
+  // Live at the v0.19.0 release.
+  "https://www.docsy.dev/project/build/dependencies/": {
+    "result": 206,
+    "when": "2026-12-26T00:47:20Z",
+    "via": "manual",
+    "expires": "2027-01-03",
+  },
   "https://www.docsy.dev/project/build/git-repo/": {
     "result": 200,
     "when": "2026-12-14T04:31:37Z",
@@ -5890,10 +5935,24 @@
     "when": "2026-12-07T04:27:03Z",
     "via": "lychee",
   },
+  // Live at the v0.19.0 release.
+  "https://www.docsy.dev/project/quality/link-checking/": {
+    "result": 206,
+    "when": "2026-12-26T00:47:20Z",
+    "via": "manual",
+    "expires": "2027-01-03",
+  },
   "https://www.docsy.dev/project/quality/script-loading/": {
     "result": 200,
     "when": "2026-12-07T04:27:03Z",
     "via": "lychee",
+  },
+  // Live at the v0.19.0 release.
+  "https://www.docsy.dev/project/quality/test-suites/": {
+    "result": 206,
+    "when": "2026-12-26T00:47:20Z",
+    "via": "manual",
+    "expires": "2027-01-03",
   },
   "https://www.docsy.dev/project/repo/": {
     "result": 200,
