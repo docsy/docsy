@@ -330,7 +330,9 @@ render hook of its own. Yours still takes precedence over Hugo's.
 ### {{% _param BREAKING %}} URL changes (0.167.0-0.172.4) {#urls}
 
 Hugo [0.167.0][hugo-0.167.0] applies a section's [`slug`][hugo-slug] to the URLs
-under it, and [0.171.0][hugo-0.171.0] drops a `#` from a page's path. Since
+under it, and [0.171.0][hugo-0.171.0] drops a `#` from a page's path. Two paths
+that differ only by the `#`, such as the tags `C` and `C#`, now collide: one
+page overwrites the other, and only `--printPathWarnings` reports it. Since
 [0.172.4][hugo-0.172.4], [`.Aliases`][hugo-aliases] includes the `baseURL` path.
 Under `--printPathWarnings`, Hugo 0.171.0 also reports an alias that equals
 another page's URL.
