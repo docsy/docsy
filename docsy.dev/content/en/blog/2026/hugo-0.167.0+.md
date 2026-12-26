@@ -356,31 +356,51 @@ The navbar shows the markup as text, and the build logs
 
 ### {{% _param BREAKING %}} Template and function changes (0.167.0-0.173.0) {#templates}
 
-These changes reach a project's own templates, overrides of Docsy's included.
-Docsy's own templates need none of the actions.
+Docsy's own templates need none of the actions. These changes reach a project's
+own templates, overrides of Docsy's included:
+
+- **Template lookup**: since Hugo [0.171.0][hugo-0.171.0], a template with no
+  output format in its name, such as `list.xml`, serves every format with that
+  suffix, where it served the first one only. Formats that share a media type
+  too, as Docsy's HTML and print do, see no change. Hugo also looks up the
+  sitemap, the sitemap index, and `robots.txt` by output format, so a catch-all
+  `all.txt` or `all.xml` no longer renders them.
+- **`errorf` and `erroridf`**: since Hugo [0.173.0][hugo-0.173.0], the first
+  call ends its template and the templates calling it, where they ran on and the
+  build failed at its end. An `erroridf` whose ID is in `ignoreLogs` still
+  continues.
+- **Times**: since Hugo [0.170.0][hugo-0.170.0], times keep their named zone and
+  compare by instant.
+- **`emojify` and `plainify`**: since Hugo [0.169.0][hugo-0.169.0], both return
+  a plain string unless given `template.HTML`.
+- **Numeric comparisons**: since Hugo [0.167.0][hugo-0.167.0], `eq`, `in`,
+  `where`, `sort`, and the set functions compare numbers exactly, so `eq 1 1.0`
+  is `true` and a negative `int` sorts before a `uint`.
+- **`append`**: since 0.167.0, appending an empty slice returns the destination
+  unchanged, where it widened the destination's type.
+- **Table render hook**: since 0.167.0, a project's `render-table.html` also
+  renders the tables of output formats other than HTML, where Hugo's embedded
+  hook did.
 
 #### Actions {#templates-actions}
 
 {{% _param BREAKING %}} **Applies if** two of your output formats share a suffix
 but not a media type, as RSS and a custom Atom format do, or a catch-all
-`all.txt` or `all.xml` template stood in for `robots.txt` or the sitemap. A
-template with no format in its name now serves both formats, and the catch-all
-no longer renders those files.
+`all.txt` or `all.xml` template stood in for `robots.txt` or the sitemap.
 
 - Name the output format in the template's file name, as Docsy's `all.llms.txt`
   does.
 
 {{% _param BREAKING %}} **Applies if** a template of yours reports several
-problems in one build with `errorf` or `erroridf`. Since Hugo
-[0.173.0][hugo-0.173.0], each page reports its first problem only.
+problems in one build with `errorf` or `erroridf`. Each page reports its first
+problem only.
 
 - To report several problems in one build, call `warnf`, as Hugo suggests.
   Unlike `errorf`, it doesn't fail the build.
 
 {{% _param BREAKING %}} **Applies if** a template of yours compares times with
 `eq`, `ne`, `in`, `uniq`, or `intersect`, or prints the zone of a parsed time.
-Since Hugo [0.170.0][hugo-0.170.0], times compare by instant and keep their
-named zone, so results can change.
+Results can change.
 
 - Review those templates for changed results.
 
@@ -390,9 +410,7 @@ or `plainify` returning HTML. Their output is escaped.
 - Pipe output that you trust through `safeHTML`.
 
 {{% _param BREAKING %}} **Applies if** a template of yours compares numbers of
-different types. Since Hugo [0.167.0][hugo-0.167.0], numbers compare by value
-whatever their type, as in `eq 1 1.0`, which is `true`, so truth values and sort
-order can change.
+different types. Truth values and sort order can change.
 
 - Review those comparisons for changed results.
 
