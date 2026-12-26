@@ -3064,6 +3064,11 @@
     "when": "2026-12-26T00:53:10Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/pull/3014": {
+    "result": 200,
+    "when": "2026-12-26T02:56:02Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/pull/941": {
     "result": 200,
     "when": "2026-12-07T04:27:11Z",
@@ -5951,12 +5956,12 @@
     "via": "manual",
     "expires": "2027-01-03",
   },
-  // Live at the v0.20.0 release.
+  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/content-placement/": {
     "result": 206,
     "when": "2026-12-26T02:27:08Z",
     "via": "manual",
-    "expires": "2027-02-22",
+    "expires": "2027-01-03",
   },
   "https://www.docsy.dev/project/design/": {
     "result": 200,
@@ -6017,40 +6022,40 @@
     "via": "manual",
     "expires": "2027-01-03",
   },
-  // Live at the v0.20.0 release.
+  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/release/": {
     "result": 206,
     "when": "2026-12-26T02:27:08Z",
     "via": "manual",
-    "expires": "2027-02-22",
+    "expires": "2027-01-03",
   },
-  // Live at the v0.20.0 release.
+  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/release/consumer-site-test/": {
     "result": 206,
     "when": "2026-12-26T02:27:08Z",
     "via": "manual",
-    "expires": "2027-02-22",
+    "expires": "2027-01-03",
   },
-  // Live at the v0.20.0 release.
+  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/release/followup/": {
     "result": 206,
     "when": "2026-12-26T02:27:08Z",
     "via": "manual",
-    "expires": "2027-02-22",
+    "expires": "2027-01-03",
   },
-  // Live at the v0.20.0 release.
+  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/release/prep-audit/": {
     "result": 206,
     "when": "2026-12-26T02:27:08Z",
     "via": "manual",
-    "expires": "2027-02-22",
+    "expires": "2027-01-03",
   },
-  // Live at the v0.20.0 release.
+  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/release/publishing/": {
     "result": 206,
     "when": "2026-12-26T02:27:08Z",
     "via": "manual",
-    "expires": "2027-02-22",
+    "expires": "2027-01-03",
   },
   "https://www.docsy.dev/project/repo/": {
     "result": 200,
