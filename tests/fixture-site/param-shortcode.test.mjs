@@ -1,0 +1,18 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildCleanSite } from './lib/build-site.mjs';
+
+test('_param title prints the page title, with no deprecation notice', () => {
+  const r = buildCleanSite('param-title', {
+    files: {
+      'content/docs/_index.md':
+        '---\ntitle: Page title\n---\n\nT=[{{% _param title %}}]\n',
+    },
+    extraConfig: 'params:\n  title: Site param\n',
+  });
+  assert.match(
+    r.publicFile('docs/index.html'),
+    /T=\[Page title\]/,
+    'page title wins over the site param',
+  );
+});
