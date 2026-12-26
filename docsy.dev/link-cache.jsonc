@@ -1299,12 +1299,15 @@
     "when": "2026-12-07T04:27:00Z",
     "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://github.com/docsy/docsy/compare/v0.18.1...v0.19.0": {
-    "result": 206,
-    "when": "2026-12-26T13:32:00Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:27Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/compare/v0.19.0...main": {
+    "result": 200,
+    "when": "2026-12-26T15:10:27Z",
+    "via": "lychee",
   },
   "https://github.com/docsy/docsy/compare/v0.8.0...v0.9.0": {
     "result": 200,
@@ -1816,6 +1819,11 @@
     "when": "2026-12-24T14:03:21Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/issues/3009": {
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/issues/331": {
     "result": 200,
     "when": "2026-12-03T02:39:18Z",
@@ -2214,6 +2222,11 @@
   "https://github.com/docsy/docsy/issues/new?title=Release%200.19%20report%20and%20upgrade%20guide": {
     "result": 200,
     "when": "2026-12-07T04:27:12Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/issues/new?title=Release%200.20%20report%20and%20upgrade%20guide": {
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/new?title=Release-prep%20audit": {
@@ -3101,6 +3114,11 @@
     "when": "2026-12-07T04:27:01Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/releases/latest?FIXME=v0.20.0": {
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/releases/new": {
     "result": 200,
     "when": "2026-12-14T04:31:41Z",
@@ -3136,12 +3154,17 @@
     "when": "2026-12-07T04:27:01Z",
     "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://github.com/docsy/docsy/releases/tag/v0.19.0": {
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
+  },
+  // Live at the v0.20.0 release.
+  "https://github.com/docsy/docsy/releases/tag/v0.20.0": {
     "result": 206,
-    "when": "2026-10-08T10:07:11Z",
+    "when": "2026-12-26T15:10:39Z",
     "via": "manual",
-    "expires": "2027-01-03",
+    "expires": "2027-02-23",
   },
   "https://github.com/docsy/docsy/releases/tag/v0.7.0": {
     "result": 200,
@@ -4799,10 +4822,15 @@
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/blog/2026/hugo-0.167.0+/": {
+    "result": 200,
+    "when": "2026-12-26T15:10:27Z",
+    "via": "lychee",
+  },
+  "https://main--docsydocs.netlify.app/blog/2027/0.20.0/": {
     "result": 206,
-    "when": "2026-12-24T04:07:17Z",
+    "when": "2026-12-26T15:10:39Z",
     "via": "manual",
-    "expires": "2026-12-24",
+    "expires": "2026-12-26",
   },
   "https://main--docsydocs.netlify.app/community/": {
     "result": 200,
@@ -5050,10 +5078,9 @@
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/build/dependencies/": {
-    "result": 206,
-    "when": "2026-12-26T00:47:20Z",
-    "via": "manual",
-    "expires": "2026-12-26",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/build/git-repo/": {
     "result": 200,
@@ -5066,10 +5093,9 @@
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/content-placement/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2026-12-26",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/design/": {
     "result": 200,
@@ -5112,10 +5138,9 @@
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/quality/link-checking/": {
-    "result": 206,
-    "when": "2026-12-26T00:47:20Z",
-    "via": "manual",
-    "expires": "2026-12-26",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/quality/script-loading/": {
     "result": 200,
@@ -5123,40 +5148,34 @@
     "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/quality/test-suites/": {
-    "result": 206,
-    "when": "2026-12-26T00:47:20Z",
-    "via": "manual",
-    "expires": "2026-12-26",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/release/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2026-12-26",
+    "result": 200,
+    "when": "2026-12-26T15:10:27Z",
+    "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/release/consumer-site-test/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2026-12-26",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/release/followup/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2026-12-26",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/release/prep-audit/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2026-12-26",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/release/publishing/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2026-12-26",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://main--docsydocs.netlify.app/project/repo/": {
     "result": 200,
@@ -5650,12 +5669,10 @@
     "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
-  // Live when the 0.19.0 post is published.
   "https://www.docsy.dev/blog/2026/0.19.0/": {
-    "result": 206,
-    "when": "2026-10-08T10:07:11Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:27Z",
+    "via": "lychee",
   },
   "https://www.docsy.dev/blog/2026/hugo-0.152.0+/": {
     "result": 200,
@@ -5672,12 +5689,17 @@
     "when": "2026-12-04T15:29:41Z",
     "via": "lychee",
   },
-  // Live when the 0.19.0 post is published.
   "https://www.docsy.dev/blog/2026/hugo-0.167.0+/": {
+    "result": 200,
+    "when": "2026-12-26T15:10:27Z",
+    "via": "lychee",
+  },
+  // Live when the 0.20.0 post is published.
+  "https://www.docsy.dev/blog/2027/0.20.0/": {
     "result": 206,
-    "when": "2026-12-24T04:07:17Z",
+    "when": "2026-12-26T15:10:39Z",
     "via": "manual",
-    "expires": "2027-01-03",
+    "expires": "2027-02-23",
   },
   "https://www.docsy.dev/community/": {
     "result": 200,
@@ -5929,12 +5951,10 @@
     "when": "2026-12-14T04:31:37Z",
     "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/build/dependencies/": {
-    "result": 206,
-    "when": "2026-12-26T00:47:20Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://www.docsy.dev/project/build/git-repo/": {
     "result": 200,
@@ -5956,19 +5976,15 @@
     "when": "2026-12-07T04:26:59Z",
     "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/build/hugo/": {
-    "result": 206,
-    "when": "2026-12-08T17:35:27Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/content-placement/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://www.docsy.dev/project/design/": {
     "result": 200,
@@ -6010,59 +6026,45 @@
     "when": "2026-12-07T04:27:03Z",
     "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/quality/link-checking/": {
-    "result": 206,
-    "when": "2026-12-26T00:47:20Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://www.docsy.dev/project/quality/script-loading/": {
     "result": 200,
     "when": "2026-12-07T04:27:03Z",
     "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/quality/test-suites/": {
-    "result": 206,
-    "when": "2026-12-26T00:47:20Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/release/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:27Z",
+    "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/release/consumer-site-test/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/release/followup/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/release/prep-audit/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
-  // Live at the v0.19.0 release.
   "https://www.docsy.dev/project/release/publishing/": {
-    "result": 206,
-    "when": "2026-12-26T02:27:08Z",
-    "via": "manual",
-    "expires": "2027-01-03",
+    "result": 200,
+    "when": "2026-12-26T15:10:28Z",
+    "via": "lychee",
   },
   "https://www.docsy.dev/project/repo/": {
     "result": 200,
