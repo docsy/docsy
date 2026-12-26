@@ -522,7 +522,7 @@ test(`npm-registry install of ${NPM_REGISTRY_PKG}`, () => {
   const expected = (view.stdout ?? '').trim();
   if (view.status !== 0 || !expected) {
     assert.fail(
-      `${NPM_REGISTRY_PKG} resolves on the npm registry (view failed: registry unreachable, or for a fresh release, check that the npm publish landed: maintainer notes step 15)`,
+      `${NPM_REGISTRY_PKG} resolves on the npm registry (view failed: registry unreachable, or for a fresh release, check that the npm publish landed: https://www.docsy.dev/project/release/publishing/, step 15)`,
     );
   }
   // Range-ish specs make npm view emit labeled multi-line output; fail here,

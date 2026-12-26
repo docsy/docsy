@@ -51,10 +51,9 @@ modifications.
 ## Separation of concerns
 
 For which artifact owns which content (changelog, blog posts, docs, release
-notes), see the maintainer notes' [Content placement][] section.
+notes), see [Content placement][].
 
-[Content placement]:
-  docsy.dev/content/en/project/about/maintainer-notes.md#content-placement
+[Content placement]: docsy.dev/content/en/project/content-placement.md
 
 ## Pull requests
 
@@ -81,8 +80,7 @@ run site scripts as `npm run wt -- test`. For details, see [Local build][].
 ## Release prep
 
 Release prep is driven by the `docsy-release-artifacts` skill, with a living
-workspace kept outside the repo. The canonical process is the maintainer notes'
-[Release-prep audit][] section; the skill operationalizes it.
+workspace kept outside the repo. The canonical process is the [Release-prep
+audit][]; the skill operationalizes it.
 
-[Release-prep audit]:
-  docsy.dev/content/en/project/about/maintainer-notes.md#release-prep-audit
+[Release-prep audit]: docsy.dev/content/en/project/release/prep-audit.md

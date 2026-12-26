@@ -166,7 +166,7 @@ version by hand.
 [npm-registry]: https://registry.npmjs.org
 [osv]: https://osv.dev/list?ecosystem=npm
 [patch on `release`]: /project/build/git-repo/#patch-on-release
-[release-prep audit]: /project/about/maintainer-notes/#release-prep-audit
+[release-prep audit]: /project/release/prep-audit/
 [`renovate.jsonc`]: <{{% param github_repo %}}/blob/main/renovate.jsonc>
 [reviewed security floors]: <{{% param github_repo %}}/blob/main/tests/supply-chain-audit.test.mjs>
 [script-version-pins test]: /project/quality/test-suites/
