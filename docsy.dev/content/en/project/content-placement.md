@@ -9,12 +9,12 @@ Keep project content DRY by writing each fact in the artifact whose purpose and
 audience it serves. Each artifact links to the more detailed ones rather than
 restating them:
 
-- **[Changelog][]**: a lean record of _what changed_ in the release as shipped,
-  not the path there, for developers who want a quick overview. No upgrade
-  advice, implementation detail, or background. Entries link to the release
-  report for details and cite a change's key issues; PRs only when there is no
-  key issue, such as for contributor credit. Maintainer-facing changes get a
-  short **For maintainers** list at the end of the release section.
+- **[Changelog][]**: a lean record of _what changed_, for developers who want a
+  quick overview. It describes the release as shipped, not the path there. No
+  upgrade advice, implementation detail, or background. Entries link to the
+  release report for details and cite a change's key issues; PRs only when there
+  is no key issue, such as for contributor credit. Maintainer-facing changes get
+  a short **For maintainers** list at the end of the release section.
 - **Release and upgrade blog posts**: what's new, what to watch out for, and
   actionable upgrade guidance (the release delta, for upgraders). Link to the
   site docs for current behavior and reference detail. Don't enumerate PRs and

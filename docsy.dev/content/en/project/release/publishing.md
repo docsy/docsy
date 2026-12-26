@@ -470,8 +470,7 @@ with the following modifications:
     {{% dev-version final %}}: its Docsy cells render the site's
     `tdVersion.latest`, which the Docsy release advanced.
 
-Then do the [post-release followup][followup], before any other change merges
-into `main`.
+Then go straight on to the [post-release followup][followup].
 
 <!-- prettier-ignore-start -->
 [branch model]: /project/build/git-repo/#branch-model
