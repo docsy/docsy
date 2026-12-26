@@ -1,8 +1,8 @@
 ---
 title: Release-prep audit
 description:
-  Check every PR and commit since the last release, so that the changelog and
-  the release post miss nothing user-visible.
+  Classify every change since the last release, check that the changelog and
+  release post cover it, and record the findings.
 weight: 10
 ---
 

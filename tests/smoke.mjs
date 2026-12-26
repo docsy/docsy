@@ -429,15 +429,16 @@ test('tarball install of @docsy/theme packed from this checkout', () => {
 });
 
 // Npm-registry spec: an exact pin when the checkout is at a published release
-// (stable manifest version whose git tag is an ancestor of HEAD: notes step
-// 15.4, tolerating unrelated merges landing after the tag); a stable-stamped
-// but untagged checkout is release prep pre-publish (notes step 8), where the
-// version isn't on the npm registry yet, so `latest` gets vetted instead. The
-// test resolves the spec's expected version npm-registry-side (npm view, ungated
-// by min-release-age) and asserts the installed version matches, so a local
-// age gate can't silently redirect any spec form to an older stable (the
-// 0.17.0 release vet installed 0.16.0). DOCSY_THEME_PKG overrides the spec:
-// e.g. @docsy/theme@next to vet an RC. `||`: an empty override means unset.
+// (stable manifest version whose git tag is an ancestor of HEAD: step 15.4 of
+// https://www.docsy.dev/project/release/publishing/, tolerating unrelated
+// merges landing after the tag); a stable-stamped but untagged checkout is
+// release prep pre-publish (step 8 there), where the version isn't on the npm
+// registry yet, so `latest` gets vetted instead. The test resolves the spec's
+// expected version npm-registry-side (npm view, ungated by min-release-age) and
+// asserts the installed version matches, so a local age gate can't silently
+// redirect any spec form to an older stable (the 0.17.0 release vet installed
+// 0.16.0). DOCSY_THEME_PKG overrides the spec: e.g. @docsy/theme@next to vet an
+// RC. `||`: an empty override means unset.
 let derivationError;
 const NPM_REGISTRY_PKG =
   process.env.DOCSY_THEME_PKG || derivedNpmRegistrySpec();
@@ -522,7 +523,7 @@ test(`npm-registry install of ${NPM_REGISTRY_PKG}`, () => {
   const expected = (view.stdout ?? '').trim();
   if (view.status !== 0 || !expected) {
     assert.fail(
-      `${NPM_REGISTRY_PKG} resolves on the npm registry (view failed: registry unreachable, or for a fresh release, check that the npm publish landed: https://www.docsy.dev/project/release/publishing/, step 15)`,
+      `${NPM_REGISTRY_PKG} resolves on the npm registry (view failed: registry unreachable, or for a fresh release, check that the npm publish landed, step 15 of docsy.dev/content/en/project/release/publishing.md)`,
     );
   }
   // Range-ish specs make npm view emit labeled multi-line output; fail here,
@@ -535,8 +536,8 @@ test(`npm-registry install of ${NPM_REGISTRY_PKG}`, () => {
   // A prerelease checkout names the artifact just published (manual RC flow);
   // any other resolution, a bare run's `latest` included, would vet the wrong
   // artifact. A -dev checkout can't anchor this (the RC stamp is uncommitted
-  // and restored post-publish); the notes have the driver eyeball the
-  // expecting line.
+  // and restored post-publish); step 15 of the publishing page has the driver
+  // eyeball the expecting line.
   if (/^\d+\.\d+\.\d+-/.test(THEME_VERSION) && !THEME_VERSION.endsWith('-dev'))
     assert.equal(
       expected,

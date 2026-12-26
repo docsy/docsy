@@ -1,8 +1,8 @@
 ---
 title: Publishing a release
 description:
-  Merge the release PR, push the tags, verify the npm package, and deploy
-  docsy.dev, then release the Docsy example.
+  Take a release from its preparation PR to the tags, npm package, docsy.dev
+  deploy, and GitHub release, then release the Docsy example.
 weight: 20
 # prettier-ignore
 cSpell:ignore: creatordate
