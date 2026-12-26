@@ -73,6 +73,32 @@ community_guideline: >-
 This ensures that the blank line is preserved. Hopefully Prettier will be fixed
 and we'll be able to remove this hack.
 
+## Workflow security analysis
+
+[`zizmor.yaml`][] runs [zizmor][] over the repo's workflows in its pedantic
+persona (security audits plus workflow hygiene) on every PR, on pushes to
+`main`, and weekly, so the online audits catch advisories published against
+already-pinned actions. Results upload to the repository's Security tab as
+code-scanning alerts.
+
+- The job passes whatever it finds; findings are alerts to triage. Blocking
+  comes from the `main` ruleset's code-scanning rule: any zizmor alert on the
+  PR's changed lines, whatever its severity.
+- The workflow calls the [OpenTelemetry shared workflow][otel-zizmor] at a
+  pinned commit; that workflow pins the zizmor action, which pins the zizmor
+  image by digest, so the scanner moves only when the pin here does. Review the
+  chain at each bump.
+- CI-only by design: the repo carries no tooling dependency for it. For a local
+  run, with `GH_TOKEN` set for the online audits, where _`VERSION`_ is the
+  zizmor version the workflow's latest run logs (its `zizmor vX.Y.Z` banner):
+
+  ```sh
+  uvx zizmor@VERSION --persona=pedantic .
+  ```
+
+- `security-events: write` sits alone in this workflow, away from the jobs that
+  install or publish.
+
 <!-- prettier-ignore-start -->
 [#15528]: https://github.com/prettier/prettier/issues/15528
 [#15720]: https://github.com/prettier/prettier/issues/15720
@@ -80,7 +106,10 @@ and we'll be able to remove this hack.
 [afdocs-config]: https://afdocs.dev/reference/config-file
 [docsy.dev/agent-docs.config.yml]: https://github.com/docsy/docsy/blob/main/docsy.dev/agent-docs.config.yml
 [docsy.dev/package.json]: https://github.com/docsy/docsy/blob/main/docsy.dev/package.json
+[otel-zizmor]: https://github.com/open-telemetry/shared-workflows/blob/main/zizmor/README.md
 [Prettier]: https://prettier.io
 [Scorecard examples]: /docs/content/agent-support/#scorecard-examples
 [test suites]: /project/about/maintainer-notes/#test-suites
+[zizmor]: https://docs.zizmor.sh/
+[`zizmor.yaml`]: <{{% param github_repo %}}/blob/main/.github/workflows/zizmor.yaml>
 <!-- prettier-ignore-end -->
