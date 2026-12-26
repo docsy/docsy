@@ -277,8 +277,8 @@ Hugo release given.
 | `resources.PostProcess`                                                                            |   ℹ️   | [0.164.0][hugo-0.164.0] | [`templates.Defer`][hugo-defer]                                                                                                                               |
 
 [^_param]:
-    For `description`, Docsy 0.19 also has an experimental shortcode:
-    `{{%/* _param description */%}}`.
+    For `description` and `title`, Docsy 0.19 also has an experimental shortcode,
+    as in `{{%/* _param description */%}}`.
 
 ## Output {#output-group}
 
