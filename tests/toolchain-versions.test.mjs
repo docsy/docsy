@@ -258,9 +258,11 @@ test('draft and stamped-release posts freeze the declared versions', () => {
       else stampedCompared++;
     }
   }
-  assert.ok(draftCompared > 0, 'a draft post freezes a declared version');
   if (isRelease) {
+    // No draft to require: the next release's post comes after this one ships.
     assert.ok(stampedCompared > 0, 'a stamped post freezes a declared version');
+  } else {
+    assert.ok(draftCompared > 0, 'a draft post freezes a declared version');
   }
 });
 

@@ -1,8 +1,7 @@
 ---
 title: Hugo 0.167.0-0.173.1 upgrade guide
 linkTitle: Hugo 0.167+
-date: 2026-12-25
-draft: true
+date: 2026-12-26
 description: >-
   Security fixes, no more extended edition, render hooks on by default, and
   deprecated names that now fail the build: find the Hugo changes that apply to
