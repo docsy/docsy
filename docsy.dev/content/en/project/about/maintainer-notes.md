@@ -60,32 +60,6 @@ a draft's frozen values, and those of the release being stamped, to the live
 pins. The post delegates install and override mechanics to the docs instead of
 restating commands.
 
-## PR descriptions
-
-Generally speaking, a PR opening comment should be a Markdown list that explains
-the “why” behind the changes, and at a very high level what was changed. Start
-each item with a verb in the present tense, 3rd person singular.
-
-PR authors are _encouraged_ to flag the **scope of changes** when a PR touches
-Docsy's [public customization surface][public] (especially for [breaking
-changes][breaking change]) to help reviewers and release-time audits. For
-example:
-
-```markdown
-- Scope: breaking (removal), user-facing (new)
-```
-
-Suggested scope labels (use one or more):
-
-- **breaking**, **user-facing**, **internal-only**, **docs-only**.
-
-Optionally qualify with **kinds** in parentheses, mapping to release-blog and
-changelog sections: **new**, **change**, **fix**, **removal**, **deprecation**.
-
-The release-time audit (see [Release-prep audit](#release-prep-audit)) is the
-source of truth for what gets documented; PR-level scope labels are a hint, not
-a substitute.
-
 ## Merge requirements
 
 The repository's [main ruleset][] enforces that:

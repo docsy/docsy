@@ -1,6 +1,8 @@
 ---
 title: Style guide
-description: Writing and formatting conventions for Docsy project documentation.
+description:
+  Writing and formatting conventions for Docsy project documentation and PR
+  descriptions.
 ---
 
 This project follows
@@ -44,13 +46,41 @@ rules][formatting-and-lint-checks].
 - For the [Changelog][]: use **past tense**; see its [style
   guide][cl-style-guide].
 
+## PR descriptions
+
+Generally speaking, a PR opening comment should be a Markdown list that explains
+the “why” behind the changes, and at a very high level what was changed. Start
+each item with a verb in the present tense, 3rd person singular.
+
+PR authors are _encouraged_ to flag the **scope of changes** when a PR touches
+Docsy's [public customization surface][public] (especially for [breaking
+changes][breaking change]) to help reviewers and release-time audits. For
+example:
+
+```markdown
+- Scope: breaking (removal), user-facing (new)
+```
+
+Suggested scope labels (use one or more):
+
+- **breaking**, **user-facing**, **internal-only**, **docs-only**.
+
+Optionally qualify with **kinds** in parentheses, mapping to release-blog and
+changelog sections: **new**, **change**, **fix**, **removal**, **deprecation**.
+
+The release-time audit (see [Release-prep audit][]) is the source of truth for
+what gets documented; PR-level scope labels are a hint, not a substitute.
+
 <!-- prettier-ignore-start -->
 [alert syntax]: /docs/content/adding-content/#alerts
 [agent-support]: /docs/content/agent-support/
+[breaking change]: /project/about/changelog/#breaking-change
 [changelog]: /project/about/changelog/
 [cl-style-guide]: /project/about/changelog/#style-guide
 [formatting-and-lint-checks]: /project/build/ci-cd/#formatting-and-lint-checks
 [present tense]: https://developers.google.com/style/tense
+[public]: /project/about/changelog/#public
 [release]: <{{% _param baseURL %}}/tags/release/>
+[Release-prep audit]: /project/about/maintainer-notes/#release-prep-audit
 [upgrade]: <{{% _param baseURL %}}/tags/upgrade/>
 <!-- prettier-ignore-end -->
