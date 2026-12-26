@@ -60,55 +60,6 @@ a draft's frozen values, and those of the release being stamped, to the live
 pins. The post delegates install and override mechanics to the docs instead of
 restating commands.
 
-## Merge requirements
-
-The repository's [main ruleset][] enforces that:
-
-- Changes reach `main` only through pull requests, squash-merged.
-- `main` is never force-pushed or deleted.
-
-Rebase merges are disabled repo-wide. The one sanctioned bypass, open to the
-repository's Maintain role and logged in the ruleset's insights, is
-[restoring the fast-forward path](#restore-the-fast-forward-path).
-
-A PR into `main` can merge when:
-
-- One member of [`docsy/maintainers`][] has approved it. A PR that Copilot opens
-  under its own identity rather than on behalf of a person needs two approvals.
-- Its zizmor results pass the [code-scanning gate](#workflow-security-analysis).
-- Its [EasyCLA check][contributing] passes, as required by an [organization
-  ruleset][EasyCLA ruleset].
-
-### Restore the fast-forward path
-
-After a [patch on `release`][], `release` has commits that `main` doesn't, so
-the next release can't fast-forward it from `main`. To reopen the path, record
-the ancestry on `main` with a merge commit that takes no content.
-
-1. Confirm that the patch's content is already on `main`; the merge below
-   discards anything that isn't. Then record `release`'s ancestry on a branch
-   off `upstream/main`:
-
-   ```sh
-   git fetch upstream
-   git switch --no-track -c restore-ff upstream/main
-   git merge -s ours upstream/release
-   ```
-
-   Open a PR and get it approved with green checks like any other.
-
-2. In the merge box, choose **Create a merge commit** first (squash would
-   flatten the ancestry away), then tick **Merge without waiting for
-   requirements to be met**. Before clicking **Bypass rules and merge**, reopen
-   the dropdown and confirm the merge-commit method is still the one checked.
-   With approval and checks passed, the bypass serves only to preserve the merge
-   commit, which the linear-history rule otherwise rejects.
-
-The `main` ruleset's allowed merge methods must keep `merge` alongside `squash`,
-and the repository setting that allows merge commits stays on: GitHub hides
-methods the rule excludes from the merge box even under a bypass, which would
-leave step 2 without a merge-commit option.
-
 ## Hugo versions
 
 The repo tracks two distinct Hugo versions, as documented below. Their
@@ -653,8 +604,8 @@ If not adjust accordingly.
     - Set the PR's milestone to the release's, creating it first under the
       repo's [milestones][] if it doesn't exist, and assign it everything else
       shipping in the release: the other PRs merged since the previous release,
-      the issues they resolve, and the
-      [fast-forward restore](#restore-the-fast-forward-path) when one is needed.
+      the issues they resolve, and the [fast-forward restore][] when one is
+      needed.
     - Submit the PR.
 
 8.  **Test the PR branch**:
@@ -1218,16 +1169,14 @@ To test a Docsy branch or release from a consumer site, for each site:
 [docsy.dev]: <{{% _param baseURL %}}>
 [docsy.dev/config]: <{{% param github_repo %}}/blob/main/docsy.dev/config/>
 [docsy.dev/config/_default/hugo.yaml]: <{{% param github_repo %}}/blob/main/docsy.dev/config/_default/hugo.yaml>
-[`docsy/maintainers`]: https://github.com/orgs/docsy/teams/maintainers?link-check=no
 [Draft a new release]: <{{% param github_repo %}}/releases/new>
-[EasyCLA ruleset]: <{{% param github_repo %}}/rules/23611048>
 [Examples page]: /examples/
+[fast-forward restore]: /project/build/git-repo/#restore-the-fast-forward-path
 [github.com/docsy/docsy/theme]: <{{% param github_repo %}}/blob/main/theme/>
 [go.mod]: <{{% param github_repo %}}/blob/main/theme/go.mod>
 [hugo-releases]: https://github.com/gohugoio/hugo/releases
 [link-cache fields]: https://github.com/chalin/link-cache/blob/main/docs/cache-format.md#fields
 [link-cache's one rule]: https://github.com/chalin/link-cache/blob/main/docs/operating-model.md#one-rule
-[main ruleset]: <{{% param github_repo %}}/rules/23697379>
 [milestones]: <{{% param github_repo %}}/milestones>
 [officially supports]: /project/about/changelog/#official-support
 [Pinned Hugo]: /project/build/hugo/
