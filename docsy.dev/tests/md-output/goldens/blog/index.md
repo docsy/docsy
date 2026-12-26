@@ -6,6 +6,7 @@ Site [llms.txt](/llms.txt)
 
 Section pages:
 
+- [Release 0.20 report and upgrade guide](/blog/2027/0.20.0/): FIXME: ~4 named features, headline first (~25-30 words).
 - [Release 0.19 report and upgrade guide](/blog/2026/0.19.0/): Docs-homed sites (experimental) have their documentation at the site root, sidebar included. Docsy now needs Hugo 0.173.1 or later, and no extended edition. Breadcrumbs start at the home page, and section indexes build faster.
 - [Hugo 0.167.0-0.173.1 upgrade guide](/blog/2026/hugo-0.167.0+/): Security fixes, no more extended edition, render hooks on by default, and deprecated names that now fail the build: find the Hugo changes that apply to your site, each with its fix, and new features worth adopting.
 - [Release 0.18 report and upgrade guide](/blog/2026/0.18.1/): Docsy is now a Linux Foundation project, with its own GitHub organization and a new Hugo module path. Mermaid and friends become plugins you control from site configuration; jQuery is gone; doc-rooted sites can publish llms.txt.
