@@ -1,8 +1,8 @@
 ---
 title: Post Docsy-release followup
 description:
-  Retire temporary measures and set up the next release: dev version, changelog
-  entry, draft post, and tracker issue.
+  Retire temporary measures and set up the next release, with its dev version,
+  changelog entry, draft post, and tracker issue.
 weight: 30
 ---
 
