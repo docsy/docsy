@@ -220,6 +220,9 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 - Added a build of docsy.dev as a docs-homed site, and its tests ([#2975][]).
 - Removed the committed macOS visual goldens: a local run on macOS skips the
   golden comparisons unless a local baseline exists ([#2981][]).
+- Moved the maintainer notes' PR, merge, Hugo, dependency, test, and
+  link-checking procedures to the [project docs][project-docs] pages on each
+  topic.
 
 <!-- prettier-ignore-start -->
 [#1197]: https://github.com/docsy/docsy/issues/1197
@@ -255,6 +258,7 @@ full list of changes, see the [0.19.0][] release page or the [git history since
 [git history since 0.18.1]: https://github.com/docsy/docsy/compare/v0.18.1...main
 [hugo-0.173.1]: https://github.com/gohugoio/hugo/releases/tag/v0.173.1
 [hugo-gh-installer]: https://github.com/docsy/hugo-gh-installer
+[project-docs]: /project/
 [project-pinned-hugo]: /project/build/hugo/#pinned-hugo
 <!-- prettier-ignore-end -->
 
