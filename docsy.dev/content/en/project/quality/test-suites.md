@@ -1,7 +1,7 @@
 ---
 title: Test suites
 description:
-  What each suite checks, which ones to run locally, and how to refresh the
+  What the main suites check, which ones to run locally, and how to refresh the
   goldens
 ---
 

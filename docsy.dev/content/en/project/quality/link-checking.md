@@ -1,8 +1,7 @@
 ---
 title: Link checking and the link cache
 description:
-  How to refresh, prune, and seed the committed results that keep docsy.dev's
-  link checks fast and offline-friendly
+  Refresh, prune, and seed docsy.dev's cache of external-link results.
 # prettier-ignore
 cSpell:ignore: lycheecache
 ---
