@@ -306,20 +306,24 @@
   // page renders for itself, so re-derive each for the current page; `donorPath`
   // is the donor page's path, the current language's root. Version links are
   // exact when the donor path is a directory (not under uglyURLs, CCR-09):
-  // each is a version's base URL plus the page path
-  // (when `version_menu_pagelinks` is on), so the donor's link is
-  // `base + donorPath`. Strip that path and append this page's to reproduce the
-  // full build's `base + thisPagePath`. Links without the page path (pagelinks
-  // off) don't end with `donorPath`, so they're left untouched.
-  function restoreVersionLinks(navbar, donorPath) {
+  // each is a version's base URL plus the page path relative to this site's
+  // `basePath` (when `version_menu_pagelinks` is on). Swap the donor's relative
+  // path for this page's to reproduce the full build's link. Links without the
+  // page path (pagelinks off) don't end with the donor's, so they're left
+  // untouched.
+  function restoreVersionLinks(navbar, donorPath, basePath) {
     const here = currentPath();
+    if (!here.startsWith(basePath)) return;
+    // Keep the slash that ends `basePath`, as the start of the relative paths.
+    const donorRel = donorPath.slice(basePath.length - 1);
+    const hereRel = here.slice(basePath.length - 1);
     for (const link of navbar.querySelectorAll(
       '.td-version-menu .dropdown-menu a[href]',
     )) {
       const href = link.getAttribute('href');
-      if (!href.endsWith(donorPath)) continue;
-      const base = href.slice(0, href.length - donorPath.length);
-      link.setAttribute('href', base + here);
+      if (!href.endsWith(donorRel)) continue;
+      const versionURL = href.slice(0, href.length - donorRel.length);
+      link.setAttribute('href', versionURL + hereRel);
     }
   }
 
@@ -342,8 +346,8 @@
     }
   }
 
-  function restoreSelectorLinks(navbar, donorPath) {
-    restoreVersionLinks(navbar, donorPath);
+  function restoreSelectorLinks(navbar, donorPath, basePath) {
+    restoreVersionLinks(navbar, donorPath, basePath);
     restoreLangLinks(navbar, donorPath);
   }
 
@@ -390,7 +394,9 @@
         if (region === 'navbar') {
           applyNavbarCoverTheme(node, placeholder);
           setNavbarActive(node);
-          restoreSelectorLinks(node, donorPath);
+          const basePath =
+            sameOriginPath(placeholder.getAttribute('data-base-path')) || '/';
+          restoreSelectorLinks(node, donorPath, basePath);
         }
       }
     });

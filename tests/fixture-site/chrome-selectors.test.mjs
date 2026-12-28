@@ -26,13 +26,23 @@ import {
 const BASE = 'https://example.org';
 
 // Run the client over a shared-mode page, resolving every donor (chrome and sidebar)
-// from the shared build's own output.
-async function inlinePage(ccr, page, url, html = ccr.publicFile(page)) {
+// from the shared build's own output. `basePath` is the path of the site's baseURL,
+// without a trailing slash.
+async function inlinePage(
+  ccr,
+  page,
+  url,
+  { html = ccr.publicFile(page), basePath = '' } = {},
+) {
   return normalize(
     await inlineChrome(html, {
       url,
       resolveDonor: (pathname) => {
-        const rel = pathname.replace(/^\/+/, '').replace(/\/$/, '');
+        if (!pathname.startsWith(`${basePath}/`)) return null;
+        const rel = pathname
+          .slice(basePath.length)
+          .replace(/^\/+/, '')
+          .replace(/\/$/, '');
         const file = rel ? `${rel}/index.html` : 'index.html';
         try {
           return ccr.publicFile(file);
@@ -55,48 +65,81 @@ function selectorLinks(html, menuSelector) {
 const VERSION_MENU = '.td-version-menu .dropdown-menu';
 const LANG_MENU = '.td-lang-menu .dropdown-menu';
 
-test('shared mode restores per-page version-selector links to match the full build', async () => {
-  const files = {
-    'content/_index.md': '---\ntitle: Home\n---\nHome\n',
-    'content/docs/_index.md': '---\ntitle: Docs\n---\nDocs landing\n',
-    'content/docs/guide/_index.md': '---\ntitle: Guide\n---\nGuide\n',
-    'content/docs/guide/intro.md': '---\ntitle: Intro\n---\nIntro\n',
-  };
-  const extraConfig = `params:
+for (const basePath of ['', '/v2.0', '/a%20b']) {
+  const baseURL = `${BASE}${basePath}/`;
+  test(`shared mode restores per-page version-selector links to match the full build, at ${baseURL}`, async () => {
+    const files = Object.fromEntries(
+      [
+        '_index',
+        'docs/_index',
+        'docs/guide/_index',
+        'docs/guide/intro',
+      ].flatMap((name) =>
+        ['md', 'ja.md'].map((ext) => [
+          `content/${name}.${ext}`,
+          `---\ntitle: ${name}\n---\n`,
+        ]),
+      ),
+    );
+    const extraConfig = `languages:
+  en:
+    weight: 1
+  ja:
+    weight: 2
+params:
   version: v2.0
   version_menu: Releases
   version_menu_pagelinks: true
   versions:
     - version: v2.0
-      url: https://example.org
+      url: ${baseURL}
     - version: v1.0
       url: https://v1.example.org
+    - name: Home
+      url: ${baseURL}
+      pagelinks: false
 `;
-  const title = 'Docsy selector fixture';
-  const full = buildSite('sel-version-full', { files, extraConfig, title });
-  const ccr = buildSite('sel-version-ccr', {
-    files,
-    extraConfig,
-    title,
-    env: { HUGO_PARAMS_TD_CHROME: 'shared' },
+    const title = 'Docsy selector fixture';
+    const full = buildSite('sel-version-full', {
+      files,
+      extraConfig,
+      title,
+      env: { HUGO_BASEURL: baseURL },
+    });
+    const ccr = buildSite('sel-version-ccr', {
+      files,
+      extraConfig,
+      title,
+      env: { HUGO_BASEURL: baseURL, HUGO_PARAMS_TD_CHROME: 'shared' },
+    });
+    assert.equal(full.status, 0, `full build succeeds:\n${full.stderr}`);
+    assert.equal(ccr.status, 0, `CCR build succeeds:\n${ccr.stderr}`);
+
+    for (const path of ['docs/guide/intro/', 'ja/docs/guide/intro/']) {
+      const page = `${path}index.html`;
+      const want = selectorLinks(
+        normalize(full.publicFile(page)),
+        VERSION_MENU,
+      );
+      // Precondition: the full build's version links really are per-page.
+      assert.ok(
+        want.some((h) => h.endsWith(`/${path}`)),
+        'full version links are per-page',
+      );
+
+      const got = selectorLinks(
+        await inlinePage(ccr, page, baseURL + path, { basePath }),
+        VERSION_MENU,
+      );
+      assert.ok(got.length > 0, 'restored version menu carries links');
+      assert.deepEqual(
+        got,
+        want,
+        'restored version links match the full build',
+      );
+    }
   });
-  assert.equal(full.status, 0, `full build succeeds:\n${full.stderr}`);
-  assert.equal(ccr.status, 0, `CCR build succeeds:\n${ccr.stderr}`);
-
-  const page = 'docs/guide/intro/index.html';
-  const url = `${BASE}/docs/guide/intro/`;
-
-  const want = selectorLinks(normalize(full.publicFile(page)), VERSION_MENU);
-  // Precondition: the full build's version links really are per-page.
-  assert.ok(
-    want.some((h) => h.includes('/docs/guide/intro/')),
-    'full version links are per-page',
-  );
-
-  const got = selectorLinks(await inlinePage(ccr, page, url), VERSION_MENU);
-  assert.ok(got.length > 0, 'restored version menu carries links');
-  assert.deepEqual(got, want, 'restored version links match the full build');
-});
+}
 
 test('shared mode restores per-page language-selector links by prefix-swap', async () => {
   const files = {
@@ -153,7 +196,7 @@ languages:
     '/ja//example.org//example.org//evil.example/docs/page-a/',
   ]) {
     const hostile = selectorLinks(
-      await inlinePage(ccr, jaPage, BASE + path, stripped),
+      await inlinePage(ccr, jaPage, BASE + path, { html: stripped }),
       LANG_MENU,
     );
     assert.ok(hostile.length > 0, `language menu carries links at ${path}`);
