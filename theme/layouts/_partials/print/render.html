@@ -19,6 +19,7 @@
 {{ define "recurse-content" }}
   {{ $s := .section }}
   {{ $psid := .psid }}
+  {{ $printPage := .printPage }}
   {{ $pages := $s.Pages }}
   {{ $subSection := 1 }}
 
@@ -30,9 +31,14 @@
     {{ $subSection = add $subSection 1 }}
 	{{ $params := dict "Page" . "PageNum" $sid "DoPageBreak" $doPageBreak }}
     {{ partial "print/content.html" $params }}
+    {{/* Render hooks flag the child page, but scripts load for the print page. */ -}}
+    {{ $child := . -}}
+    {{ range slice "hasMath" "hasMarkmap" "hasmermaid" -}}
+      {{ if $child.Store.Get . }}{{ $printPage.Store.Set . true }}{{ end -}}
+    {{ end }}
 
     {{ if .IsSection }}
-      {{ template "recurse-content" (dict "section" . "psid" (printf "%s." $sid) ) }}
+      {{ template "recurse-content" (dict "section" . "psid" (printf "%s." $sid) "printPage" $printPage) }}
     {{ end }}
 	{{ $doPageBreak = true }}
   {{ end }}
@@ -60,4 +66,4 @@
 </div>
 </div>
 
-{{ template "recurse-content" (dict "section" .CurrentSection "psid" "") }}
+{{ template "recurse-content" (dict "section" .CurrentSection "psid" "" "printPage" .) }}
