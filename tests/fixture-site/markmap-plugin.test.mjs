@@ -337,3 +337,31 @@ test('the head-end flag the guide publishes loads markmap on a page without a fe
     'the published flag widens the theme gate to a fence-free page',
   );
 });
+
+test('a section print page loads markmap and KaTeX for a child page', () => {
+  const r = buildSite('markmap-print', {
+    files: {
+      ...stubbed,
+      'content/docs/_index.md': '---\ntitle: Docs\n---\nDocs body\n',
+      'content/docs/map.md':
+        '---\ntitle: Map\n---\n\n```markmap\n# root\n```\n\n```math\nx^2\n```\n',
+      'layouts/_partials/scripts/katex.html': '<script data-katex></script>\n',
+    },
+    extraConfig: `outputs:
+  section: [HTML, print]
+params:
+  docsy:
+    plugins:
+      markmap: { enable: true }
+`,
+  });
+  assert.equal(r.status, 0, `hugo build succeeds:\n${r.stderr}`);
+  const html = r.publicFile('_print/docs/index.html');
+  assert.match(html, /js\/plugins\/markmap/, 'print output has markmap');
+  assert.match(html, /data-katex/, 'print output has KaTeX');
+  assert.doesNotMatch(
+    r.publicFile('docs/index.html'),
+    /js\/plugins\/markmap|data-katex/,
+    "section's regular page stays free of both",
+  );
+});

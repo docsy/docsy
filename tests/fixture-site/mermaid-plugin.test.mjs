@@ -308,22 +308,25 @@ test('a floating plugin version warns under the documented id', () => {
   );
 });
 
-test('a section print page carries child-page markup but not the plugin (pre-0.18 gap, kept)', () => {
+test('a section print page loads the plugin for a diagram on a nested child page', () => {
   const r = buildSite('mermaid-print', {
     files: {
       ...stubbed,
       'content/docs/_index.md': '---\ntitle: Docs\n---\nDocs body\n',
-      'content/docs/diagram.md': '---\ntitle: Diagram\n---\n\n' + fence,
+      'content/docs/sub/_index.md': '---\ntitle: Sub\n---\nSub body\n',
+      'content/docs/sub/diagram.md': '---\ntitle: Diagram\n---\n\n' + fence,
     },
     extraConfig: 'outputs:\n  section: [HTML, print]\n',
   });
   assert.equal(r.status, 0, `hugo build succeeds:\n${r.stderr}`);
   const html = r.publicFile('_print/docs/index.html');
   assert.match(html, /<pre class="mermaid">/, 'print output has the markup');
+  assert.match(html, /data-companion="mermaid"/, 'print output has the config');
+  assert.ok(pluginTag(html), 'print output has the plugin');
   assert.doesNotMatch(
-    html,
+    r.publicFile('docs/index.html'),
     mermaidScripts,
-    'print output is plugin-free: the flag is set on the child page',
+    "section's regular page stays free of mermaid scripts",
   );
 });
 
