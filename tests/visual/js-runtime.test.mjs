@@ -71,9 +71,22 @@ ${Array.from(
 `,
 ).join('')}`;
 
-// One variant per search bundle, plus the toggler site. Pages are static so
-// the test list registers up front; each variant's server origin resolves in
-// before().
+// A docs section longer than the sidebar's scroll box: page 40 opens out of
+// view unless the sidebar scrolls to it (docsy#257).
+const longSidebarFiles = {
+  'content/docs/_index.md': '---\ntitle: Docs\n---\n',
+  ...Object.fromEntries(
+    Array.from({ length: 60 }, (_, i) => [
+      `content/docs/page-${i + 1}.md`,
+      `---\ntitle: Page ${i + 1}\nweight: ${i + 1}\n---\n`,
+    ]),
+  ),
+};
+const longSidebarPage = 'docs/page-40/';
+
+// One variant per search bundle, plus the toggler and long-sidebar sites. Pages
+// are static so the test list registers up front; each variant's server origin
+// resolves in before().
 const variants = {
   features: {
     options: {
@@ -118,6 +131,26 @@ const variants = {
 `,
     },
     pages: ['docs/', 'docs/diagrams/'],
+  },
+  // One site per way a sidebar reaches a page: rendered with it, cached, and
+  // injected under shared chrome (chrome-nav.js).
+  'long-sidebar': {
+    options: { files: longSidebarFiles },
+    pages: [longSidebarPage],
+  },
+  'long-sidebar-cached': {
+    options: {
+      files: longSidebarFiles,
+      extraConfig: 'params:\n  ui:\n    sidebar_cache_limit: 1\n',
+    },
+    pages: [longSidebarPage],
+  },
+  'long-sidebar-shared': {
+    options: {
+      files: longSidebarFiles,
+      env: { HUGO_PARAMS_TD_CHROME: 'shared' },
+    },
+    pages: [longSidebarPage],
   },
 };
 
@@ -601,3 +634,35 @@ test('js behavior: Enter in the navbar search box navigates to the search page',
     await page.close();
   }
 });
+
+for (const variant of [
+  'long-sidebar',
+  'long-sidebar-cached',
+  'long-sidebar-shared',
+]) {
+  test(`js behavior: a long sidebar opens with the active entry at mid-height (${variant})`, async () => {
+    const { page, pageErrors } = await newProbePage();
+    try {
+      await page.setViewport({ width: 1280, height: 800 });
+      await page.goto(`${servers[variant].origin}/${longSidebarPage}`, {
+        waitUntil: 'networkidle0',
+      });
+      const active = await page.waitForSelector('#td-section-nav a.active', {
+        visible: true,
+        timeout: 5000,
+      });
+      const offCenter = await active.evaluate((entry) => {
+        const box = entry.closest('#td-section-nav').getBoundingClientRect();
+        const e = entry.getBoundingClientRect();
+        return e.top + e.height / 2 - (box.top + box.height / 2);
+      });
+      assert.ok(
+        Math.abs(offCenter) <= 1,
+        'active entry is at mid-height of the sidebar',
+      );
+      assert.deepEqual(pageErrors, [], 'probe ran without page errors');
+    } finally {
+      await page.close();
+    }
+  });
+}

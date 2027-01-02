@@ -176,7 +176,8 @@ history since 0.19.0][].
 
 **Other changes**:
 
-- ...
+- Fixed a long sidebar opening at its top, with the current page's entry out of
+  view: it now opens scrolled to that entry ([#257][]).
 
 [**Experimental**](#experimental):
 
@@ -186,6 +187,7 @@ history since 0.19.0][].
 
 - ...
 
+[#257]: https://github.com/docsy/docsy/issues/257
 [0.20.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.20.0
 [git history since 0.19.0]:
   https://github.com/docsy/docsy/compare/v0.19.0...main
