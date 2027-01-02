@@ -10,6 +10,9 @@
 // with no per-page active state baked in. Either way the resulting DOM aims to
 // match a full, non-shared render; the known gaps are the CCR case registry's
 // open items (tests/fixture-site/README.md).
+//
+// However the left-nav reaches a page, it opens scrolled to the page's own
+// entry.
 
 (function () {
   'use strict';
@@ -147,9 +150,21 @@
     }
   }
 
+  // Scroll the nav so that the page's own entry sits at mid-height of its box.
+  // scrollTop rather than scrollIntoView(), which can scroll the page too.
+  function centerActiveEntry(menu) {
+    const nav = menu.querySelector('#' + NAV_ID);
+    const active = nav && nav.querySelector('a.active');
+    if (!active) return;
+    const box = nav.getBoundingClientRect();
+    const entry = active.getBoundingClientRect();
+    nav.scrollTop += entry.top - box.top - (box.height - entry.height) / 2;
+  }
+
   function hydrate(menu) {
     applyActiveState(menu);
     menu.classList.remove('d-none');
+    centerActiveEntry(menu);
   }
 
   function readCache(key) {
@@ -407,9 +422,9 @@
       return;
     }
     const menu = document.getElementById(MENU_ID);
-    if (menu && menu.classList.contains('d-none')) {
-      hydrate(menu);
-    }
+    if (!menu) return;
+    if (menu.classList.contains('d-none')) hydrate(menu);
+    else centerActiveEntry(menu);
   }
 
   if (document.readyState === 'loading') {
