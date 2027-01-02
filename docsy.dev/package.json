@@ -50,7 +50,7 @@
     "cross-env": "10.1.0",
     "link-cache": "0.6.1",
     "npm-check-updates": "23.1.1",
-    "rtlcss": "4.4.0"
+    "rtlcss": "4.5.0"
   },
   "cSpell:ignore": "- favicons goldens -"
 }
