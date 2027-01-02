@@ -170,8 +170,8 @@ landing pages. Leave out the following site parameters, which are for sites that
 hold a single version:
 
 - `version`: marks that version as the active one in the menu, on every page.
-- `version_menu_pagelinks`: adds the full path of the current page to each
-  `url`, which breaks the links.
+- `version_menu_pagelinks`: adds the path of the current page, relative to your
+  site's `baseURL`, to each `url`, which breaks the links.
 - `archived_version`: applies the [archived-docs banner][] to every version.
 
 The sidebar lists the pages of every version. To limit it to the version being

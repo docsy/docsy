@@ -176,7 +176,9 @@ history since 0.19.0][].
 
 **Other changes**:
 
-- ...
+- Fixed the [version menu][]'s links to the current page
+  (`version_menu_pagelinks`) on sites whose `baseURL` has a path: they repeated
+  that path after each version's `url` ([#2305][]).
 
 [**Experimental**](#experimental):
 
@@ -186,9 +188,11 @@ history since 0.19.0][].
 
 - ...
 
+[#2305]: https://github.com/docsy/docsy/issues/2305
 [0.20.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.20.0
 [git history since 0.19.0]:
   https://github.com/docsy/docsy/compare/v0.19.0...main
+[version menu]: /docs/content/versioning/#adding-a-version-drop-down-menu
 
 ## v0.19.0 {#v0.19.0}
 

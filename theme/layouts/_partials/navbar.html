@@ -93,6 +93,7 @@
     data-chrome-donor="{{ (.Site.Home.OutputFormats.Get "html").RelPermalink }}" {{/**/ -}}
     data-chrome-region="navbar" {{/**/ -}}
     data-canonical-path="{{ or (.OutputFormats.Get "html").RelPermalink .RelPermalink }}" {{/**/ -}}
+    data-base-path="{{ relURL "" }}" {{/**/ -}}
     data-navbar-cover="{{ $cover }}" {{/**/ -}}
     data-navbar-theme="{{ cond $dark "dark" "" }}">{{/**/ -}}
   </div>

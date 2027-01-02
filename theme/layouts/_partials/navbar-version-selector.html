@@ -14,7 +14,9 @@
   <ul class="dropdown-menu">
     {{ $path := "" -}}
     {{ if .Site.Params.version_menu_pagelinks -}}
-      {{ $path = .Page.RelPermalink -}}
+      {{/* An entry's url has its own base path, so leave out this site's */ -}}
+      {{ $basePath := strings.TrimSuffix "/" (relURL "") -}}
+      {{ $path = strings.TrimPrefix $basePath .Page.RelPermalink -}}
     {{ end -}}
     {{ $baseURL := strings.TrimSuffix "/" $.Site.BaseURL -}}
     {{ range .Site.Params.versions -}}
